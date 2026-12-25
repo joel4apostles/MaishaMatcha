@@ -19,12 +19,12 @@ export async function GET(request: Request) {
   const t = new URL(request.url).searchParams.get("t") ?? "";
   const safe = encodeURIComponent(t);
   return page(`<h1 style="font-family:Georgia,serif;font-weight:300">Confirmar tu correo</h1>
-<p>Recibirás noticias de la apertura y de las plazas de socio fundador. Puedes darte de baja en cualquier carta. <span lang="en">(Confirm your email to hear about the opening.)</span></p>
+<p>Recibirás noticias del salón y de las plazas de socio fundador. Puedes darte de baja en cualquier carta. <span lang="en">(Confirm your email to receive our news.)</span></p>
 <form method="post" action="/api/members/confirm?t=${safe}"><button style="min-height:48px;padding:0 1.5rem;background:#1C1B18;color:#F5F1E8;border:0;border-radius:2px;font-size:15px">Confirmar</button></form>`);
 }
 
 export async function POST(request: Request) {
   const t = new URL(request.url).searchParams.get("t") ?? "";
   const ok = await confirmOptIn(await getPayload({ config }), t);
-  return page(ok ? `<h1 style="font-family:Georgia,serif;font-weight:300">Gracias</h1><p>Correo confirmado. Te escribiremos antes de la apertura.</p>` : `<p>Este enlace no es válido o ha caducado.</p>`);
+  return page(ok ? `<h1 style="font-family:Georgia,serif;font-weight:300">Gracias</h1><p>Correo confirmado. Te escribiremos cuando haya noticias.</p>` : `<p>Este enlace no es válido o ha caducado.</p>`);
 }

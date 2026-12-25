@@ -27,7 +27,7 @@ export function Founding() {
       <Reveal className="relative grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
         <div>
           <p className="flex items-center gap-3 text-eyebrow font-medium uppercase text-sumi/85">
-            <Numeral>五</Numeral>
+            <Numeral>六</Numeral>
             <span>{t("eyebrow")}</span>
           </p>
           <h2 className="mt-5 text-balance font-serif text-title font-light text-sumi">

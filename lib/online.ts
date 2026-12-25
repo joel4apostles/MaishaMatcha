@@ -12,6 +12,7 @@ import { emailFrame, escapeHtml, sendEmail } from "@/lib/email";
 import { formatEuro } from "@/lib/money";
 import { priceOrder, type LineInput } from "@/lib/pos/pricing";
 import { issueInvoiceFor, loadCatalog } from "@/lib/pos/sales";
+import { openingHours } from "@/content/site";
 import { isBookable, madridInstant, pickupSlots, type SlotSettings } from "@/lib/slots";
 import { cancelOrderOnce, takeUnits } from "@/lib/units";
 import { stripeEnabled } from "@/lib/stripe";
@@ -23,9 +24,9 @@ import { stripeEnabled } from "@/lib/stripe";
 export async function onlineSettings(payload: Payload) {
   const b = await payload.findGlobal({ slug: "business", overrideAccess: true });
   const settings: SlotSettings = {
-    openingTime: b.openingTime || "08:00",
-    closingTime: b.closingTime || "18:00",
-    openDays: (b.openDays as string[] | null) ?? ["tue", "wed", "thu", "fri", "sat", "sun"],
+    openingTime: b.openingTime || openingHours.opens,
+    closingTime: b.closingTime || openingHours.closes,
+    openDays: (b.openDays as string[] | null) ?? openingHours.days,
     slotMinutes: b.slotMinutes ?? 15,
     slotCapacity: b.slotCapacity ?? 6,
     leadMinutes: b.leadMinutes ?? 15,

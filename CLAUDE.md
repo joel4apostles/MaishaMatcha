@@ -1,7 +1,8 @@
 # CLAUDE.md — maisha matcha
 
-Launch website for **maisha matcha**, the first premium matcha salon in Murcia,
-Spain. Phase 0 (shipped): a bilingual (ES default, EN) marketing site with a
+Website for **maisha matcha**, the first premium matcha salon in Murcia,
+Spain (open since 2026-11-07, Mon to Sat 9:30 to 19:00: `openingHours` in
+`content/site.ts` feeds the footer, home, JSON-LD and the Empresa defaults). Phase 0 (shipped): a bilingual (ES default, EN) marketing site with a
 founding-members waitlist. Phase 1 is IN PROGRESS: Payload CMS embedded at
 `/admin` (built + committed, not yet wired to prod Postgres). Later phases add
 payments and more — scaffold cleanly, build only what a phase specifies.
@@ -154,6 +155,9 @@ restart dev. And after ANY `npm install`, repair the lockfile:
   `events.ts`, `site.ts`. Fields that vary by language use `Record<Locale, …>`.
 - `components/home/` — one file per home section (Hero, Manifesto, StoryTeaser,
   MenuPreview, TheSpace, Founding) + `motion.ts` delays; the page composes them.
+  `components/MadeYourWay.tsx` (四, between MenuPreview and TheSpace, also under
+  the /crea builder) shows drinks customers asked for: they are NOT on the
+  carta, so they never get a name or a price.
 - `components/` — primitives: `Section`, `Eyebrow`, `Headline`, `Button`
   (+ `buttonClass`/`quietLinkClass`), `Reveal`,
   `WaitlistForm`, `SiteHeader`, `SiteFooter`, `LocaleSwitcher`.
@@ -168,6 +172,11 @@ restart dev. And after ANY `npm install`, repair the lockfile:
   stripped of EXIF/GPS with sharp. The old project renders are gone; the
   founder deck's OTHER photos are third-party references and must NOT be
   published. Copy describing the space must match what the photos show.
+- Drink photos: `public/images/drinks/*.jpg` are the founder's (2026-12-25),
+  cropped, no EXIF. `lib/drinkPhoto.ts` decides when the order sheet may show
+  one: only a matcha latte, plain or with exactly one pictured extra (mango,
+  strawberry, ube). Anything else shows colour layers, never a wrong photo.
+  Photos showing another brand, an AI mark or a face are not published.
 - Brand assets: `components/BrandMark.tsx` (icon) + `BrandWordmark.tsx`
   (serif lockup) are exact vectors extracted from the brand kit PDF
   ("Maisha Proposed Brand Identity", Concept 1) via PyMuPDF path
@@ -302,6 +311,13 @@ counter call names cleared at handover/void and at shift close (privacy
 notice says so), failed welcome email logged (no PII). Same 5 low + 5
 moderate advisories. Accepted: until Resend is set no confirmation email
 goes out, so waitlist members cannot be written to (by design).
+
+Audit 2026-12-25 (before the photo release): new advisories since November.
+FIXED by `overrides`: `ws` 8.23.4, `dompurify` 3.5.2. Accepted: high
+`domutils` → htmlparser2 → html-to-text → @react-email (no fix published;
+it only parses our own email templates, never visitor HTML), plus the 5
+moderate build-tool ones as before. Remove both overrides once Payload ships
+fixed versions. Live Supabase SQL not re-run (needs the prod password).
 
 Live Supabase check 2026-11-07: anon and authenticated have NO usage on
 the `payload` schema (has_schema_privilege false/false); "Automatically

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { useLocale, useTranslations } from "next-intl";
 import { Eyebrow } from "@/components/Eyebrow";
@@ -12,6 +13,9 @@ import { formatEuro } from "@/lib/money";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import { Numeral } from "@/components/Numeral";
+import { siteMapsUrl } from "@/content/site";
+import { extraPhotos } from "@/lib/drinkPhoto";
+import lattePortrait from "@/public/images/drinks/latte-portrait.jpg";
 
 export async function generateMetadata({
   params,
@@ -60,9 +64,11 @@ function Swatch({ color, size = "size-11" }: { color: string; size?: string }) {
 
 function MenuContent() {
   const t = useTranslations("menu");
+  const footer = useTranslations("footer");
   const cta = useTranslations("cta");
   const locale = useLocale() as Locale;
   const extras = cartaExtras(locale);
+  const pictured = extras.filter((e) => extraPhotos[e.key]);
   const latteDelta = cartaGroup("preparacion-matcha").options.find((o) => o.key === "prep.latte")?.priceDeltaCents ?? 0;
   const index = new Map(carta.map((c, i) => [c.slug, i]));
   const matcha = byslug("matcha");
@@ -73,7 +79,7 @@ function MenuContent() {
     <div className="px-6 sm:px-8">
       <div className="mx-auto max-w-[1100px] pb-24 sm:pb-32">
         {/* Opening: the title, and one brushed phrase standing beside it. */}
-        <header className="grid grid-cols-[minmax(0,1fr)_auto] gap-6 pt-16 pb-12 sm:gap-12 sm:pt-28 sm:pb-20">
+        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 pt-12 pb-12 sm:gap-12 sm:pt-20 sm:pb-20 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,26rem)]">
           <Reveal>
             <Eyebrow>{t("eyebrow")}</Eyebrow>
             <h1 className="mt-6 max-w-[12ch] text-balance font-serif text-hero font-light text-sumi">{t("title")}</h1>
@@ -90,6 +96,14 @@ function MenuContent() {
             </span>
             <span className="sr-only">{t("phrase")}</span>
           </div>
+          <Image
+            src={lattePortrait}
+            alt={t("photoAlt")}
+            priority
+            placeholder="blur"
+            sizes="(min-width: 768px) 26rem, 100vw"
+            className="col-span-2 mt-4 h-auto w-full rounded-[2px] md:col-span-1 md:mt-0"
+          />
         </header>
 
         {/* Jump to a section (a long page on a phone). */}
@@ -120,8 +134,8 @@ function MenuContent() {
           </section>
         ) : null}
 
-        {/* Your way: the words on the left, the milks and extras beside them. */}
-        <section id="extras" aria-labelledby="extras-title" className={`mt-20 grid scroll-mt-24 grid-cols-1 gap-10 border-t ${hairline} pt-12 sm:mt-28 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-16`}>
+        {/* Your way: the words, then the extras as they look in the cup. */}
+        <section id="extras" aria-labelledby="extras-title" className={`mt-20 grid scroll-mt-24 grid-cols-1 gap-10 border-t ${hairline} pt-12 sm:mt-28`}>
           <Reveal>
             <Eyebrow>{t("yoursEyebrow")}</Eyebrow>
             <h2 id="extras-title" className="mt-5 text-balance font-serif text-title font-light text-sumi">
@@ -135,8 +149,21 @@ function MenuContent() {
             </div>
           </Reveal>
           <Reveal>
-            <ul className={`border-t ${hairline}`}>
-              {extras.map((extra) => (
+            {/* What changes the look of the drink is shown; the rest is a line. */}
+            <ul className="grid grid-cols-3 gap-3 sm:gap-5">
+              {pictured.map((extra) => (
+                <li key={extra.key}>
+                  <Image src={extraPhotos[extra.key]} alt="" placeholder="blur" sizes="(min-width: 1100px) 354px, 33vw" className="aspect-[4/5] h-auto w-full rounded-[2px] object-cover" />
+                  <div className="mt-3 flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
+                    <p className="text-sm text-sumi sm:text-base">{extra.label}</p>
+                    <p className="shrink-0 text-sm text-sumi/85 tabular-nums sm:text-base">+{extra.price}</p>
+                  </div>
+                  {extra.note ? <p className="mt-0.5 hidden text-sm text-sumi/70 sm:block">{extra.note}</p> : null}
+                </li>
+              ))}
+            </ul>
+            <ul className={`mt-8 border-t ${hairline}`}>
+              {extras.filter((e) => !extraPhotos[e.key]).map((extra) => (
                 <li key={extra.key} className="flex items-baseline justify-between gap-6 border-b border-wood/25 py-3.5">
                   <div className="min-w-0">
                     <p className="text-sumi">{extra.label}</p>
@@ -208,12 +235,12 @@ function MenuContent() {
           </span>
         </footer>
 
-        {/* Closing: the carta leads back to the founding list. */}
+        {/* Closing: the carta leads to the bar. */}
         <Reveal className="mt-16 max-w-3xl">
           <p className="font-serif text-2xl font-light text-sumi">{t("closing")}</p>
           <div className="mt-7">
-            <a href={`/${locale}#socios`} className={inkButtonClass}>
-              {cta("joinWaitlist")}
+            <a href={siteMapsUrl} target="_blank" rel="noreferrer" className={inkButtonClass}>
+              {footer("directions")}
             </a>
           </div>
         </Reveal>

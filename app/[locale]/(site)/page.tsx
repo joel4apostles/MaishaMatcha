@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { site } from "@/content/site";
+import { openingHours, site } from "@/content/site";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import { Hero } from "@/components/home/Hero";
 import { Manifesto } from "@/components/home/Manifesto";
 import { StoryTeaser } from "@/components/home/StoryTeaser";
 import { MenuPreview } from "@/components/home/MenuPreview";
+import { MadeYourWay } from "@/components/MadeYourWay";
 import { TheSpace } from "@/components/home/TheSpace";
 import { Founding } from "@/components/home/Founding";
 
@@ -52,6 +53,12 @@ export default async function HomePage({
       latitude: site.geo.lat,
       longitude: site.geo.lng,
     },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: openingHours.opens,
+      closes: openingHours.closes,
+    },
     sameAs: [site.instagramUrl],
   };
 
@@ -73,6 +80,7 @@ function Home() {
       <Manifesto />
       <StoryTeaser />
       <MenuPreview />
+      <MadeYourWay />
       <TheSpace />
       <Founding />
     </>

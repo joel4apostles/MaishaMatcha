@@ -16,6 +16,7 @@
   "cta": {
     "joinWaitlist": "Unirse a la lista",
     "toMenu": "Ver la carta completa",
+    "menu": "Ver la carta",
     "toStory": "Leer la historia completa",
     "toWaitlist": "Reservar plaza",
     "create": "Crea tu bebida"
@@ -41,6 +42,7 @@
       "eyebrow": "La carta",
       "title": "Tés de Japón",
       "line": "Batido en el cuenco, vertido sobre hielo, leche y lo que elijas.",
+      "photoAlt": "Tres bebidas de matcha en la barra; una mano levanta la del centro.",
       "videoAlt": "Un barista vierte matcha desde un cuenco negro sobre hielo, leche y ube en un vaso maisha.",
       "videoCaption": "En la barra",
       "videoPause": "Pausa",
@@ -58,6 +60,18 @@
       "alt2": "Un chasen sobre una bandeja de madera, en la barra de azulejo verde.",
       "alt3": "Un banco con cojines junto al cristal, bajo un marco de madera clara.",
       "visitEyebrow": "Visítanos"
+    },
+    "made": {
+      "eyebrow": "A tu manera",
+      "title": "Ningún vaso es igual",
+      "line": "Bebidas que nos han pedido en la barra. Cuéntanos la tuya, o empieza por aquí.",
+      "lineBar": "Bebidas que nos han pedido en la barra. Si buscas algo que no está aquí, pregúntanos.",
+      "violet": "Matcha con leche y una crema violeta.",
+      "pink": "Bebida rosada con crema violeta y fruta roja en el fondo.",
+      "cloud": "Matcha con crema de matcha por encima.",
+      "sparkling": "Matcha con burbujas y fruta amarilla en el fondo.",
+      "magenta": "Bebida de color magenta con matcha por encima.",
+      "hands": "Unas manos ofrecen un matcha con crema rosada."
     },
     "founding": {
       "eyebrow": "Socios fundadores",
@@ -83,21 +97,22 @@
     "errorConsent": "Marca la casilla para continuar.",
     "errorRate": "Demasiados intentos. Prueba en un minuto.",
     "errorGeneric": "Algo no ha ido bien. Inténtalo de nuevo.",
-    "successConfirm": "Te hemos enviado un correo. Confírmalo para recibir noticias de la apertura."
+    "successConfirm": "Te hemos enviado un correo. Confírmalo para recibir nuestras noticias."
   },
   "menu": {
     "eyebrow": "La carta",
     "title": "Tres matchas, tres tierras",
     "intro": "Cada matcha llega de una región de Japón. En agua, como usucha, o con leche, como latte.",
-    "closing": "Cincuenta socios fundadores estrenarán esta carta.",
+    "closing": "Te esperamos en la barra, en Plaza Cetina.",
     "priceNote": "Precios en euros, IVA incluido. 100 % té japonés de origen.",
     "price": "Precio",
     "sectionsAria": "Secciones de la carta",
     "phrase": "Wa kei sei jaku: armonía, respeto, pureza, calma.",
     "prepare": "Crea tu bebida con {name}",
+    "photoAlt": "Matcha latte con hielo en un vaso maisha, sobre la barra de azulejo verde.",
     "yoursEyebrow": "A tu manera",
     "yoursTitle": "Leche, extras, tu receta",
-    "yoursBody": "Cualquier matcha o té como latte (+{delta}), con leche o avena. Y si quieres, una capa más."
+    "yoursBody": "Cualquier matcha o té como latte (+{delta}), con leche, avena, almendra o coco. Y si quieres, una capa más."
   },
   "story": {
     "eyebrow": "Historia",
@@ -129,14 +144,14 @@
     "provisional": "Texto provisional, pendiente de revisión legal.",
     "notice": {
       "title": "Aviso legal",
-      "p1": "maisha matcha es un proyecto en fase de apertura en Murcia, España. Este sitio informa sobre el salón y recoge una lista de espera.",
-      "p2": "Los datos de titularidad, domicilio social y registro mercantil se publicarán antes de la apertura.",
+      "p1": "maisha matcha es un salón de matcha en Plaza Cetina, 3, Murcia, España. Este sitio informa sobre el salón, su carta y sus eventos.",
+      "p2": "Los datos de titularidad, domicilio social y registro mercantil están pendientes de publicar.",
       "p3": "Para cualquier consulta, escribe a hola@maishamatcha.es."
     },
     "privacy": {
       "title": "Privacidad",
       "intro": "Qué datos guardamos, para qué, cuánto tiempo y cómo puedes pedir que los borremos. Lo escribimos claro a propósito.",
-      "updated": "Actualizado el 9 de noviembre de 2026.",
+      "updated": "Actualizado el 25 de diciembre de 2026.",
       "sections": [
         {
           "title": "Quién es responsable",
@@ -144,7 +159,7 @@
         },
         {
           "title": "Lista de espera",
-          "body": "Tu nombre y tu correo, para avisarte antes de la apertura. Solo te escribimos si confirmas tu correo con el enlace que te enviamos; guardamos cuándo lo confirmaste. Base: tu consentimiento. Puedes retirarlo cuando quieras."
+          "body": "Tu nombre y tu correo, para enviarte noticias del salón y de las plazas de socio fundador. Solo te escribimos si confirmas tu correo con el enlace que te enviamos; guardamos cuándo lo confirmaste. Base: tu consentimiento. Puedes retirarlo cuando quieras."
         },
         {
           "title": "Pedidos por la web",

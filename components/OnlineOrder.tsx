@@ -12,6 +12,8 @@ import { Link } from "@/i18n/navigation";
 import { productSlug, restoreLines } from "@/lib/shop";
 import { Numeral } from "@/components/Numeral";
 import { useHumanCheck } from "@/components/HumanCheck";
+import { DrinkPicture } from "@/components/DrinkPicture";
+import { hasPicture } from "@/lib/drinkPhoto";
 
 type Line = { uid: string; item: CatalogItem; quantity: number; modifierKeys: string[] };
 /** Section markers, as on the carta: kanji numerals in the brush face. */
@@ -172,6 +174,7 @@ export function OnlineOrder({
   // The sheet is a real modal: focus inside, Tab kept in, Escape closes,
   // the page behind does not scroll, focus returns to the row after.
   const sheetOpen = sheet != null;
+  const pictured = sheet != null && hasPicture(sheet.item);
   useEffect(() => {
     if (!sheetOpen) return;
     const root = dialogRef.current;
@@ -575,11 +578,12 @@ export function OnlineOrder({
             aria-modal="true"
             aria-labelledby="o-sheet"
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[90dvh] w-full max-w-xl flex-col bg-washi sm:rounded-[2px]"
+            className={`grid max-h-[90dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] bg-washi sm:rounded-[2px] max-w-xl ${pictured ? "grid-cols-[38%_minmax(0,1fr)]" : "grid-cols-1"}`}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-wood/30 px-6 pb-4 pt-6">
+            {pictured ? <DrinkPicture item={sheet.item} modifierKeys={sheet.modifierKeys} /> : null}
+            <div className={`flex items-start justify-between gap-2 border-b border-wood/30 pb-4 pt-6 ${pictured ? "pl-5 pr-3 sm:px-6" : "px-6"}`}>
               <div className="flex min-w-0 items-center gap-4">
-                <span aria-hidden="true" className="size-10 shrink-0 rounded-full ring-1 ring-sumi/15" style={{ backgroundColor: sheet.item.color }} />
+                {pictured ? null : <span aria-hidden="true" className="size-10 shrink-0 rounded-full ring-1 ring-sumi/15" style={{ backgroundColor: sheet.item.color }} />}
                 <div className="min-w-0">
                   <h2 id="o-sheet" className="font-serif text-[1.75rem] font-light leading-tight">
                     {sheet.item.name}
@@ -593,7 +597,7 @@ export function OnlineOrder({
                 </svg>
               </button>
             </div>
-            <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
+            <div className={`space-y-5 overflow-y-auto px-6 py-5 ${pictured ? "col-span-2" : ""}`}>
               {visibleGroups(sheet).map((g) => (
                 <fieldset key={g.slug}>
                   <legend className="mb-3 text-eyebrow uppercase text-sumi/70">
@@ -670,7 +674,7 @@ export function OnlineOrder({
                 {missing}
               </p>
             </div>
-            <div className="border-t border-wood/30 px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <div className={`border-t border-wood/30 px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] ${pictured ? "col-span-2" : ""}`}>
               <button
                 type="button"
                 onClick={confirm}

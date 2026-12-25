@@ -22,9 +22,16 @@ export const siteMapsUrl = `https://www.google.com/maps/search/?api=1&query=${en
   `maisha matcha, ${site.address}, ${site.city}`,
 )}`;
 
+/** From the founder's CafeRadar listing, confirmed 2026-12-25. Closed on Sundays. */
+export const openingHours = {
+  days: ["mon", "tue", "wed", "thu", "fri", "sat"],
+  opens: "09:30",
+  closes: "19:00",
+};
+
 const hours: Record<Locale, string> = {
-  es: "Mar a Dom · 8:00 a 18:00 (días por confirmar)",
-  en: "Tue to Sun · 8:00 to 18:00 (days to be confirmed)",
+  es: "Lun a Sáb · 9:30 a 19:00",
+  en: "Mon to Sat · 9:30 to 19:00",
 };
 
 export function siteHours(locale: Locale): string {

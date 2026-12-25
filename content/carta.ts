@@ -8,7 +8,7 @@ import type { AllergenId } from "@/lib/allergens";
  * flavours) are option groups, shared by the counter and, later, the web.
  *
  * Allergens are only filled where EU 1169/2011 makes them certain (dairy
- * milk = milk; oats = gluten). Everything else is for the owner to complete
+ * milk = milk; oats = gluten; almonds = nuts). Everything else is for the owner to complete
  * from the supplier's product sheets before opening.
  */
 type L = Record<Locale, string>;
@@ -79,6 +79,8 @@ export const cartaGroups: CartaGroup[] = [
     options: [
       { key: "leche.vaca", code: "LEC", hue: "#F1EADB", label: { es: "Leche", en: "Milk" }, priceDeltaCents: 0, allergens: ["milk"] },
       { key: "leche.avena", code: "AVE", hue: "#E6D9BC", label: { es: "Avena", en: "Oat" }, note: { es: "Vegetal", en: "Plant-based" }, priceDeltaCents: 0, allergens: ["gluten"] },
+      { key: "leche.almendra", code: "ALM", hue: "#EADFCB", label: { es: "Almendra", en: "Almond" }, note: { es: "Vegetal", en: "Plant-based" }, priceDeltaCents: 0, allergens: ["nuts"] },
+      { key: "leche.coco", code: "COC", hue: "#F5F0E4", label: { es: "Coco", en: "Coconut" }, note: { es: "Vegetal", en: "Plant-based" }, priceDeltaCents: 0 },
     ],
   },
   {

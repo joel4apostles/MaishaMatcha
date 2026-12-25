@@ -47,8 +47,8 @@ export const Business: GlobalConfig = {
         {
           type: "row",
           fields: [
-            { name: "openingTime", type: "text", defaultValue: "08:00", label: { es: "Abre", en: "Opens" }, admin: { description: "HH:MM" } },
-            { name: "closingTime", type: "text", defaultValue: "18:00", label: { es: "Cierra", en: "Closes" }, admin: { description: "HH:MM" } },
+            { name: "openingTime", type: "text", defaultValue: "09:30", label: { es: "Abre", en: "Opens" }, admin: { description: "HH:MM" } },
+            { name: "closingTime", type: "text", defaultValue: "19:00", label: { es: "Cierra", en: "Closes" }, admin: { description: "HH:MM" } },
           ],
         },
         {
@@ -69,7 +69,7 @@ export const Business: GlobalConfig = {
           type: "select",
           hasMany: true,
           label: { es: "Días abiertos", en: "Open days" },
-          defaultValue: ["tue", "wed", "thu", "fri", "sat", "sun"],
+          defaultValue: ["mon", "tue", "wed", "thu", "fri", "sat"],
           options: [
             { label: { es: "Lunes", en: "Monday" }, value: "mon" },
             { label: { es: "Martes", en: "Tuesday" }, value: "tue" },

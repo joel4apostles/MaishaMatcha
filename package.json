@@ -58,6 +58,7 @@
     "node": "24.x"
   },
   "overrides": {
-    "dompurify": "3.4.17"
+    "dompurify": "3.5.2",
+    "ws": "8.23.4"
   }
 }

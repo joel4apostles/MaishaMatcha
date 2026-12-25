@@ -5,7 +5,7 @@ hook). Update it with the `handoff` skill before ending any session that
 changed something. Keep it short: state, next steps, blockers. History
 belongs in git, plans in `POS-PLAN.md`, rules in `CLAUDE.md`.
 
-Last updated: 2026-11-13 (Opus 5.5 session).
+Last updated: 2026-12-25 (Opus 5.6 session).
 
 ## Where things stand
 
@@ -14,13 +14,12 @@ Last updated: 2026-11-13 (Opus 5.5 session).
   removed; apex = only 216.198.79.1, Vercel 308 apex → www. Keep the mail
   A/MX/SPF/DKIM/DMARC records at GoDaddy.)
   anon/authenticated have no usage on the `payload` schema (2026-11-07).
-- **Design** live and founder-led (see CLAUDE.md imagery + brand skill). Home
-  carta section: words LEFT, pour video RIGHT at 15rem, top-aligned (founder
-  checks two-column heights and shared edges at desktop width). Header
-  (2026-11-10): desktop Carta, Historia, Eventos, Tienda, Pedir | Cuenta,
-  ES/EN; phone header (Pedir + Menú sheet) below 768px. Keep desktop nav and
-  the phone menu (`MobileMenu.tsx`) listing the same pages. /crea =
-  `LayerColumn`; real per-drink clips await the shoot (list below).
+- **The salon is open** (since 2026-11-07; Mon to Sat 9:30 to 19:00, closed
+  Sunday; milks: dairy, oat, almond, coconut). The site no longer says "before the opening".
+- **Photo release (2026-12-25)**: the founder's drink photos on home, carta,
+  pedir and /crea; rules in CLAUDE.md (drink photos). Mocks: claude.ai canvas
+  KC4gJmrgRrqzmPew5HEwaA. Two-column rows: founder checks heights and shared
+  edges at desktop width. Desktop nav and `MobileMenu.tsx` list the same pages.
 - **Admin sign-in is two-step** (`payload-totp`, forceSetup; see CLAUDE.md).
   Joel uses the TEST owner account. Real owner: sidebar Atajos → Invitar a
   alguien → copy the link (until Resend) → set password → scan QR; then untick Activo
@@ -37,19 +36,8 @@ Last updated: 2026-11-13 (Opus 5.5 session).
   one fixed product, pickup at the bar or posted in Spain, /admin/cajas,
   events for founders + paid-up subscribers, event types. OFF until Empresa
   is filled and Stripe keys exist.
-- **Waitlist fixed 2026-11-12**: sign-ups were DROPPED while Resend is unset;
-  now stored as members (tier waitlist, consent) first. Admin: Atajos → Lista
-  de espera. Sign-ups before this fix are lost (only a log line). Joel to
-  test once: sign up with his own email, check the list.
-- **Barra v2 (till) built 2026-11-12** like mock 5 (canvas "maisha barra mocks"):
-  most-ordered row, tabs, coloured cards, options beside the order with the
-  drink picture, name to call (on the KDS). Cash and card screens unchanged.
-- **Admin v2 (2026-11-13)**: sidebar in the order of the day (Hoy: Abrir la caja,
-  Lista de espera, Cajas del mes, Invitar), icons, "Más herramientas" folded;
-  audit 2026-11-13: waitlist is double opt-in now (confirm link in the email),
-  counter names cleared after handover;
-  dashboard in paper and ink (founder chose it over frosted glass on the
-  "maisha admin v2" canvas).
+- **Till, admin, waitlist** (2026-11-12/13): Barra v2, admin in paper and ink,
+  waitlist stored first with double opt-in. Details in CLAUDE.md.
 - **Subscriber welcome email** (2026-11-12, `premiumWelcomeEmail`): once per
   subscription when it turns active; sends only once Resend is set.
 - **Security audit 2026-11-09**: three reviewers + mechanical checks; every
@@ -58,10 +46,19 @@ Last updated: 2026-11-13 (Opus 5.5 session).
   DEFINER `payload.rate_limit_hit`) and Cloudflare Turnstile (off until keys).
   Vercel Firewall (DDoS, Hobby: 3 custom rules, 1 rate-limit rule) is the
   outer layer; app-level checks stay necessary.
-- 175 tests pass (27 files); phase1 always runs first (vitest.config.ts).
+- 188 tests pass (30 files); phase1 always runs first (vitest.config.ts).
 
 ## Next
 
+- **Joel, after the photo release**: in /admin Empresa set Mon to Sat, 09:30 to
+  19:00 (the saved row wins over the new defaults); add the milks almendra and
+  coco (or run `npm run seed` against production from his own terminal).
+  Confirm they cost nothing extra, that photos 31/24/28 are mango/strawberry/
+  ube, and that the people whose hands show agree. Send the original photos.
+  "Cata de apertura" event is outdated. The legal notice still lacks the
+  owner's identity (name, NIF): needed now that the salon is open.
+- **Engineering, next piece**: the dashboard's premium pass (asked 2026-12-25;
+  mock it first, not started).
 - **REMIND JOEL FIRST (asked 2026-11-10): Turnstile keys.** Steps in auto-memory
   `turnstile-setup.md` (Cloudflare widget → 2 Vercel env vars, Production →
   redeploy → test waitlist + sign-in). Drop this line once he confirms.

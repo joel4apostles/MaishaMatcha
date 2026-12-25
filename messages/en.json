@@ -16,6 +16,7 @@
   "cta": {
     "joinWaitlist": "Join the list",
     "toMenu": "See the full menu",
+    "menu": "See the menu",
     "toStory": "Read the full story",
     "toWaitlist": "Reserve a place",
     "create": "Create your drink"
@@ -41,6 +42,7 @@
       "eyebrow": "The menu",
       "title": "Teas from Japan",
       "line": "Whisked in the bowl, poured over ice, milk and whatever you choose.",
+      "photoAlt": "Three matcha drinks on the bar; a hand lifts the one in the middle.",
       "videoAlt": "A barista pours matcha from a black bowl over ice, milk and ube in a maisha cup.",
       "videoCaption": "At the bar",
       "videoPause": "Pause",
@@ -58,6 +60,18 @@
       "alt2": "A bamboo whisk on a wooden tray, on the green-tiled bar.",
       "alt3": "A bench with cushions by the glass, under a pale wooden frame.",
       "visitEyebrow": "Visit"
+    },
+    "made": {
+      "eyebrow": "Your way",
+      "title": "No two cups alike",
+      "line": "Drinks people have asked for at the bar. Tell us yours, or start here.",
+      "lineBar": "Drinks people have asked for at the bar. If you want something that is not here, ask us.",
+      "violet": "Matcha with milk and a violet cream.",
+      "pink": "A pink drink with violet cream and red fruit at the bottom.",
+      "cloud": "Matcha with matcha cream on top.",
+      "sparkling": "Sparkling matcha with yellow fruit at the bottom.",
+      "magenta": "A magenta drink with matcha on top.",
+      "hands": "Two hands offer a matcha with pink cream."
     },
     "founding": {
       "eyebrow": "Founding members",
@@ -83,21 +97,22 @@
     "errorConsent": "Tick the box to continue.",
     "errorRate": "Too many attempts. Try again in a minute.",
     "errorGeneric": "Something went wrong. Please try again.",
-    "successConfirm": "We have sent you an email. Confirm it to hear about the opening."
+    "successConfirm": "We have sent you an email. Confirm it to receive our news."
   },
   "menu": {
     "eyebrow": "The menu",
     "title": "Three matchas, three lands",
     "intro": "Each matcha comes from one region of Japan. In water, as usucha, or with milk, as a latte.",
-    "closing": "Fifty founding members will taste this menu first.",
+    "closing": "We are at the bar, in Plaza Cetina.",
     "priceNote": "Prices in euros, VAT included. All our tea comes from Japan.",
     "price": "Price",
     "sectionsAria": "Menu sections",
     "phrase": "Wa kei sei jaku: harmony, respect, purity, tranquillity.",
     "prepare": "Create your drink with {name}",
+    "photoAlt": "Iced matcha latte in a maisha cup, on the green-tiled bar.",
     "yoursEyebrow": "Your way",
     "yoursTitle": "Milk, extras, your recipe",
-    "yoursBody": "Any matcha or tea as a latte (+{delta}), with milk or oat. And if you like, one more layer."
+    "yoursBody": "Any matcha or tea as a latte (+{delta}), with milk, oat, almond or coconut. And if you like, one more layer."
   },
   "story": {
     "eyebrow": "Story",
@@ -129,14 +144,14 @@
     "provisional": "Provisional text, pending legal review.",
     "notice": {
       "title": "Legal notice",
-      "p1": "maisha matcha is a project opening in Murcia, Spain. This site describes the salon and collects a waiting list.",
-      "p2": "Ownership, registered address and company registry details will be published before the opening.",
+      "p1": "maisha matcha is a matcha salon at Plaza Cetina, 3, Murcia, Spain. This site describes the salon, its menu and its events.",
+      "p2": "Ownership, registered address and company registry details are still to be published.",
       "p3": "For any question, write to hola@maishamatcha.es."
     },
     "privacy": {
       "title": "Privacy",
       "intro": "What data we keep, why, for how long, and how to ask us to delete it. Written plainly on purpose.",
-      "updated": "Updated 9 November 2026.",
+      "updated": "Updated 25 December 2026.",
       "sections": [
         {
           "title": "Who is responsible",
@@ -144,7 +159,7 @@
         },
         {
           "title": "Waiting list",
-          "body": "Your name and email, to tell you before the opening. We only write once you confirm your email with the link we send; we keep when you confirmed. Basis: your consent. You can withdraw it at any time."
+          "body": "Your name and email, to send you news of the salon and the founding places. We only write once you confirm your email with the link we send; we keep when you confirmed. Basis: your consent. You can withdraw it at any time."
         },
         {
           "title": "Web orders",

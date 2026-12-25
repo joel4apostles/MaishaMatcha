@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Section } from "@/components/Section";
 import { Eyebrow } from "@/components/Eyebrow";
@@ -5,7 +6,7 @@ import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Reveal";
 import { QuietLink } from "@/components/Button";
 import { TastingCard } from "@/components/TastingCard";
-import { PourVideo } from "@/components/PourVideo";
+import barServing from "@/public/images/drinks/bar-serving.jpg";
 import { carta } from "@/content/carta";
 import { itemSlug } from "@/lib/carta";
 import type { Locale } from "@/i18n/routing";
@@ -13,7 +14,7 @@ import type { Locale } from "@/i18n/routing";
 /**
  * The carta on the home page: the three matchas as the same tasting cards
  * the carta page uses (one source, one look), then one way onward. Beside
- * the title, on the right, a real pour at the bar (PourVideo).
+ * the title, on the right, three drinks served at the bar.
  */
 export function MenuPreview() {
   const t = useTranslations("home.menuPreview");
@@ -23,11 +24,9 @@ export function MenuPreview() {
   const matchas = carta.find((c) => c.slug === "matcha")?.items ?? [];
   return (
     <Section ariaLabel={t("eyebrow")} className="border-t border-wood/25">
-      {/* The words on the left like every numbered section above, the pour
-          beside them on the right (founder, 2026-11-08: one reading line).
-          Sized so both columns stand the same height: the picture is no
-          taller than the words, so neither leaves an empty band. */}
-      <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] md:gap-16">
+      {/* The words on the left like every numbered section above (founder,
+          2026-11-08: one reading line), the photograph beside them. */}
+      <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:gap-16">
         <Reveal>
           <Eyebrow numeral="三">{t("eyebrow")}</Eyebrow>
           <Headline className="mt-5">{t("title")}</Headline>
@@ -37,7 +36,7 @@ export function MenuPreview() {
           </div>
         </Reveal>
         <Reveal>
-          <PourVideo className="mx-auto w-full max-w-[22rem] md:mr-0" />
+          <Image src={barServing} alt={t("photoAlt")} placeholder="blur" sizes="(min-width: 1100px) 620px, (min-width: 768px) 55vw, 100vw" className="h-auto w-full rounded-[2px]" />
         </Reveal>
       </div>
       <Reveal className="mt-14">

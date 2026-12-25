@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Reveal";
 import { RecipeBuilder } from "@/components/RecipeBuilder";
+import { MadeYourWay } from "@/components/MadeYourWay";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 
@@ -37,6 +38,7 @@ export default async function CreatePage({
 function CreateContent() {
   const t = useTranslations("create");
   return (
+    <>
     <Section>
       <Reveal>
         <Eyebrow>{t("eyebrow")}</Eyebrow>
@@ -50,5 +52,7 @@ function CreateContent() {
         <RecipeBuilder />
       </div>
     </Section>
+    <MadeYourWay atBar />
+    </>
   );
 }

@@ -5,6 +5,7 @@ import matchaPowder from "@/public/images/matcha-powder.jpg";
 import { WordReveal } from "@/components/WordReveal";
 import { inkButtonClass } from "@/components/Button";
 import { Link } from "@/i18n/navigation";
+import { siteMapsUrl } from "@/content/site";
 import { riseDelay } from "./motion";
 
 /**
@@ -18,6 +19,7 @@ import { riseDelay } from "./motion";
 export function Hero() {
   const t = useTranslations("home.hero");
   const cta = useTranslations("cta");
+  const footer = useTranslations("footer");
   return (
     <section className="dark-band relative -mt-16 flex min-h-[100svh] flex-col overflow-hidden bg-sumi px-5 pt-16 sm:px-8">
       <Image
@@ -56,15 +58,17 @@ export function Hero() {
               </h1>
               <p className="sr-only">{t("ichigo")}</p>
               <div className="anim-rise mt-9 flex flex-wrap items-center gap-x-7 gap-y-3" style={riseDelay(1300)}>
-                <a href="#socios" className={inkButtonClass}>
-                  {cta("joinWaitlist")}
-                </a>
-                <Link
-                  href="/menu"
+                <Link href="/menu" className={inkButtonClass}>
+                  {cta("menu")}
+                </Link>
+                <a
+                  href={siteMapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex min-h-[44px] items-center text-sm text-sumi underline decoration-sumi/40 decoration-1 underline-offset-4 transition-colors hover:decoration-sumi"
                 >
-                  {cta("toMenu")}
-                </Link>
+                  {footer("directions")}
+                </a>
               </div>
             </div>
 
