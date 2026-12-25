@@ -38,6 +38,7 @@ export async function registerDeviceAction(
     console.error("[pos] device registration failed", err);
     return { error: "failed" };
   }
+  if (!result.ok && result.reason === "code") redirect("/admin/seguridad?volver=%2Fpos%2Fregistrar");
   if (!result.ok) return { error: result.reason === "name" ? "name" : "owner" };
   redirect("/pos");
 }

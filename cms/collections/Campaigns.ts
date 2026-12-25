@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { requireFreshCode } from "@/lib/auth/sessions";
 import { hasRole } from "@/lib/auth/roles";
 import { query, sql, table } from "../db";
 import { owner, ownerOrManager } from "../access";
@@ -33,7 +34,10 @@ export const Campaigns: CollectionConfig = {
         if (data.status === "approved" && !hasRole(req.user, "owner")) {
           throw new Error("Solo la propietaria o el propietario puede aprobar el envío.");
         }
-        if (data.status === "approved" && originalDoc?.status !== "approved") data.approvedBy = req.user?.id;
+        if (data.status === "approved" && originalDoc?.status !== "approved") {
+          await requireFreshCode(req); // It goes out to every opted-in member.
+          data.approvedBy = req.user?.id;
+        }
         return data;
       },
     ],

@@ -15,19 +15,14 @@ export const MenuItems: CollectionConfig = {
   labels: { singular: { es: "Bebida", en: "Drink" }, plural: { es: "Carta", en: "Menu" } },
   admin: {
     useAsTitle: "name",
-    defaultColumns: ["name", "category", "priceCents", "available", "signature"],
+    defaultColumns: ["name", "priceCents", "category", "available", "signature"],
   },
   defaultSort: "order",
   access: editorialAccess,
   fields: [
+    // First what changes from day to day: photo, prices, sold out, home page.
+    { name: "photo", type: "upload", relationTo: "media", label: { es: "Foto", en: "Photo" } },
     { name: "name", type: "text", required: true, label: { es: "Nombre", en: "Name" } },
-    {
-      name: "category",
-      type: "relationship",
-      relationTo: "menu-categories",
-      required: true,
-      label: { es: "Categoría", en: "Category" },
-    },
     {
       type: "row",
       fields: [
@@ -38,7 +33,7 @@ export const MenuItems: CollectionConfig = {
           min: 0,
           validate: integerCents,
           label: { es: "Precio en barra (céntimos)", en: "Bar price (cents)" },
-          admin: { description: { es: "IVA incluido. 450 = 4,50 €.", en: "VAT included. 450 = 4.50 €." } },
+          admin: { description: { es: "IVA incluido.", en: "VAT included." } },
         },
         {
           name: "onlinePriceCents",
@@ -49,6 +44,28 @@ export const MenuItems: CollectionConfig = {
           admin: { description: { es: "Vacío = mismo precio que en barra.", en: "Empty = same price as at the bar." } },
         },
       ],
+    },
+    {
+      name: "available",
+      type: "checkbox",
+      defaultValue: true,
+      label: { es: "Disponible", en: "Available" },
+      admin: { description: { es: "Desmarca para \"agotado\" en la web y en la barra.", en: "Untick for \"sold out\" on the website and at the bar." } },
+    },
+    {
+      name: "signature",
+      type: "checkbox",
+      defaultValue: false,
+      label: { es: "Destacado en la portada", en: "Featured on the home page" },
+      admin: { description: { es: "Cuatro como máximo.", en: "Up to four." } },
+    },
+    {
+      name: "category",
+      type: "relationship",
+      relationTo: "menu-categories",
+      required: true,
+      label: { es: "Categoría", en: "Category" },
+      admin: { components: { Cell: "/cms/components/CategoryCell#CategoryCell" } },
     },
     {
       name: "taxRate",
@@ -77,13 +94,6 @@ export const MenuItems: CollectionConfig = {
       },
     },
     {
-      name: "available",
-      type: "checkbox",
-      defaultValue: true,
-      label: { es: "Disponible", en: "Available" },
-      admin: { description: { es: "Desmarca para \"agotado\" en la web y en la barra.", en: "Untick for \"sold out\" on the website and at the bar." } },
-    },
-    {
       name: "allergens",
       type: "select",
       hasMany: true,
@@ -110,14 +120,6 @@ export const MenuItems: CollectionConfig = {
     },
     { name: "description", type: "textarea", required: true, localized: true, label: { es: "Descripción", en: "Description" } },
     { name: "origin", type: "text", localized: true, label: { es: "Origen", en: "Origin" } },
-    {
-      name: "signature",
-      type: "checkbox",
-      defaultValue: false,
-      label: { es: "Firma", en: "Signature" },
-      admin: { description: { es: "Aparece en la portada (máximo 4).", en: "Shown on the home page (up to 4)." } },
-    },
-    { name: "photo", type: "upload", relationTo: "media", label: { es: "Foto", en: "Photo" } },
     {
       name: "ritual",
       type: "textarea",

@@ -20,6 +20,7 @@ import * as migration_20261109_120000_rate_limits from './20261109_120000_rate_l
 import * as migration_20261112_182940_welcome_email from './20261112_182940_welcome_email';
 import * as migration_20261113_173257_consent_time from './20261113_173257_consent_time';
 import * as migration_20261225_201225_opening_hours from './20261225_201225_opening_hours';
+import * as migration_20261225_222843_security_sessions from './20261225_222843_security_sessions';
 
 export const migrations = [
   {
@@ -130,6 +131,11 @@ export const migrations = [
   {
     up: migration_20261225_201225_opening_hours.up,
     down: migration_20261225_201225_opening_hours.down,
-    name: '20261225_201225_opening_hours'
+    name: '20261225_201225_opening_hours',
+  },
+  {
+    up: migration_20261225_222843_security_sessions.up,
+    down: migration_20261225_222843_security_sessions.down,
+    name: '20261225_222843_security_sessions'
   },
 ];

@@ -63,7 +63,14 @@ export const LIMITS = {
     { key: `login:ipday:${ip}`, limit: 100, windowSeconds: DAY },
     ...(email ? [{ key: `login:email:${norm(email)}`, limit: 20, windowSeconds: HOUR }] : []),
   ],
-} satisfies Record<string, (ip: string, email?: string) => Rule[]>;
+  /** Authenticator codes typed, per person. */
+  code: (userId: number) => [{ key: `code:user:${userId}`, limit: 20, windowSeconds: 15 * MIN }],
+  /** Backup codes are long, but ten tries an hour is plenty. */
+  backupCode: (ip: string, userId: number) => [
+    { key: `backup:user:${userId}`, limit: 10, windowSeconds: HOUR },
+    { key: `backup:ip:${ip}`, limit: 10, windowSeconds: HOUR },
+  ],
+};
 
 /** The client's address as the platform reports it (Vercel's header cannot be forged). */
 export function clientIp(h: Pick<Headers, "get"> | null | undefined) {

@@ -1,0 +1,32 @@
+name: Security
+
+# Every change, and every Monday: new advisories appear without us changing anything.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Packages and secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Leaked secrets
+        run: node scripts/check-secrets.mjs
+      # Reads the lockfile only: nothing is installed or run.
+      - name: Vulnerable packages
+        if: always()
+        run: node scripts/check-deps.mjs

@@ -1,6 +1,8 @@
 import { APIError, type CollectionConfig } from "payload";
 import { hiddenField, owner, ownerField, ownerOrManager } from "../access";
 import { shipToFields } from "../shipTo";
+import { requireFreshCode } from "@/lib/auth/sessions";
+import { writeAudit } from "../audit";
 
 /**
  * Customer accounts. Optional: nobody needs one to order. Signing in is by
@@ -21,6 +23,7 @@ export const Members: CollectionConfig = {
     // cancel the subscription first, then delete.
     beforeDelete: [
       async ({ id, req }) => {
+        await requireFreshCode(req);
         const { subscriptionLive } = await import("@/lib/premium");
         if (await subscriptionLive(req.payload, Number(id))) {
           throw new APIError("Tiene una suscripción activa: cancélala en Stripe antes de borrar al socio.", 400, null, true);
@@ -29,6 +32,7 @@ export const Members: CollectionConfig = {
         // addresses off the kept orders, bookings removed.
         const { scrubMemberData } = await import("@/lib/members");
         await scrubMemberData(req.payload, Number(id), req);
+        if (req.user) await writeAudit(req, { action: "member.delete", entity: "members", entityId: Number(id) });
       },
     ],
     beforeValidate: [

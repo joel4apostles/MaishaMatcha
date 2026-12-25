@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { askForCode } from "./askCode";
 import { inviteAction } from "./inviteActions";
 
 type Words = {
@@ -22,7 +23,10 @@ export function InviteForm({ w }: { w: Words }) {
       setResult(null);
       setCopied(false);
       const email = String(form.get("email") ?? "");
-      const r = await inviteAction({ name: String(form.get("name") ?? ""), email, role: String(form.get("role")) as "manager" }).catch(() => ({ ok: false as const, error: "generic" }));
+      const send = () => inviteAction({ name: String(form.get("name") ?? ""), email, role: String(form.get("role")) as "manager" }).catch(() => ({ ok: false as const, error: "generic" }));
+      let r = await send();
+      // Adding someone needs a recent code; ask, then send the same again.
+      if (!r.ok && r.error === "code" && (await askForCode())) r = await send();
       if (r.ok) setResult({ link: r.link, sent: r.sent, email });
       else setError(w.errors[(r.error as keyof Words["errors"]) in w.errors ? (r.error as keyof Words["errors"]) : "generic"]);
     });

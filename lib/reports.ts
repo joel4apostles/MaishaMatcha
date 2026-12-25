@@ -31,6 +31,10 @@ export type Today = {
   byChannel: Record<string, number>;
   byMethod: Record<string, number>;
   topItems: { name: string; quantity: number; cents: number }[];
+  /** Drinks exactly as ordered (item + options), most sold first. */
+  topDrinks: { name: string; options: { key: string; label: string }[]; menuItemId: number | null; quantity: number }[];
+  /** Cents taken in each hour of the Spanish day (0 to 23). */
+  byHour: number[];
   onShift: { name: string; since: string }[];
 };
 
@@ -50,6 +54,7 @@ export async function today(payload: Payload, date = new Date()): Promise<Today>
   for (const p of payments.docs) byMethod[p.method] = (byMethod[p.method] ?? 0) + p.amountCents;
   const byChannel: Record<string, number> = {};
   const items = new Map<string, { quantity: number; cents: number }>();
+  const drinks = new Map<string, Today["topDrinks"][number]>();
   for (const o of orders) {
     byChannel[o.channel] = (byChannel[o.channel] ?? 0) + o.totalCents;
     for (const l of o.lines ?? []) {
@@ -57,8 +62,15 @@ export async function today(payload: Payload, date = new Date()): Promise<Today>
       it.quantity += l.quantity;
       it.cents += l.unitCents * l.quantity;
       items.set(l.name, it);
+      const options = ((l.modifiers as { key?: string; label?: string }[] | null) ?? []).map((m) => ({ key: m.key ?? "", label: m.label ?? "" }));
+      const id = `${l.name}|${options.map((m) => m.key).sort().join(",")}`;
+      const d = drinks.get(id) ?? { name: l.name, options, menuItemId: l.menuItem == null ? null : rid(l.menuItem), quantity: 0 };
+      d.quantity += l.quantity;
+      drinks.set(id, d);
     }
   }
+  const byHour = Array.from({ length: 24 }, () => 0);
+  for (const p of payments.docs) byHour[Number(new Date(p.createdAt).toLocaleString("en-GB", { timeZone: TZ, hour: "2-digit", hourCycle: "h23" }))] += p.amountCents;
   const gross = payments.docs.reduce((s, p) => s + p.amountCents, 0);
   const refundsCents = refunds.docs.reduce((s, r) => s + r.amountCents, 0);
   return {
@@ -73,6 +85,8 @@ export async function today(payload: Payload, date = new Date()): Promise<Today>
       .map(([name, v]) => ({ name, ...v }))
       .sort((a, b) => b.quantity - a.quantity)
       .slice(0, 5),
+    topDrinks: [...drinks.values()].sort((a, b) => b.quantity - a.quantity).slice(0, 3),
+    byHour,
     onShift: shifts.docs.map((s) => ({
       name: typeof s.openedBy === "object" && s.openedBy ? s.openedBy.name : "",
       since: s.openedAt,

@@ -87,9 +87,13 @@ Reduced palette, 2–3 colors maximum, much negative space.
     bento focus-dim (others to 75%, never below AA).
 - Camera work (founder, 2026-12-25, replaces the old ban on parallax and
   pinned scenes): `cine` slow drift inside a frame, `cine-open` one picture
-  opening to the full screen, `hero-leave`, and ONE pinned scene on the site,
-  the pour (`PourFilm`, home). CSS scroll timelines, still under reduced
+  opening to the full screen, and `hero-leave`. No pinned scenes. CSS scroll timelines, still under reduced
   motion. Never on pages where people order or pay. Still no blur, no loops.
+- HOME HERO, INTERACTIVE (founder, 2026-12-26): the salon, then the pour beside
+  it. Swipe or drag moves between salon, both and film; layers drift with the
+  pointer; the divide leans a little; dragging the resting cup pours. Every
+  gesture has a button, no bounce, nothing loops, still under reduced motion.
+  The exception to "no parallax"; nowhere else.
 
 ## Tone of voice (ES first, then EN)
 - Poetic, sober, almost silent. Short sentences. Concrete nouns.

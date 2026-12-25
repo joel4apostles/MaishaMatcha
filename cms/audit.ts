@@ -24,7 +24,14 @@ export type AuditAction =
   | "po.received"
   | "box.shipped"
   | "box.collected"
-  | "staff.invite";
+  | "staff.invite"
+  | "staff.new-device"
+  | "staff.sessions-closed"
+  | "staff.backup-codes"
+  | "staff.backup-code-used"
+  | "staff.code-removed"
+  | "report.export"
+  | "member.delete";
 
 type Entry = {
   action: AuditAction;

@@ -236,17 +236,6 @@
       animation-range: 0 100svh;
     }
   }
-  /* The pour: tall enough to scroll through, the stage held in view. */
-  @media (min-width: 48rem) and (pointer: fine) and (scripting: enabled) {
-    .film {
-      height: 260svh;
-    }
-    .film-stage {
-      position: sticky;
-      top: 4rem;
-      height: calc(100svh - 4rem);
-    }
-  }
 }
 @keyframes cine-drift {
   from {
@@ -267,6 +256,128 @@
 @keyframes hero-leave {
   to {
     transform: translateY(22%) scale(1.1);
+  }
+}
+
+/*
+ * The home hero (components/home/HeroStage.tsx writes the variables).
+ * --slide: 1 the film is off to the right, 0 it is in place. --seam: the
+ * film's left edge, --tall: its bottom edge, both in %. --film: the picture
+ * inside it. --x, --y: the pointer, -1 to 1, each layer at its own depth.
+ */
+.hero {
+  --slide: 1;
+  --seam: 100;
+  --tall: 56;
+  --film: none;
+  --film-size: 100%;
+  --card: 1;
+  --x: 0;
+  --y: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.hero-deep {
+  position: absolute;
+  inset: -20px -26px;
+}
+.hero-salon .hero-deep {
+  transform: translate3d(calc(var(--x) * -10px), calc(var(--y) * -6px), 0);
+}
+.hero-film {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 calc(100% - var(--tall) * 1%) calc(var(--seam) * 1%));
+  visibility: hidden;
+}
+.hero-video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--film-size);
+  max-width: none;
+  height: var(--film-size);
+  object-fit: cover;
+  transform-origin: 0 0;
+  transform: var(--film);
+}
+.hero[data-open] .hero-film {
+  visibility: visible;
+}
+.hero-film[data-rest] {
+  cursor: grab;
+}
+.hero[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+/* Lighter once nothing is written over the salon. */
+.hero-shade {
+  opacity: calc(0.1 + var(--card) * 0.15);
+}
+.hero-card-layer {
+  opacity: var(--card);
+}
+.hero-card {
+  translate: calc(var(--x) * 7px) calc(var(--y) * 4px);
+}
+.hero-brush {
+  translate: calc(var(--x) * 5px) calc(var(--y) * 3px);
+}
+.hero-powder {
+  transform: scale(1.12) translate3d(calc(var(--x) * 10px), calc(var(--y) * 10px), 0);
+}
+/* Resting on the card thins the veil: the mark pressed in the powder shows. */
+.hero-veil {
+  transition: background-color 0.9s ease-out;
+}
+@media (hover: hover) {
+  .hero-card:hover .hero-veil {
+    background-color: color-mix(in srgb, var(--color-matcha) 86%, transparent);
+  }
+}
+.hero-keys {
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: calc(100% - var(--tall) * 1% + 1rem);
+}
+/* Phones: the hint sits above the two buttons. */
+.hero-hint {
+  position: absolute;
+  left: 0;
+  bottom: 3.5rem;
+}
+.hero-card {
+  max-width: 37rem;
+}
+.hero[data-view="0"] .hero-keys {
+  bottom: 1rem;
+}
+@media (min-width: 64rem), (min-width: 40rem) and (orientation: landscape) {
+  .hero-hint {
+    position: static;
+  }
+  .hero-salon {
+    transform: translate3d(calc((1 - var(--slide)) * -14.5%), 0, 0);
+  }
+  /* Never wider than the salon's half, wherever the divide leans. */
+  .hero-card {
+    max-width: min(37rem, calc(47vw - max(3.5rem, 50vw - 42.5rem) - 1rem));
+  }
+  .hero-keys,
+  .hero[data-view="0"] .hero-keys {
+    bottom: 1rem;
+    left: calc(50% + 1rem);
+    right: 1rem;
+  }
+  .hero[data-view="2"] .hero-keys {
+    left: 1rem;
+  }
+}
+
+/* A phone on its side: the words need the room more than the brush. */
+@media (min-width: 40rem) and (max-width: 63.99rem) and (orientation: landscape) {
+  .hero-brush {
+    display: none !important;
   }
 }
 

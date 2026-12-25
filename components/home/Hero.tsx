@@ -6,37 +6,42 @@ import { WordReveal } from "@/components/WordReveal";
 import { inkButtonClass } from "@/components/Button";
 import { Link } from "@/i18n/navigation";
 import { siteMapsUrl } from "@/content/site";
+import { HeroStage } from "./HeroStage";
 import { riseDelay } from "./motion";
 
 /**
- * The opening: the salon, full bleed, under the transparent header, and a
- * matcha card in the lower left, mounted like a shikishi board (a fine
- * inner hairline). Beside the words, 一期一会 (ichigo ichie, "one time,
- * one meeting", the tea ceremony's own phrase) is brushed in vertically,
- * top to bottom, and a small sumi seal is pressed once at the end.
- * Each effect plays once; reduced motion shows everything still.
+ * The opening: the salon, full bleed under the transparent header, the pour
+ * beside it (HeroStage), and a matcha card in the lower left, mounted like a
+ * shikishi board (a fine inner hairline). Beside the words, 一期一会 (ichigo
+ * ichie, "one time, one meeting", the tea ceremony's own phrase) is brushed
+ * in vertically, and a small sumi seal is pressed once at the end.
  */
 export function Hero() {
   const t = useTranslations("home.hero");
   const cta = useTranslations("cta");
   const footer = useTranslations("footer");
   return (
-    <section className="dark-band relative -mt-16 flex min-h-[100svh] flex-col overflow-hidden bg-sumi px-6 pt-16 sm:px-8 lg:px-14">
-      <div className="hero-leave absolute inset-0">
-        <Image
-          src={salonPhoto}
-          alt={t("salonAlt")}
-          fill
-          priority
-          placeholder="blur"
-          sizes="100vw"
-          className="hero-settle object-cover object-[50%_40%] md:object-[50%_41%]"
-        />
-      </div>
-      <div aria-hidden="true" className="absolute inset-0 bg-sumi/25" />
-
-      <div className="relative mx-auto flex w-full max-w-page flex-1 flex-col justify-end pb-20 pt-24 sm:pb-20">
-        <div className="brand-band anim-rise relative max-w-[40rem] overflow-hidden rounded-[2px]" style={riseDelay(100)}>
+    <HeroStage
+      words={{
+        film: t("film"), pause: t("pause"), play: t("play"), again: t("again"),
+        salon: t("salon"), pourOnly: t("pourOnly"), back: t("back"), swipe: t("swipe"), pour: t("pour"),
+      }}
+      salon={
+        <div className="hero-leave absolute inset-0">
+          <Image
+            src={salonPhoto}
+            alt={t("salonAlt")}
+            fill
+            priority
+            placeholder="blur"
+            sizes="100vw"
+            draggable={false}
+            className="hero-settle object-cover object-[50%_38.5%]"
+          />
+        </div>
+      }
+    >
+        <div data-hero-card="" className="hero-card brand-band anim-rise pointer-events-auto relative w-full overflow-clip rounded-[2px]" style={riseDelay(100)}>
           {/* Real matcha powder under a flat green veil (AA-safe for sumi). */}
           <Image
             src={matchaPowder}
@@ -46,16 +51,16 @@ export function Hero() {
             sizes="(min-width: 768px) 1600px, 900px"
             quality={50}
             placeholder="blur"
-            className="origin-top-left scale-[3] object-cover"
+            className="hero-powder object-cover"
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-matcha/95" />
+          <div aria-hidden="true" className="hero-veil absolute inset-0 bg-matcha/95" />
           {/* Shikishi mount: a fine inner hairline. */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-2.5 rounded-[1px] border border-sumi/25 sm:inset-3" />
 
-          <div className="relative grid grid-cols-[minmax(0,1fr)_auto] gap-5 p-7 sm:gap-10 sm:p-11">
+          <div className="relative grid grid-cols-[minmax(0,1fr)_auto] gap-5 p-7 sm:gap-8 sm:p-10">
             <div>
               <p className="text-eyebrow uppercase text-sumi/85">{t("eyebrow")}</p>
-              <h1 className="mt-6 text-balance font-serif text-[clamp(1.9rem,2.6vw+1rem,3.25rem)] font-light leading-[1.12] tracking-[-0.01em] text-sumi">
+              <h1 className="mt-6 text-balance font-serif text-[clamp(1.85rem,2.2vw+1rem,3.1rem)] font-light leading-[1.12] tracking-[-0.01em] text-sumi">
                 <WordReveal text={t("line")} baseDelay={450} step={75} />
               </h1>
               <p className="sr-only">{t("ichigo")}</p>
@@ -75,7 +80,7 @@ export function Hero() {
             </div>
 
             {/* 一期一会, brushed vertically, signed with an outline seal beneath. */}
-            <div className="flex flex-col items-center gap-4">
+            <div className="hero-brush flex flex-col items-center gap-4">
               <span
                 lang="ja"
                 aria-hidden="true"
@@ -94,8 +99,6 @@ export function Hero() {
             </div>
           </div>
         </div>
-      </div>
-
-    </section>
+    </HeroStage>
   );
 }

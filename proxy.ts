@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
+import { adminCsp } from "./lib/csp";
 import { routing } from "./i18n/routing";
 
 const intl = createMiddleware(routing);
@@ -21,7 +22,11 @@ export default function proxy(request: NextRequest) {
     // is set too, so the API's messages (a wrong code) follow.
     const chosen = request.cookies.has("payload-lng");
     if (!chosen) headers.set("accept-language", "es");
+    // Next reads the nonce from this request header and puts it on its scripts.
+    const csp = adminCsp(btoa(crypto.randomUUID()));
+    headers.set("content-security-policy", csp);
     const response = NextResponse.next({ request: { headers } });
+    response.headers.set("content-security-policy", csp);
     if (!chosen) response.cookies.set("payload-lng", "es", { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
     return response;
   }
@@ -30,6 +35,7 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
   // Every path except API, media uploads, the counter (pos, kds), Next
-  // internals and files with an extension. The admin is included (above).
-  matcher: ["/((?!api|media|pos(?:/|$)|kds(?:/|$)|_next|_vercel|.*\\..*).*)"],
+  // internals and files with an extension. The admin is
+  // matched in full, dots included, so none of its addresses lacks its rules.
+  matcher: ["/admin/:path*", "/((?!api|media|pos(?:/|$)|kds(?:/|$)|_next|_vercel|.*\\..*).*)"],
 };

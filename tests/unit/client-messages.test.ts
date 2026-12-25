@@ -47,8 +47,7 @@ describe("translations sent to the browser", () => {
   it("leave the rest on the server, in both languages", () => {
     for (const all of [es, en]) {
       const picked = pickClientMessages(all);
-      expect(Object.keys(picked).sort()).toEqual(["account", "create", "cta", "footer", "home", "nav", "order", "rsvp", "waitlist"]);
-      expect(Object.keys(picked.home as object)).toEqual(["menuPreview"]);
+      expect(Object.keys(picked).sort()).toEqual(["account", "create", "cta", "footer", "nav", "order", "rsvp", "waitlist"]);
       expect(picked).not.toHaveProperty("legal");
       expect(picked).not.toHaveProperty("pos");
       expect(JSON.stringify(picked).length).toBeLessThan(JSON.stringify(all).length / 2);

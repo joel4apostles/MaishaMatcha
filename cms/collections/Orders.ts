@@ -14,7 +14,8 @@ export const Orders: CollectionConfig = {
   labels: { singular: { es: "Pedido", en: "Order" }, plural: { es: "Pedidos", en: "Orders" } },
   admin: {
     useAsTitle: "label",
-    defaultColumns: ["label", "status", "paymentStatus", "totalCents", "staff", "createdAt"],
+    defaultColumns: ["label", "lines", "totalCents", "status", "channel", "createdAt"],
+    components: { beforeListTable: ["/cms/components/OrderTabs#OrderTabs"] },
     description: { es: "Se crean desde la barra o la web. Aquí se consultan; no se editan.", en: "Created from the bar or the website. Viewed here; not edited." },
   },
   defaultSort: "-createdAt",
@@ -31,7 +32,7 @@ export const Orders: CollectionConfig = {
     ],
   },
   fields: [
-    { name: "label", type: "text", admin: { readOnly: true, description: { es: "Número visible: 0042", en: "Visible number: 0042" } } },
+    { name: "label", type: "text", label: { es: "Número", en: "Number" }, admin: { readOnly: true, description: { es: "Número visible: 0042", en: "Visible number: 0042" } } },
     {
       type: "row",
       fields: [
@@ -64,6 +65,7 @@ export const Orders: CollectionConfig = {
           required: true,
           defaultValue: "received",
           label: { es: "Estado", en: "Status" },
+          admin: { components: { Cell: "/cms/components/OrderCells#OrderStateCell" } },
           options: [
             { label: { es: "Recibido", en: "Received" }, value: "received" },
             { label: { es: "Preparando", en: "Preparing" }, value: "preparing" },
@@ -90,8 +92,8 @@ export const Orders: CollectionConfig = {
     {
       name: "lines",
       type: "array",
-      label: { es: "Líneas", en: "Lines" },
-      admin: { readOnly: true },
+      label: { es: "Qué", en: "What" },
+      admin: { readOnly: true, components: { Cell: "/cms/components/OrderCells#OrderLinesCell" } },
       fields: [
         { name: "menuItem", type: "relationship", relationTo: "menu-items", label: { es: "Producto", en: "Product" } },
         { name: "name", type: "text", required: true, label: { es: "Nombre", en: "Name" } },

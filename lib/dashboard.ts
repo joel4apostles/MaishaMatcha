@@ -19,7 +19,7 @@ export type SetupStep = { key: string; label: string; hint: string; done: boolea
 
 const EMPRESA = "/admin/globals/business";
 
-/** What must be true before the salon opens online, in the order to do it. */
+/** What the website and the till still need, in the order to do it. */
 export function setupSteps(s: SetupInput, lang: Lang = "es"): SetupStep[] {
   const L = (es: string, en: string) => (lang === "en" ? en : es);
   return [
@@ -116,14 +116,18 @@ export const SECONDARY = new Set([
 /** The dashboard's own words, per admin language. */
 export const DASH = {
   es: {
+    weekday: "El {day} pasado", closedNow: "Cerrado ahora.", closedToday: "Hoy está cerrado.", openUntil: "Abierto hasta las {t}.", opensAt: "Abre a las {t}.", atBar: "{names} en la barra.",
+    salesOf: "Ventas de hoy", preparing: "En preparación", nothingPreparing: "Nada en marcha.", top: "Lo más pedido hoy", byHour: "Ventas por hora", inProgress: "en marcha", tableN: "Mesa {n}",
+    line: "{orders} pedidos, {avg} de media.", newDevice: (where: string) => `Entrada nueva con tu cuenta: ${where}. ¿Eres tú?`, noCodes: "Crea tus códigos de repuesto, por si pierdes el teléfono",
+    everything: "Todo lo demás", everythingIntro: "Cada pantalla de la administración, los atajos y lo que falta por configurar.", shortcuts: "Atajos", waitlist: "Lista de espera", boxes: "Cajas del mes", invite: "Invitar a alguien",
     today: "Hoy", quick: "Accesos rápidos", openBar: "Abrir la caja", newProduct: "Nuevo producto", newEvent: "Nuevo evento", newLetter: "Nueva carta", seeSite: "Ver la web",
     sales: "Ventas", orders: "Pedidos", avg: "Ticket medio", onShift: "En turno", nobody: "Nadie", weekAgo: "Hace una semana", refunds: "Devoluciones",
-    setup: "Para abrir", next: "Siguiente", of: "de", stepsDone: "Pasos hechos", done: "hecho", todo: "pendiente",
+    setup: "Por completar", next: "Siguiente", of: "de", stepsDone: "Pasos hechos", done: "hecho", todo: "pendiente",
     pending: "Necesita tu atención", nothing: "Nada pendiente. Todo en orden.", salesToday: "Ventas de hoy", noSales: "Sin ventas todavía.",
     accountant: "Para la gestoría", invoicesCsv: "facturas del mes (CSV)", vatCsv: "IVA del mes (CSV)", all: "Todo", more: "Más",
     webOrders: (n: number) => `${n} ${n === 1 ? "pedido web o de mesa" : "pedidos web o de mesa"} por preparar`,
     refundFlags: (n: number) => `${n} ${n === 1 ? "pago marcado" : "pagos marcados"} DEVOLVER: devuélvelo en Stripe y marca el pedido como devuelto`,
-    po: (label: string, supplier: string, total: string) => `Pedido ${label} a ${supplier} por aprobar · ${total}`,
+    po: (label: string, supplier: string) => `El pedido ${label} a ${supplier} espera tu visto bueno`,
     letters: (n: number) => `${n} ${n === 1 ? "carta" : "cartas"} por email en borrador`,
     boxesShip: (n: number) => `${n} ${n === 1 ? "caja de suscriptor" : "cajas de suscriptores"} por enviar`,
     boxesPickup: (n: number) => `${n} ${n === 1 ? "caja" : "cajas"} esperando en la barra`,
@@ -133,14 +137,18 @@ export const DASH = {
     method: { cash: "Efectivo", card_terminal: "Tarjeta (datáfono)", card_stripe: "Tarjeta (Stripe)", online: "Online" } as Record<string, string>,
   },
   en: {
+    weekday: "Last {day}", closedNow: "Closed now.", closedToday: "Closed today.", openUntil: "Open until {t}.", opensAt: "Opens at {t}.", atBar: "{names} at the bar.",
+    salesOf: "Sales today", preparing: "Being prepared", nothingPreparing: "Nothing in progress.", top: "Most ordered today", byHour: "Sales by hour", inProgress: "in progress", tableN: "Table {n}",
+    line: "{orders} orders, {avg} on average.", newDevice: (where: string) => `New sign-in with your account: ${where}. Was it you?`, noCodes: "Make your backup codes, in case you lose your phone",
+    everything: "Everything else", everythingIntro: "Every admin screen, shortcuts, and what is left to set up.", shortcuts: "Shortcuts", waitlist: "Waiting list", boxes: "This month's boxes", invite: "Invite someone",
     today: "Today", quick: "Quick actions", openBar: "Open the till", newProduct: "New product", newEvent: "New event", newLetter: "New letter", seeSite: "See the website",
     sales: "Sales", orders: "Orders", avg: "Average ticket", onShift: "On shift", nobody: "Nobody", weekAgo: "A week ago", refunds: "Refunds",
-    setup: "Before opening", next: "Next", of: "of", stepsDone: "Steps done", done: "done", todo: "to do",
+    setup: "Left to set up", next: "Next", of: "of", stepsDone: "Steps done", done: "done", todo: "to do",
     pending: "Waiting on you", nothing: "Nothing waiting. All in order.", salesToday: "Sales today", noSales: "No sales yet.",
     accountant: "For the accountant", invoicesCsv: "this month's invoices (CSV)", vatCsv: "this month's VAT (CSV)", all: "Everything", more: "More",
     webOrders: (n: number) => `${n} web or table ${n === 1 ? "order" : "orders"} to prepare`,
     refundFlags: (n: number) => `${n} ${n === 1 ? "payment" : "payments"} flagged DEVOLVER: refund in Stripe and mark the order refunded`,
-    po: (label: string, supplier: string, total: string) => `Order ${label} to ${supplier} awaiting approval · ${total}`,
+    po: (label: string, supplier: string) => `Order ${label} to ${supplier} awaits your approval`,
     letters: (n: number) => `${n} email ${n === 1 ? "letter" : "letters"} in draft`,
     boxesShip: (n: number) => `${n} subscriber ${n === 1 ? "box" : "boxes"} to post`,
     boxesPickup: (n: number) => `${n} ${n === 1 ? "box" : "boxes"} waiting at the bar`,
@@ -150,3 +158,30 @@ export const DASH = {
     method: { cash: "Cash", card_terminal: "Card (terminal)", card_stripe: "Card (Stripe)", online: "Online" } as Record<string, string>,
   },
 } as const;
+
+/** Whether the salon is open right now, from the hours in Empresa. Pure. */
+export function openState(
+  hours: { openDays?: string[] | null; openingTime?: string | null; closingTime?: string | null },
+  now: Date,
+): { state: "open" | "before" | "after" | "closed"; time: string } {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  const at = `${get("hour")}:${get("minute")}`;
+  const opens = hours.openingTime ?? "09:30";
+  const closes = hours.closingTime ?? "19:00";
+  if (!(hours.openDays ?? []).includes(get("weekday").toLowerCase())) return { state: "closed", time: "" };
+  if (at < opens) return { state: "before", time: opens.replace(/^0/, "") };
+  return at < closes ? { state: "open", time: closes } : { state: "after", time: "" };
+}
+
+/** The hours worth drawing: opening to closing, widened by any sale outside them. */
+export function hourBars(byHour: number[], opens = "09:30", closes = "19:00", currentHour = 23) {
+  const sold = byHour.flatMap((c, h) => (c > 0 ? [h] : []));
+  const from = Math.min(Number(opens.slice(0, 2)), ...sold);
+  const to = Math.max(Math.ceil(Number(closes.slice(0, 2)) + Number(closes.slice(3)) / 60) - 1, ...sold);
+  const max = Math.max(...byHour, 1);
+  const peak = byHour.indexOf(max);
+  return Array.from({ length: to - from + 1 }, (_, i) => from + i).map((hour) => ({
+    hour, cents: byHour[hour], percent: Math.round((byHour[hour] / max) * 100), peak: hour === peak && byHour[hour] > 0, future: hour > currentHour,
+  }));
+}

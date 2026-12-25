@@ -11,7 +11,6 @@ export const CLIENT_NAMESPACES = [
   "create",
   "cta",
   "footer",
-  "home.menuPreview",
   "nav",
   "order",
   "rsvp",

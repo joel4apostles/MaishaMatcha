@@ -1,39 +1,34 @@
-import Link from "next/link";
 import type { I18nClient } from "@payloadcms/translations";
 import { hasRole } from "@/lib/auth/roles";
-import { NavFold } from "./NavFold";
+import { NavMenu } from "./NavMenu";
 
 /**
- * "Hoy", the top of the sidebar (2026-11-13): what the owner opens most, in
- * the order of the day. The till (Caja), the waiting list, this month's
- * boxes (owner and manager) and inviting someone (owner). The pages check
- * again; this only decides what to show. Icons come from custom.scss
- * (data-ico). NavFold folds "Más herramientas" the first time only.
+ * The sidebar (2026-12-25, approved mock): the till, the six screens of the
+ * day, then the company, security and everything else. Payload's own long
+ * list of collections is hidden by custom.scss and lives, with counts and
+ * notes, in "Todo lo demás" (EverythingView). The pages check access again;
+ * this only decides what to show.
  */
 export function NavShortcuts({ i18n, user }: { i18n?: I18nClient; user?: Parameters<typeof hasRole>[0] }) {
-  const en = i18n?.language === "en";
   if (!hasRole(user, "owner", "manager")) return null;
-  const links = [
-    { href: "/pos", ico: "pos", label: en ? "Open the till" : "Abrir la caja", newTab: true },
-    { href: "/admin/collections/members?where[tier][equals]=waitlist", ico: "waitlist", label: en ? "Waiting list" : "Lista de espera" },
-    { href: "/admin/cajas", ico: "boxes", label: en ? "This month's boxes" : "Cajas del mes" },
-    ...(hasRole(user, "owner") ? [{ href: "/admin/invitar", ico: "invite", label: en ? "Invite someone" : "Invitar a alguien" }] : []),
-  ];
+  const L = (es: string, en: string) => (i18n?.language === "en" ? en : es);
   return (
-    <div className="maisha-nav-shortcuts">
-      <p className="maisha-nav-label">{en ? "Today" : "Hoy"}</p>
-      {links.map((l) => (
-        <Link
-          key={l.href}
-          className="nav__link maisha-nav-link"
-          data-ico={l.ico}
-          href={l.href}
-          {...(l.newTab ? { target: "_blank", rel: "noreferrer" } : {})}
-        >
-          <span className="nav__link-label">{l.label}</span>
-        </Link>
-      ))}
-      <NavFold labels={["Más herramientas", "More tools"]} />
-    </div>
+    <NavMenu
+      home={L("maisha matcha, inicio", "maisha matcha, home")}
+      till={L("Abrir la caja", "Open the till")}
+      day={[
+        { href: "/admin", ico: "home", label: L("Hoy", "Today") },
+        { href: "/admin/collections/orders", ico: "orders", label: L("Pedidos", "Orders") },
+        { href: "/admin/collections/menu-items", ico: "menu-items", label: L("Carta", "Menu") },
+        { href: "/admin/collections/members", ico: "members", label: L("Socios", "Members") },
+        { href: "/admin/collections/events", ico: "events", label: L("Eventos", "Events") },
+        { href: "/admin/collections/inventory-items", ico: "inventory-items", label: L("Inventario", "Inventory") },
+      ]}
+      rest={[
+        { href: "/admin/globals/business", ico: "business", label: L("Empresa", "Company") },
+        { href: "/admin/seguridad", ico: "security", label: L("Seguridad", "Security") },
+        { href: "/admin/todo", ico: "more", label: L("Todo lo demás", "Everything else") },
+      ]}
+    />
   );
 }

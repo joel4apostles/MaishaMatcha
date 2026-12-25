@@ -6,6 +6,10 @@ import { changed, writeAudit } from "../audit";
 import { integerCents } from "../validators";
 import { resetEmailHTML } from "@/lib/invite";
 import { LIMITS, allowed, clientIp } from "@/lib/limits";
+import { lockUser, requireFreshCode, sessionOpen } from "@/lib/auth/sessions";
+
+/** Payload's own minimum is 3. */
+const MIN_PASSWORD = 12;
 
 /**
  * Staff accounts (never customers). Owner creates, edits and deactivates
@@ -14,9 +18,12 @@ import { LIMITS, allowed, clientIp } from "@/lib/limits";
  */
 export const Users: CollectionConfig = {
   slug: "users",
+  disableBulkEdit: true, // One at a time: a bulk edit would skip lockUser below.
   labels: { singular: { es: "Persona del equipo", en: "Team member" }, plural: { es: "Equipo", en: "Team" } },
   auth: {
-    tokenExpiration: 60 * 60 * 12,
+    // Two hours without activity and the admin signs out. It renews itself while
+    // in use, up to MAX_SESSION_HOURS (below). The counter has its own session.
+    tokenExpiration: 60 * 60 * 2,
     // Never sent over plain http in production (review 2026-11-09).
     cookies: { secure: process.env.NODE_ENV === "production" },
     // The reset email in our words and frame (no expiration here: an
@@ -82,7 +89,7 @@ export const Users: CollectionConfig = {
       label: { es: "Límite de devolución (céntimos)", en: "Refund limit (cents)" },
       access: { create: ownerField, update: ownerField },
       admin: {
-        description: { es: "Devoluciones por encima de esta cantidad necesitan a un encargado. 500 = 5,00 €.", en: "Refunds above this amount need a manager. 500 = 5.00 €." },
+        description: { es: "Devoluciones por encima de esta cantidad necesitan a un encargado.", en: "Refunds above this amount need a manager." },
       },
     },
     {
@@ -106,6 +113,24 @@ export const Users: CollectionConfig = {
     // login lock-out can be triggered by anyone: throttle both per IP and
     // per address (in-memory per instance; review 2026-11-09).
     beforeOperation: [
+      // Passwords: twelve characters at least, and changing one (or adding a
+      // person) needs a recent code. A closed session is not renewed.
+      async ({ operation, args, req }) => {
+        const password = (args as { data?: { password?: unknown } }).data?.password;
+        const setsPassword = typeof password === "string" && password.length > 0 && operation !== "login";
+        if (setsPassword && password.length < MIN_PASSWORD) {
+          throw new APIError(`La contraseña necesita al menos ${MIN_PASSWORD} caracteres.`, 400, null, true);
+        }
+        if (operation === "create" || (setsPassword && operation === "update")) await requireFreshCode(req);
+        // One at a time per person: see lockingUser in lib/auth/sessions.ts.
+        if (operation === "refresh" && req.user) {
+          await lockUser(req, req.user.id as number);
+          if (!(await sessionOpen(req, req.user as never))) throw new APIError("La sesión ha terminado. Vuelve a entrar.", 401, null, true);
+        }
+        const id = Number((args as { id?: unknown }).id);
+        if (operation === "update" && Number.isInteger(id)) await lockUser(req, id);
+        return args;
+      },
       async ({ operation, args, req }) => {
         if (operation !== "forgotPassword" && operation !== "login") return args;
         const ip = clientIp(req.headers);
@@ -133,6 +158,11 @@ export const Users: CollectionConfig = {
               true,
             );
           }
+        }
+        // Permissions, sign-in email, PIN: only with a recent code.
+        if (operation === "update" && originalDoc) {
+          const sensitive = ["role", "active", "email", "refundLimitCents"].some((k) => data[k] !== undefined && data[k] !== originalDoc[k]);
+          if (sensitive || (typeof data.pin === "string" && data.pin)) await requireFreshCode(req);
         }
         // The very first account (create-first-user) is the owner.
         if (operation === "create") {

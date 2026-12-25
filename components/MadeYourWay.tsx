@@ -4,7 +4,6 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Reveal";
 import { QuietLink } from "@/components/Button";
-import { PourFilm } from "@/components/PourFilm";
 import violet from "@/public/images/drinks/made-violet.jpg";
 import pink from "@/public/images/drinks/made-pink.jpg";
 import cloud from "@/public/images/drinks/made-cloud.jpg";
@@ -23,34 +22,26 @@ const DRINKS = [
 
 /**
  * Real drinks customers asked for at the bar. Most are not on the carta, so
- * they carry no names or prices. On the home page the pour opens the section
- * as a scene; under the recipe builder (`atBar`) the words send anything the
+ * they carry no names or prices. Under the recipe builder (`atBar`) the words send anything the
  * builder does not offer to the bar.
  */
 export function MadeYourWay({ atBar = false }: { atBar?: boolean }) {
   const t = useTranslations("home.made");
   const cta = useTranslations("cta");
-  const words = (
-    <Reveal>
-      <Eyebrow numeral={atBar ? undefined : "四"}>{t("eyebrow")}</Eyebrow>
-      <Headline className="mt-6">{t("title")}</Headline>
-      <p className="mt-6 max-w-[34ch] text-xl leading-relaxed text-sumi/80">{atBar ? t("lineBar") : t("line")}</p>
-      {atBar ? null : (
-        <div className="mt-6">
-          <QuietLink href="/crea">{cta("create")}</QuietLink>
-        </div>
-      )}
-    </Reveal>
-  );
   return (
     <section aria-label={t("title")} className="border-t border-wood/25">
-      {atBar ? (
-        <div className="px-6 pt-16 pb-14 sm:px-8 sm:pt-28 lg:px-14">
-          <div className="mx-auto max-w-page">{words}</div>
-        </div>
-      ) : (
-        <PourFilm>{words}</PourFilm>
-      )}
+      <div className="px-6 pt-16 pb-14 sm:px-8 sm:pt-28 lg:px-14">
+        <Reveal className="mx-auto max-w-page">
+          <Eyebrow numeral={atBar ? undefined : "四"}>{t("eyebrow")}</Eyebrow>
+          <Headline className="mt-6">{t("title")}</Headline>
+          <p className="mt-6 max-w-[34ch] text-xl leading-relaxed text-sumi/80">{atBar ? t("lineBar") : t("line")}</p>
+          {atBar ? null : (
+            <div className="mt-6">
+              <QuietLink href="/crea">{cta("create")}</QuietLink>
+            </div>
+          )}
+        </Reveal>
+      </div>
       {/* Edge to edge, a hair apart. Phones: a swipeable row (82% cells). */}
       <ul
         tabIndex={0}

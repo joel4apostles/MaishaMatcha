@@ -5,7 +5,7 @@ hook). Update it with the `handoff` skill before ending any session that
 changed something. Keep it short: state, next steps, blockers. History
 belongs in git, plans in `POS-PLAN.md`, rules in `CLAUDE.md`.
 
-Last updated: 2026-12-25 (Opus 5.6 session).
+Last updated: 2026-12-26 (Opus 5.6 session).
 
 ## Where things stand
 
@@ -18,17 +18,18 @@ Last updated: 2026-12-25 (Opus 5.6 session).
   Sunday; milks: dairy, oat, almond, coconut). The site no longer says "before the opening".
 - **Redesign (2026-12-25)**: photos to the screen edge, shared `PageOpening`,
   one left edge and one middle line (`--axis`), /crea with the film and drink
-  photos, the pour as a scroll scene on home, slow camera drift. Rules in
+  photos, slow camera drift. Rules in
   CLAUDE.md (page frame, motion) and the maisha-brand skill. The founder checks
   alignment at desktop width and wants the hairline under split photos.
   Checked in Chrome only: Safari and a real iPhone still to test.
 - **Admin sign-in is two-step** (`payload-totp`, forceSetup; see CLAUDE.md).
+  Backup codes come first for a lost phone; the SQL below is the last resort.
   Joel uses the TEST owner account. Real owner: sidebar Atajos → Invitar a
   alguien → copy the link (until Resend) → set password → scan QR; then untick Activo
   on the test account (never delete). Admin language: avatar top right →
   Configuración de Payload → Idioma ("Contenido en" = CONTENT language).
   Custom admin pages (/admin/cajas, /admin/invitar) need a sidebar link in
-  `cms/components/NavShortcuts.tsx`. Admin link previews (WhatsApp) use
+  `cms/components/NavShortcuts.tsx` or `EverythingView.tsx`. Admin link previews (WhatsApp) use
   `admin.meta` in payload.config.ts: Spanish, brand voice.
   **Lost phone** (Joel, Supabase SQL editor):
   `update payload.users set totp_secret = null where email = '<email>';`
@@ -48,7 +49,7 @@ Last updated: 2026-12-25 (Opus 5.6 session).
   DEFINER `payload.rate_limit_hit`) and Cloudflare Turnstile (off until keys).
   Vercel Firewall (DDoS, Hobby: 3 custom rules, 1 rate-limit rule) is the
   outer layer; app-level checks stay necessary.
-- 190 tests pass (30 files); phase1 always runs first (vitest.config.ts).
+- 220 tests pass (33 files); phase1 always runs first (vitest.config.ts).
 
 ## Next
 
@@ -59,12 +60,19 @@ Last updated: 2026-12-25 (Opus 5.6 session).
   ube, and that the people whose hands show agree.
   "Cata de apertura" event is outdated. The legal notice still lacks the
   owner's identity (name, NIF): needed now that the salon is open.
-- **Hero** (founder asked 2026-12-25 "what can we add"): suggestions given, awaiting his pick.
 - **Joel (photos)**: which cup is Uji, Nishio, Kagoshima; is the dark latte
   black tea or hojicha (he said everything is matcha or tea); photos of usucha
   and hojicha. The original pour is ~/Downloads/IMG_8264.MOV (1080p60).
-- **Engineering, next piece**: the dashboard's premium pass (asked 2026-12-25;
-  mock it first, not started).
+- **Dashboard and security layer (2026-12-25): shipped 2026-12-26.**
+  After the deploy: existing accounts enter the code again for sensitive
+  actions and see one new-device notice; each owner creates backup codes in
+  /admin/seguridad. Alerts by email only once Resend is set (they show in Hoy).
+- **Next build (approved 2026-12-26): passkeys** as an alternative to the 6-digit code
+  (WebAuthn, after the password) **and an attack alert** in Hoy when someone keeps
+  failing to log in. Not started.
+- **Interactive hero (2026-12-26): shipped 2026-12-26.** Joel approved
+  the mock and asked for left/right swipes. Still to test on Safari and a real
+  iPhone (swipe, blob seeking, low-power mode without autoplay).
 - **REMIND JOEL FIRST (asked 2026-11-10): Turnstile keys.** Steps in auto-memory
   `turnstile-setup.md` (Cloudflare widget → 2 Vercel env vars, Production →
   redeploy → test waitlist + sign-in). Drop this line once he confirms.
@@ -87,8 +95,7 @@ Last updated: 2026-12-25 (Opus 5.6 session).
   7 KB). Live check: x-vercel-id cdg1::fra1, /eventos warm 0.25 to 0.43 s
   (was 0.6 to 2.8 s). LEFT: /eventos fully dynamic (cache with revalidation
   on change).
-- Engineering: script-src CSP with nonces (after payments go live);
-  real-iPhone keyboard test; legal review of the privacy notice; sticky
+- Engineering: real-iPhone keyboard test; legal review of the privacy notice; sticky
   "Pedir" bar on phones once online ordering is on. Optional: one Vercel WAF
   rate-limit rule on /api/ as an outer layer.
 - Design NITs left on purpose: footer language switch alone, home repeats

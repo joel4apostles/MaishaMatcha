@@ -4,6 +4,7 @@ import { getPayload, type Payload } from "payload";
 import config from "@payload-config";
 import { writeAudit } from "@/cms/audit";
 import { verifiedBackOffice } from "@/lib/auth/roles";
+import { hasFreshCode } from "@/lib/auth/sessions";
 import { appSecret } from "@/lib/secret";
 import {
   SESSION_SECONDS,
@@ -53,13 +54,15 @@ export const currentDevice = cache(async (): Promise<PosDevice | null> => {
   return findDevice(await payloadClient(), token);
 });
 
-type RegisterResult = { ok: true; device: PosDevice } | { ok: false; reason: "not-owner" | "name" };
+type RegisterResult = { ok: true; device: PosDevice } | { ok: false; reason: "not-owner" | "name" | "code" };
 
 export async function registerDevice(name: string): Promise<RegisterResult> {
   const clean = name.trim().slice(0, 60);
   if (!clean) return { ok: false, reason: "name" };
   const owner = await backOfficeOwner();
   if (!owner) return { ok: false, reason: "not-owner" };
+  // A tablet stays registered for a year: a borrowed session is not enough.
+  if (!(await hasFreshCode(await payloadClient(), owner as never))) return { ok: false, reason: "code" };
 
   const payload = await payloadClient();
   const token = newDeviceToken();

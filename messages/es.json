@@ -26,7 +26,16 @@
       "eyebrow": "Murcia · Primer salón de matcha",
       "line": "Hoja molida en piedra, agua a su punto, una pausa larga.",
       "salonAlt": "La barra de maisha: azulejo verde, utensilios de té y la pared blanca con el logotipo.",
-      "ichigo": "Ichigo ichie: cada encuentro sucede una sola vez."
+      "ichigo": "Ichigo ichie: cada encuentro sucede una sola vez.",
+      "film": "Un barista vierte matcha desde un cuenco negro sobre hielo, leche y ube en un vaso maisha.",
+      "pause": "Pausa",
+      "play": "Ver",
+      "again": "Ver de nuevo",
+      "back": "Volver",
+      "swipe": "Desliza a los lados",
+      "pour": "Arrastra y sirve tú",
+      "salon": "El salón",
+      "pourOnly": "El vertido"
     },
     "manifesto": {
       "eyebrow": "Manifiesto",
@@ -42,14 +51,7 @@
       "eyebrow": "La carta",
       "title": "Tés de Japón",
       "line": "Batido en el cuenco, vertido sobre hielo, leche y lo que elijas.",
-      "photoAlt": "Tres bebidas de matcha servidas en la barra de maisha.",
-      "videoAlt": "Un barista vierte matcha desde un cuenco negro sobre hielo, leche y ube en un vaso maisha.",
-      "videoPause": "Pausa",
-      "videoPlay": "Ver",
-      "videoAgain": "Ver de nuevo",
-      "step1": "Ube en el fondo",
-      "step2": "Leche y hielo",
-      "step3": "El matcha, al final"
+      "photoAlt": "Tres bebidas de matcha servidas en la barra de maisha."
     },
     "space": {
       "eyebrow": "El espacio",

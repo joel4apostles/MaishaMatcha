@@ -164,9 +164,13 @@ restart dev. And after ANY `npm install`, repair the lockfile:
 - Motion primitives (all hand-rolled, no animation deps): `WordReveal`
   (CSS-only staggered word entrance, hero), `ScrollInk` (scroll-linked
   faint→ink text, manifesto), `TimelineRail` (self-drawing historia rail).
-  `PourFilm` (home 四): the pour scrubs with the scroll on mouse screens
-  (`pour-scrub.mp4`, a keyframe every 4 frames), plays once in slow motion on
-  touch (`pour.mp4`, `pour-720.mp4` on phones). All three are cut from the
+  `HeroStage` (home hero, 2026-12-26): salon first, then the pour
+  (`pour.mp4`, `pour-720.mp4` on phones) slides in beside it, plays once and
+  rests. Views 0 salon alone (no card), 1 both, 2 film alone; swipe rules in `lib/heroSwipe.ts`
+  (finger, mouse, trackpad; buttons do the same). At rest a slow drag on the
+  cup pours by hand (`pour-scrub.mp4`, a keyframe every 4 frames, as a blob).
+  Movement = CSS variables + transform/clip-path only, never left/width (CLS).
+  The pour is shown once on the home page. All three files are cut from the
   founder's original (IMG_8264.MOV, 1080p60) with the barista's face out of frame.
   Keyframes (`word-rise`, `rise`) + `--text-hero`/`--text-poem` tokens live in
   `app/globals.css`. See the maisha-brand skill for the sanctioned motion
@@ -282,7 +286,7 @@ qrcode, jsonwebtoken; no install scripts). It wraps EVERY collection's
 access: a new public collection must join `PUBLIC_READ` in
 payload.config.ts, and any custom route that trusts `payload.auth()` must
 check `verifiedBackOffice` (lib/auth/roles.ts), not just the role. The TOTP
-secret is stored in plain text in `payload.users.totp_secret` (same DB as
+secret is sealed (since 2026-12-25) in `payload.users.totp_secret` (same DB as
 the password hashes; never exposed by the API). Keep the plugin LAST
 except for our translations/transaction override right after it.
 
@@ -331,6 +335,32 @@ Audit 2026-12-25, second pass (redesign and film release): dependencies
 unchanged since the morning, same accepted advisories. New media carries no
 EXIF, GPS or device data (the original .MOV does: never publish it raw).
 `next.config.ts` gained a cache rule for /video only; security headers stay.
+
+Admin security layer 2026-12-25 (`lib/auth/`, `securityAdditions` right after
+payload-totp in payload.config.ts):
+- `requireFreshCode(req)`: an authenticator code from the last 10 minutes, in
+  THIS session, before exporting reports, creating staff, changing role,
+  active, email, password, PIN or refund limit, deleting a member, new backup
+  codes, changing phone, registering a till tablet, approving a letter. Any new sensitive action calls it too; the screen
+  answers `FRESH_CODE_MESSAGE` with the dialog in `AdminShell`.
+- `sign-ins` (one row per session: device, when, last code) and
+  `backup-codes` (hashed, single use): hidden, no API access for anyone.
+- A code counts only in the session it was typed in (`perSession` wraps the
+  totp strategy). Sessions: 2 h without use, 12 h at most. A code works once.
+  Whole-record writes on `users` take `lockUser`, so a renewal cannot undo a
+  closed session. TOTP secrets are
+  sealed (AES-256-GCM, key derived from PAYLOAD_SECRET). Changing
+  PAYLOAD_SECRET makes them unreadable: everyone must scan a new QR.
+- Browser rules in `lib/csp.ts`: /admin gets a nonce per page from `proxy.ts`;
+  a new third-party script or video host must be added there.
+- CI `security.yml` (every change and Mondays): `npm run check:secrets`,
+  `npm run check:deps` (accepted advisories with an end date in
+  `security/accepted-advisories.json`). Dependabot proposes updates weekly.
+
+Admin screens 2026-12-25 (approved mock): Hoy = `OwnerDashboard`; short
+sidebar `NavShortcuts`, five-tab bar on phones `AdminShell`; every other
+collection is listed in /admin/todo (`EverythingView`): add new ones there.
+Money fields: `inEuros` (`cms/money.ts`) shows any `*Cents` field in euros.
 
 Live Supabase check 2026-11-07: anon and authenticated have NO usage on
 the `payload` schema (has_schema_privilege false/false); "Automatically

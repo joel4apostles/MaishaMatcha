@@ -95,6 +95,8 @@ export interface Config {
     'story-chapters': StoryChapter;
     'audit-log': AuditLog;
     sequences: Sequence;
+    'sign-ins': SignIn;
+    'backup-codes': BackupCode;
     'totp-attempts': TotpAttempt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -131,6 +133,8 @@ export interface Config {
     'story-chapters': StoryChaptersSelect<false> | StoryChaptersSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     sequences: SequencesSelect<false> | SequencesSelect<true>;
+    'sign-ins': SignInsSelect<false> | SignInsSelect<true>;
+    'backup-codes': BackupCodesSelect<false> | BackupCodesSelect<true>;
     'totp-attempts': TotpAttemptsSelect<false> | TotpAttemptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -258,16 +262,25 @@ export interface Order {
  */
 export interface MenuItem {
   id: number;
+  photo?: (number | null) | Media;
   name: string;
-  category: number | MenuCategory;
   /**
-   * VAT included. 450 = 4.50 €.
+   * VAT included.
    */
   priceCents: number;
   /**
    * Empty = same price as at the bar.
    */
   onlinePriceCents?: number | null;
+  /**
+   * Untick for "sold out" on the website and at the bar.
+   */
+  available?: boolean | null;
+  /**
+   * Up to four.
+   */
+  signature?: boolean | null;
+  category: number | MenuCategory;
   taxRate: number | TaxRate;
   /**
    * The bar suggests it and the barista adjusts it to what is really weighed. Empty = not weighed.
@@ -277,10 +290,6 @@ export interface MenuItem {
    * Shop products only. Empty = no limit. Goes down with each sale and back if voided. At 0 it shows as sold out.
    */
   stock?: number | null;
-  /**
-   * Untick for "sold out" on the website and at the bar.
-   */
-  available?: boolean | null;
   /**
    * Los alérgenos de las opciones elegidas se suman en el ticket y en la web.
    */
@@ -310,11 +319,6 @@ export interface MenuItem {
   description: string;
   origin?: string | null;
   /**
-   * Shown on the home page (up to 4).
-   */
-  signature?: boolean | null;
-  photo?: (number | null) | Media;
-  /**
    * Shop products only. Optional: if empty, the product page leaves this part out.
    */
   ritual?: string | null;
@@ -325,6 +329,51 @@ export interface MenuItem {
   order?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumb?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    wide?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -378,51 +427,6 @@ export interface ModifierGroup {
   order?: number | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    thumb?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    wide?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -483,7 +487,7 @@ export interface User {
    */
   active?: boolean | null;
   /**
-   * Refunds above this amount need a manager. 500 = 5.00 €.
+   * Refunds above this amount need a manager.
    */
   refundLimitCents?: number | null;
   /**
@@ -999,6 +1003,34 @@ export interface Sequence {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sign-ins".
+ */
+export interface SignIn {
+  id: number;
+  sid: string;
+  user: number | User;
+  deviceHash: string;
+  label?: string | null;
+  place?: string | null;
+  newDevice?: boolean | null;
+  codeAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "backup-codes".
+ */
+export interface BackupCode {
+  id: number;
+  user: number | User;
+  codeHash: string;
+  usedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "totp-attempts".
  */
 export interface TotpAttempt {
@@ -1282,21 +1314,21 @@ export interface RefundsSelect<T extends boolean = true> {
  * via the `definition` "menu-items_select".
  */
 export interface MenuItemsSelect<T extends boolean = true> {
+  photo?: T;
   name?: T;
-  category?: T;
   priceCents?: T;
   onlinePriceCents?: T;
+  available?: T;
+  signature?: T;
+  category?: T;
   taxRate?: T;
   defaultGrams?: T;
   stock?: T;
-  available?: T;
   allergens?: T;
   modifierGroups?: T;
   color?: T;
   description?: T;
   origin?: T;
-  signature?: T;
-  photo?: T;
   ritual?: T;
   pairsWith?: T;
   order?: T;
@@ -1756,6 +1788,32 @@ export interface SequencesSelect<T extends boolean = true> {
   key?: T;
   value?: T;
   lastHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sign-ins_select".
+ */
+export interface SignInsSelect<T extends boolean = true> {
+  sid?: T;
+  user?: T;
+  deviceHash?: T;
+  label?: T;
+  place?: T;
+  newDevice?: T;
+  codeAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "backup-codes_select".
+ */
+export interface BackupCodesSelect<T extends boolean = true> {
+  user?: T;
+  codeHash?: T;
+  usedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

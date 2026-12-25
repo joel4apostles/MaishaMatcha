@@ -1,0 +1,12 @@
+{
+  "GHSA-42h4-gpjh-8xhf": {
+    "package": "domutils",
+    "reason": "Inside html-to-text, used by @react-email to make the plain-text version of our own email templates; it never reads anything a visitor sends. No fixed version published.",
+    "until": "2027-03-31"
+  },
+  "GHSA-67qx-9g9r-35qr": {
+    "package": "domutils",
+    "reason": "Inside html-to-text, used by @react-email to make the plain-text version of our own email templates; it never reads anything a visitor sends. No fixed version published.",
+    "until": "2027-03-31"
+  }
+}

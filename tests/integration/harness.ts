@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import type { Payload } from "payload";
+import { query, sql } from "@/cms/db";
 
 /**
  * Shared boot for integration tests: Payload on the throwaway Postgres
@@ -47,7 +48,13 @@ export async function staff(
     }));
   // A fully signed-in back-office session: password AND authenticator code
   // (payload-totp marks it "totp"). Use passwordOnly() for one that still owes it.
-  return { ...(doc as unknown as Record<string, unknown>), id: doc.id, email, collection: "users", _strategy: "totp" };
+  const _sid = `test-${doc.id}`;
+  await query(
+    payload,
+    sql`insert into payload.sign_ins (sid, user_id, device_hash, label, code_at) values (${_sid}, ${doc.id}, 'test', 'Test', now())
+        on conflict (sid) do update set code_at = now()`,
+  );
+  return { ...(doc as unknown as Record<string, unknown>), id: doc.id, email, collection: "users", _strategy: "totp", _sid };
 }
 
 /** The same account after the password only: the code is still owed. */

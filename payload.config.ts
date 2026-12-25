@@ -1,7 +1,7 @@
 import path from "path";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
-import { buildConfig, type CollectionConfig, type Field, type FieldHook } from "payload";
+import { buildConfig, type CollectionConfig } from "payload";
 import { es } from "@payloadcms/translations/languages/es";
 import { en } from "@payloadcms/translations/languages/en";
 import { postgresAdapter } from "@payloadcms/db-postgres";
@@ -23,6 +23,7 @@ import { Batches, RecipeLines, StockCounts } from "./cms/collections/RecipeLines
 import { PurchaseOrders, SupplierProducts, Suppliers } from "./cms/collections/Suppliers";
 import { Invoices } from "./cms/collections/Invoices";
 import { Sequences } from "./cms/collections/Sequences";
+import { inEuros } from "./cms/money";
 import { Business } from "./cms/globals/Business";
 import { Events } from "./cms/collections/Events";
 import { StoryChapters } from "./cms/collections/StoryChapters";
@@ -32,6 +33,8 @@ import { Orders } from "./cms/collections/Orders";
 import { Members } from "./cms/collections/Members";
 import { Rsvps } from "./cms/collections/Rsvps";
 import { Campaigns } from "./cms/collections/Campaigns";
+import { BackupCodes, SignIns } from "./cms/collections/SignIns";
+import { securityAdditions } from "./lib/auth/plugin";
 import { appSecret } from "./lib/secret";
 import { resendEmail } from "./lib/payloadEmail";
 
@@ -52,7 +55,8 @@ if (process.env.VERCEL && !process.env.DATABASE_URL) {
 }
 
 const db = postgresAdapter({
-  pool: { connectionString: process.env.DATABASE_URL ?? LOCAL_DATABASE_URL },
+  // Never wait for a connection without end: an error can be retried, a hung till cannot.
+  pool: { connectionString: process.env.DATABASE_URL ?? LOCAL_DATABASE_URL, connectionTimeoutMillis: 8000 },
   // Own schema: Supabase's public Data API only exposes "public", so the
   // anon key can never reach staff hashes or orders.
   schemaName: "payload",
@@ -72,37 +76,6 @@ const siteURL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
  * READ untouched. Writing them still needs the code.
  */
 const PUBLIC_READ = new Set(["media", "menu-categories", "menu-items", "modifier-groups", "modifiers", "tax-rates", "events", "story-chapters"]);
-
-/**
- * payload-totp works out "has this person set a code up" on every read of a
- * staff record, with its own database query OUTSIDE the transaction that is
- * reading. Parallel sales at the counter (each a transaction that reads its
- * barista) then wait on each other for pool connections and lock up. Same
- * check, same select, run on the caller's `req` (so in its transaction).
- */
-function hasTotpInTransaction(field: Field): Field {
-  if (!("name" in field) || field.name !== "hasTotp") return field;
-  const afterRead: FieldHook = async ({ data, req }) => {
-    if (!data?.id) return false;
-    try {
-      const doc = await req.payload.findByID({
-        collection: "users",
-        id: data.id,
-        req,
-        depth: 0,
-        overrideAccess: true,
-        showHiddenFields: true,
-        select: { totpSecret: true },
-      });
-      return Boolean((doc as { totpSecret?: string | null }).totpSecret);
-    } catch {
-      // Fail closed: an error must never make an enrolled account look
-      // unenrolled (that would let a password alone set a new authenticator).
-      return true;
-    }
-  };
-  return { ...field, hooks: { ...(field as { hooks?: object }).hooks, afterRead: [afterRead] } } as Field;
-}
 
 /** The authenticator screens (payload-totp) in the salon's voice. */
 const TOTP_COPY = {
@@ -143,7 +116,7 @@ const TOTP_COPY = {
 /** Groups each collection in the dashboard and hides the developer API tab. */
 function inSalonOrder(list: [CollectionConfig, Record<"es" | "en", string>][]): CollectionConfig[] {
   return list.map(([collection, group]) => ({
-    ...collection,
+    ...inEuros(collection),
     admin: { ...collection.admin, group, hideAPIURL: true },
     ...(PUBLIC_READ.has(collection.slug)
       ? { custom: { ...collection.custom, totp: { disableAccessWrapper: { read: true } } } }
@@ -175,6 +148,11 @@ export default buildConfig({
     // The dashboard wears the brand: washi light theme, always (OS dark
     // mode otherwise flips it to a near-black look that reads unbranded).
     theme: "light",
+    // Payload's default sends a hash of each staff email to gravatar.com.
+    avatar: "default",
+    // From the top: on phones the bottom belongs to the menu and Guardar.
+    toast: { position: "top-center" },
+    dateFormat: "d MMM yyyy, HH:mm",
     meta: {
       // Payload joins title and suffix with a space itself.
       titleSuffix: "· maisha matcha",
@@ -200,8 +178,16 @@ export default buildConfig({
         boxes: { Component: "/cms/components/BoxesView#BoxesView", path: "/cajas", exact: true },
         // Invite an owner or manager by email: they choose their own password.
         invite: { Component: "/cms/components/InviteView#InviteView", path: "/invitar", exact: true },
+        // Your open sessions, backup codes, change of phone.
+        security: { Component: "/cms/components/SecurityView#SecurityView", path: "/seguridad", exact: true },
+        // Every collection by group, the set-up list, the accountant's files.
+        everything: { Component: "/cms/components/EverythingView#EverythingView", path: "/todo", exact: true },
+        // Same keys as payload-totp, so ours is used: its screen plus backup codes.
+        VerifyTOTP: { Component: "/cms/components/VerifyView#VerifyView", path: "/verify-totp", exact: true },
+        VerifyTOTPBackslash: { Component: "/cms/components/VerifyView#VerifyView", path: "/verify-totp", exact: true },
       },
-      // The non-collection pages (Cajas del mes, Invitar) in the sidebar.
+      // The whole sidebar, and what surrounds every screen (phone bar, code dialog).
+      providers: ["/cms/components/AdminShell#AdminShell"],
       beforeNavLinks: ["/cms/components/NavShortcuts#NavShortcuts"],
       graphics: {
         Icon: "/cms/components/AdminIcon#AdminIcon",
@@ -243,10 +229,9 @@ export default buildConfig({
       },
     },
   },
-  // Sidebar and dashboard follow the day at the salon (2026-11-13): the bar,
-  // the carta, people, the website; then stock, suppliers and control. The
-  // screens used rarely sit together in "Más herramientas", folded by default
-  // (cms/components/NavShortcuts.tsx). Icons per link: custom.scss.
+  // Groups of "Todo lo demás" (cms/components/EverythingView.tsx), in the order of
+  // the day at the salon. The sidebar shows only the daily ones (NavShortcuts.tsx).
+  // Icons per link: custom.scss.
   collections: inSalonOrder([
     [Orders, { es: "Barra", en: "Bar" }],
     [Shifts, { es: "Barra", en: "Bar" }],
@@ -276,8 +261,10 @@ export default buildConfig({
     [StoryChapters, { es: "Más herramientas", en: "More tools" }],
     [AuditLog, { es: "Más herramientas", en: "More tools" }],
     [Sequences, { es: "Más herramientas", en: "More tools" }],
+    [SignIns, { es: "Más herramientas", en: "More tools" }],
+    [BackupCodes, { es: "Más herramientas", en: "More tools" }],
   ]),
-  globals: [Business],
+  globals: [inEuros(Business)],
   plugins: [
     // Two-step sign-in for the back office: password, then a 6-digit code
     // from an authenticator app. Everyone who can sign in (owner, manager)
@@ -288,12 +275,12 @@ export default buildConfig({
       forceSetup: true,
       totp: { issuer: "maisha matcha" },
     }),
-    // Its screens in our words (the plugin's own Spanish is generic), and
-    // its "has a code" check kept inside the caller's transaction. Adds no
-    // collections, so it may follow the TOTP plugin.
+    // Encrypted secrets, sessions and devices, backup codes, single-use codes
+    // (lib/auth/plugin.ts). Adds no collections, so it may follow.
+    securityAdditions,
+    // The authenticator screens in our words (the plugin's Spanish is generic).
     (cfg) => ({
       ...cfg,
-      collections: cfg.collections?.map((c) => (c.slug === "users" ? { ...c, fields: c.fields.map(hasTotpInTransaction) } : c)),
       i18n: {
         ...cfg.i18n,
         translations: {

@@ -1,79 +1,65 @@
-import type { Payload } from "payload";
+import type { Payload, Where } from "payload";
+import Image from "next/image";
 import Link from "next/link";
 import { Gutter } from "@payloadcms/ui";
 import { inventoryAlerts } from "@/lib/inventory";
 import { pendingBoxes } from "@/lib/premium";
+import { drinkPhoto } from "@/lib/drinkPhoto";
 import { verifiedBackOffice } from "@/lib/auth/roles";
-import { madridDay, today } from "@/lib/reports";
-import { COLLECTION_NOTES, COLLECTION_NOTES_EN, DASH, SECONDARY, setupSteps } from "@/lib/dashboard";
+import { backupCodesLeft, openSessions, type SessionUser } from "@/lib/auth/sessions";
+import { today } from "@/lib/reports";
+import { DASH, hourBars, openState } from "@/lib/dashboard";
 
 /**
- * The admin home (replaces Payload's tile grid), in the order of the day
- * (2026-11-13): the date and the till, today's figures on frosted glass
- * over the matcha band, what needs the owner, today's sales, the launch
- * checklist folded, then every collection by group with icons and counts.
- * Server component; the admin is owner/manager only.
+ * "Hoy", the admin home (approved mock, 2026-12-25): the day on the matcha
+ * band with its three figures, what is being prepared, what needs the owner,
+ * the drinks people are ordering, and the day hour by hour. Everything that
+ * is not about today lives in EverythingView. Server component.
  */
 
-type Label = string | Record<string, string>;
-type NavGroup = { label: string; entities: { label: Label; slug: string; type: string }[] };
-const text = (l: Label, lang: "es" | "en") => (typeof l === "string" ? l : (l[lang] ?? l.es ?? Object.values(l)[0] ?? ""));
-
-/** The same moment a week ago, and now (server render, per request). */
+/** Now, and the same moment a week ago (server render, per request). */
 const clock = () => ({ now: new Date(), weekAgo: new Date(Date.now() - 7 * 86400000) });
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+const first = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
-type Pending = { key: string; text: string; href: string };
+type Pending = { key: string; text: string; note?: string; href: string };
+type Line = { name: string; quantity: number; modifiers?: unknown };
+const optionsOf = (l: Line) => ((l.modifiers as { label?: string }[] | null) ?? []).map((m) => m.label ?? "").filter(Boolean);
+const lineText = (l: Line) => [l.quantity > 1 ? `${l.quantity} ${l.name}` : l.name, ...optionsOf(l).map(lower)].join(", ");
 
-export async function OwnerDashboardView({
-  payload,
-  navGroups = [],
-  i18n,
-  user,
-}: {
-  payload: Payload;
-  navGroups?: NavGroup[];
-  i18n?: { language?: string };
-  user?: Parameters<typeof verifiedBackOffice>[0];
-}) {
+export async function OwnerDashboardView({ payload, i18n, user }: { payload: Payload; i18n?: { language?: string }; user?: Parameters<typeof verifiedBackOffice>[0] }) {
   const lang: "es" | "en" = i18n?.language === "en" ? "en" : "es";
   // Figures only for a session that entered its authenticator code; a
   // password-only session is on its way to the code screen (review 2026-11-09).
   if (!verifiedBackOffice(user, "owner", "manager")) return <Gutter><div className="maisha-dash" /></Gutter>;
+  const me = user as unknown as SessionUser;
   const T = DASH[lang];
-  const notes = lang === "en" ? COLLECTION_NOTES_EN : COLLECTION_NOTES;
-  const euro = (cents: number) => new Intl.NumberFormat(lang === "en" ? "en-GB" : "es-ES", { style: "currency", currency: "EUR" }).format(cents / 100);
-  const business = await payload.findGlobal({ slug: "business", overrideAccess: true });
-  const { now: nowDate, weekAgo: lastWeek } = clock();
-  const now = nowDate.toISOString();
-  const shopCategories = await payload.find({ collection: "menu-categories", overrideAccess: true, depth: 0, limit: 50, where: { shop: { equals: true } } });
-  const shopIds = shopCategories.docs.map((c) => c.id);
+  const tag = lang === "en" ? "en-GB" : "es-ES";
+  const TZ = { timeZone: "Europe/Madrid" } as const;
+  const euro = (cents: number) => new Intl.NumberFormat(tag, { style: "currency", currency: "EUR" }).format(cents / 100);
+  const time = (iso: string) => new Date(iso).toLocaleTimeString(tag, { ...TZ, hour: "2-digit", minute: "2-digit" });
+  const { now, weekAgo } = clock();
+  const soonWhere: Where = { and: [{ startsAt: { greater_than: now.toISOString() } }, { capacity: { exists: true } }] };
 
-  const [t, before, alerts, webOrders, refundFlags, draftLetters, shopProducts, upcomingEvents] = await Promise.all([
+  const [business, t, before, preparing, refundFlags, draftLetters, soon, boxes, sessions, codesLeft] = await Promise.all([
+    payload.findGlobal({ slug: "business", overrideAccess: true, depth: 0 }),
     today(payload),
-    today(payload, lastWeek),
-    inventoryAlerts(payload, business.targetMarginPercent ?? 65),
-    payload.count({
-      collection: "orders",
-      overrideAccess: true,
-      where: {
-        and: [
-          { channel: { in: ["online", "table"] } },
-          { kind: { equals: "sale" } },
-          { status: { in: ["received", "preparing"] } },
-          { or: [{ payOnline: { not_equals: true } }, { paymentStatus: { equals: "paid" } }] },
-        ],
-      },
+    today(payload, weekAgo),
+    payload.find({
+      collection: "orders", overrideAccess: true, depth: 0, limit: 6, sort: "createdAt",
+      where: { and: [{ kind: { equals: "sale" } }, { status: { in: ["received", "preparing"] } }, { or: [{ payOnline: { not_equals: true } }, { paymentStatus: { equals: "paid" } }] }] },
     }),
     payload.count({ collection: "orders", overrideAccess: true, where: { and: [{ note: { like: "DEVOLVER" } }, { paymentStatus: { equals: "paid" } }] } }),
     payload.count({ collection: "campaigns", overrideAccess: true, where: { status: { equals: "draft" } } }),
-    shopIds.length
-      ? payload.count({ collection: "menu-items", overrideAccess: true, where: { and: [{ category: { in: shopIds } }, { available: { equals: true } }] } })
-      : Promise.resolve({ totalDocs: 0 }),
-    payload.count({ collection: "events", overrideAccess: true, where: { startsAt: { greater_than: now } } }),
+    payload.find({ collection: "events", overrideAccess: true, depth: 0, limit: 20, locale: lang, where: soonWhere }),
+    pendingBoxes(payload).catch(() => ({ pickup: [], shipping: [] })),
+    openSessions(payload, me),
+    backupCodesLeft(payload, me.id),
   ]);
+  const alerts = await inventoryAlerts(payload, business.targetMarginPercent ?? 65);
 
-  // Upcoming events with seats: warn when 80% or more are booked.
-  const soon = await payload.find({ collection: "events", overrideAccess: true, depth: 0, limit: 20, locale: lang, where: { and: [{ startsAt: { greater_than: now } }, { capacity: { exists: true } }] } });
+  // Upcoming events with seats: say so when 80% or more are booked.
   const booked = soon.docs.length
     ? await payload.find({ collection: "rsvps", overrideAccess: true, depth: 0, limit: 5000, where: { and: [{ event: { in: soon.docs.map((e) => e.id) } }, { status: { equals: "going" } }] } })
     : { docs: [] as { event: unknown; seats: number }[] };
@@ -82,194 +68,129 @@ export async function OwnerDashboardView({
     const id = typeof r.event === "object" && r.event ? (r.event as { id: number }).id : (r.event as number);
     taken.set(id, (taken.get(id) ?? 0) + r.seats);
   }
-  const filling = soon.docs
-    .filter((e) => e.capacity && (taken.get(e.id) ?? 0) / e.capacity >= 0.8)
-    .map((e) => ({ id: e.id, title: e.title, taken: taken.get(e.id) ?? 0, capacity: e.capacity as number }));
+  const filling = soon.docs.filter((e) => e.capacity && (taken.get(e.id) ?? 0) / e.capacity >= 0.8);
+  const strangers = sessions.filter((s) => s.newDevice && !s.current);
 
-  const steps = setupSteps({
-    legalName: business.legalName,
-    nif: business.nif,
-    stripe: Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET),
-    email: Boolean(process.env.RESEND_API_KEY),
-    shopProducts: shopProducts.totalDocs,
-    foundingReady: Boolean(business.foundingOpen && business.foundingPriceCents && business.foundingTaxRate),
-    upcomingEvents: upcomingEvents.totalDocs,
-    onlineOrdering: Boolean(business.onlineOrdering),
-  }, lang);
-  const done = steps.filter((s) => s.done).length;
-
-  const boxes = await pendingBoxes(payload).catch(() => ({ pickup: [], shipping: [] }));
   const pending: Pending[] = [
+    ...strangers.map((s) => ({ key: `new-${s.id}`, text: T.newDevice([s.label, s.place].filter(Boolean).join(", ")), href: "/admin/seguridad" })),
+    ...(refundFlags.totalDocs ? [{ key: "refund", text: T.refundFlags(refundFlags.totalDocs), href: "/admin/collections/orders" }] : []),
     ...(boxes.shipping.length ? [{ key: "box-ship", text: T.boxesShip(boxes.shipping.length), href: "/admin/cajas" }] : []),
     ...(boxes.pickup.length ? [{ key: "box-pickup", text: T.boxesPickup(boxes.pickup.length), href: "/admin/cajas" }] : []),
-    ...(webOrders.totalDocs ? [{ key: "web", text: T.webOrders(webOrders.totalDocs), href: "/admin/collections/orders" }] : []),
-    ...(refundFlags.totalDocs ? [{ key: "refund", text: T.refundFlags(refundFlags.totalDocs), href: "/admin/collections/orders" }] : []),
-    ...alerts.draftOrders.map((d) => ({ key: `po-${d.id}`, text: T.po(String(d.label), d.supplier, euro(d.totalCents)), href: `/admin/collections/purchase-orders/${d.id}` })),
-    ...filling.map((e) => ({ key: `ev-${e.id}`, text: T.filling(e.title, e.taken, e.capacity), href: `/admin/collections/events/${e.id}` })),
+    ...alerts.lowStock.map((a) => ({ key: `low-${a.id}`, text: `${T.low}: ${a.name}`, note: `${a.stock} ${a.unit}`, href: `/admin/collections/inventory-items/${a.id}` })),
+    ...alerts.draftOrders.map((d) => ({ key: `po-${d.id}`, text: T.po(String(d.label), d.supplier), note: euro(d.totalCents), href: `/admin/collections/purchase-orders/${d.id}` })),
+    ...filling.map((e) => ({ key: `ev-${e.id}`, text: T.filling(e.title, taken.get(e.id) ?? 0, e.capacity as number), href: `/admin/collections/events/${e.id}` })),
+    ...alerts.expiring.map((b) => ({ key: `exp-${b.id}`, text: `${T.expiring}: ${b.name}`, note: b.expiresOn ? new Date(b.expiresOn).toLocaleDateString(tag, { day: "numeric", month: "long" }) : undefined, href: "/admin/collections/batches" })),
+    ...alerts.lowMargin.map((m) => ({ key: `mar-${m.id}`, text: `${T.margin}: ${m.name}`, note: `${m.marginPercent} %`, href: "/admin/collections/recipe-lines" })),
     ...(draftLetters.totalDocs ? [{ key: "letters", text: T.letters(draftLetters.totalDocs), href: "/admin/collections/campaigns" }] : []),
-    ...alerts.lowStock.map((a) => ({ key: `low-${a.id}`, text: `${T.low}: ${a.name} · ${a.stock} ${a.unit}`, href: `/admin/collections/inventory-items/${a.id}` })),
-    ...alerts.expiring.map((b) => ({ key: `exp-${b.id}`, text: `${T.expiring}: ${b.name}${b.expiresOn ? ` · ${new Date(b.expiresOn).toLocaleDateString(lang === "en" ? "en-GB" : "es-ES")}` : ""}`, href: "/admin/collections/batches" })),
-    ...alerts.lowMargin.map((m) => ({ key: `mar-${m.id}`, text: `${T.margin}: ${m.name} · ${m.marginPercent} %`, href: "/admin/collections/recipe-lines" })),
+    ...(codesLeft === 0 ? [{ key: "codes", text: T.noCodes, href: "/admin/seguridad" }] : []),
   ];
 
-  // Counts for every collection the user can see.
-  const slugs = navGroups.flatMap((g) => g.entities.filter((e) => e.type === "collections").map((e) => e.slug));
-  const counts = new Map(
-    await Promise.all(
-      slugs.map(async (slug) => {
-        try {
-          const c = await payload.count({ collection: slug as Parameters<Payload["count"]>[0]["collection"], overrideAccess: true });
-          return [slug, c.totalDocs] as const;
-        } catch {
-          return [slug, null] as const;
-        }
-      }),
-    ),
-  );
-
-  const month = madridDay().label.slice(0, 7);
-  const [y, m] = month.split("-").map(Number);
-  const nextMonth = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`;
-  const dateLine = nowDate.toLocaleDateString(lang === "en" ? "en-GB" : "es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Madrid" });
-  const hasSales = t.orders > 0;
-
-  const entityLink = (e: NavGroup["entities"][number]) => (
-    <li key={e.slug}>
-      <Link href={e.type === "globals" ? `/admin/globals/${e.slug}` : `/admin/collections/${e.slug}`} data-ico={e.slug}>
-        <span className="md-row">
-          <span>{text(e.label, lang)}</span>
-          {counts.get(e.slug) != null ? <span className="md-count">{counts.get(e.slug)}</span> : null}
-        </span>
-        {notes[e.slug] ? <span className="md-note">{notes[e.slug]}</span> : null}
-      </Link>
-    </li>
-  );
+  const day = first(now.toLocaleDateString(tag, { ...TZ, weekday: "long", day: "numeric", month: "long" }));
+  const lastDay = fill(T.weekday, { day: weekAgo.toLocaleDateString(tag, { ...TZ, weekday: "long" }) });
+  const open = openState(business, now);
+  const names = t.onShift.map((s) => s.name).filter(Boolean).join(", ");
+  const status = [
+    fill({ open: T.openUntil, before: T.opensAt, after: T.closedNow, closed: T.closedToday }[open.state], { t: open.time }),
+    names ? fill(T.atBar, { names }) : "",
+  ].filter(Boolean).join(" ");
+  const hourNow = Number(now.toLocaleString("en-GB", { ...TZ, hour: "2-digit", hourCycle: "h23" }));
+  const bars = hourBars(t.byHour, business.openingTime ?? undefined, business.closingTime ?? undefined, hourNow);
+  const channel = (o: { channel: string; table?: number | null }) => (o.channel === "table" && o.table ? fill(T.tableN, { n: o.table }) : (T.channel[o.channel] ?? o.channel));
 
   return (
-    <Gutter className="maisha-dash">
+    <Gutter className="maisha-dash md-today">
       <div className="md-band">
-      <header className="md-head">
-        <h1>{T.today} · {dateLine}</h1>
-        <nav aria-label={T.quick} className="md-actions">
-          <Link href="/pos" className="md-primary" data-ico="pos" target="_blank" rel="noreferrer">{T.openBar}</Link>
-          <Link href="/admin/collections/menu-items/create" data-ico="menu-items">{T.newProduct}</Link>
-          <Link href="/admin/collections/events/create" data-ico="events">{T.newEvent}</Link>
-          <Link href="/admin/collections/campaigns/create" data-ico="campaigns">{T.newLetter}</Link>
-          <Link href="/es" target="_blank" rel="noreferrer" data-ico="web">{T.seeSite}</Link>
-        </nav>
-      </header>
-
-      <section aria-label={T.salesToday} className="md-kpis">
-        <div className="md-figure">
-          <p className="md-eyebrow">{T.sales}</p>
-          <p className="md-big">{euro(t.salesCents)}</p>
-          <p className="md-sub">{T.weekAgo}: {euro(before.salesCents)}</p>
-        </div>
-        <div className="md-figure">
-          <p className="md-eyebrow">{T.orders}</p>
-          <p className="md-big">{t.orders}</p>
-          <p className="md-sub">{T.weekAgo}: {before.orders}</p>
-        </div>
-        <div className="md-figure">
-          <p className="md-eyebrow">{T.avg}</p>
-          <p className="md-big">{euro(t.averageTicketCents)}</p>
-          {t.refundsCents ? <p className="md-sub">{T.refunds} {euro(t.refundsCents)}</p> : null}
-        </div>
-        <div className="md-figure">
-          <p className="md-eyebrow">{T.onShift}</p>
-          <p className="md-mid">{t.onShift.length ? t.onShift.map((s) => s.name).join(", ") : T.nobody}</p>
-        </div>
-      </section>
+        <h1>{day}</h1>
+        <p className="md-status">{status}</p>
+        <a href="/pos" className="md-till" data-ico="pos" target="_blank" rel="noreferrer">{T.openBar}</a>
+        <dl className="md-kpis">
+          {[
+            [T.salesOf, euro(t.salesCents), euro(before.salesCents)],
+            [T.orders, String(t.orders), String(before.orders)],
+            [T.avg, euro(t.averageTicketCents), euro(before.averageTicketCents)],
+          ].map(([name, value, was]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd className="md-big">{value}</dd>
+              <dd className="md-was">{lastDay}, {was}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="md-line">{fill(T.line, { orders: t.orders, avg: euro(t.averageTicketCents) })} {lastDay}, {euro(before.salesCents)}.{t.refundsCents ? ` ${T.refunds} ${euro(t.refundsCents)}.` : ""}</p>
       </div>
 
       <div className="md-two">
-        <section aria-labelledby="md-pending" className="md-ledger md-attention" data-empty={pending.length === 0}>
-          <h2 id="md-pending" className="md-eyebrow md-ledger-head"><span>{T.pending}</span><span>{pending.length}</span></h2>
-          {pending.length ? (
-            <ul className="md-list">
-              {pending.map((p) => (
-                <li key={p.key}>
-                  <Link href={p.href}>{p.text}</Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="md-empty">{T.nothing}</p>
-          )}
-        </section>
-
-        <section aria-labelledby="md-sales" className="md-ledger">
-          <h2 id="md-sales" className="md-eyebrow md-ledger-head"><span>{T.salesToday}</span></h2>
-          {hasSales ? (
-            <div className="md-split">
-              <ol className="md-list">
-                {t.topItems.map((i) => (
-                  <li key={i.name}>
-                    {i.name} · {i.quantity} · {euro(i.cents)}
+        <div>
+          <section aria-labelledby="md-prep">
+            <h2 id="md-prep" className="md-h2"><span>{T.preparing}</span><span>{preparing.totalDocs}</span></h2>
+            {preparing.docs.length ? (
+              <ul className="md-rows">
+                {preparing.docs.map((o) => (
+                  <li key={o.id}>
+                    <Link href={`/admin/collections/orders/${o.id}`}>
+                      <span className="md-num">{o.label}</span>
+                      <span className="md-rowtext">
+                        <span>{(o.lines ?? []).map((l) => lineText(l as Line)).join(" + ") || o.customerName}</span>
+                        <span className="md-note">{[channel(o), time(o.createdAt), o.customerName].filter(Boolean).join(", ")}</span>
+                      </span>
+                      <span className="md-price">{euro(o.totalCents)}</span>
+                    </Link>
                   </li>
                 ))}
-              </ol>
-              <ul className="md-list">
-                {Object.entries(t.byChannel).map(([k, v]) => (
-                  <li key={k}>{T.channel[k] ?? k} · {euro(v)}</li>
-                ))}
-                {Object.entries(t.byMethod).map(([k, v]) => (
-                  <li key={k} className="md-soft">{T.method[k] ?? k} · {euro(v)}</li>
+              </ul>
+            ) : <p className="md-para">{T.nothingPreparing}</p>}
+          </section>
+
+          <section aria-labelledby="md-pending">
+            <h2 id="md-pending" className="md-h2"><span>{T.pending}</span><span>{pending.length}</span></h2>
+            {pending.length ? (
+              <ul className="md-rows">
+                {pending.map((p) => (
+                  <li key={p.key}>
+                    <Link href={p.href} className="md-go">
+                      <span className="md-rowtext"><span>{p.text}</span>{p.note ? <span className="md-note">{p.note}</span> : null}</span>
+                    </Link>
+                  </li>
                 ))}
               </ul>
-            </div>
-          ) : (
-            <p className="md-empty">{T.noSales}</p>
-          )}
-          <p className="md-sub md-csv">
-            {T.accountant}: <a href={`/api/reports/invoices?from=${month}-01&to=${nextMonth}-01`}>{T.invoicesCsv}</a> ·{" "}
-            <a href={`/api/reports/iva?from=${month}-01&to=${nextMonth}-01`}>{T.vatCsv}</a>
-          </p>
-        </section>
+            ) : <p className="md-para">{T.nothing}</p>}
+          </section>
+        </div>
+
+        <div>
+          <section aria-labelledby="md-top">
+            <h2 id="md-top" className="md-h2"><span>{T.top}</span></h2>
+            {t.topDrinks.length ? (
+              <ul className="md-cups">
+                {t.topDrinks.map((d, i) => {
+                  const shot = drinkPhoto(d.name, d.options.map((o) => o.key));
+                  return (
+                    <li key={i}>
+                      {/* A drink we have no photograph of keeps its place, plainly. */}
+                      {shot ? <Image src={shot.photo} alt="" sizes="(max-width: 900px) 33vw, 180px" /> : <span className="md-nophoto" aria-hidden="true">茶</span>}
+                      <span className="md-cupname">{[d.name, ...d.options.slice(0, 1).map((o) => lower(o.label)), ...d.options.filter((o) => o.key.startsWith("extra.")).slice(0, 1).map((o) => lower(o.label))].join(", ")}</span>
+                      <span className="md-cupn">{d.quantity}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : <p className="md-para">{T.noSales}</p>}
+          </section>
+
+          <section aria-labelledby="md-hours">
+            <h2 id="md-hours" className="md-h2"><span>{T.byHour}</span>{open.state === "open" ? <span className="md-small">{T.inProgress}</span> : null}</h2>
+            <ol className="md-hours" style={{ gridTemplateColumns: `repeat(${bars.length}, minmax(0, 1fr))` }}>
+              {bars.map((b) => (
+                <li key={b.hour} data-peak={b.peak || undefined} data-future={b.future || undefined}>
+                  <span className="sr-only">{b.hour}:00, {euro(b.cents)}</span>
+                  <span aria-hidden="true" className="md-bar" title={`${b.hour}:00 · ${euro(b.cents)}`}><span style={{ height: `${b.percent}%` }} /></span>
+                  <span aria-hidden="true" className="md-hour">{b.hour}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
       </div>
-
-      {done < steps.length ? (
-        <details className="md-setup">
-          <summary>
-            <span id="md-setup" className="md-eyebrow">{T.setup} · {done} {T.of} {steps.length}</span>
-            <span className="md-progress" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={done} aria-label={T.stepsDone}>
-              <span style={{ width: `${(done / steps.length) * 100}%` }} />
-            </span>
-            <span className="md-sub md-next">{T.next}: {steps.find((x) => !x.done)?.label}</span>
-          </summary>
-          <ol className="md-steps">
-            {steps.map((s) => (
-              <li key={s.key} data-done={s.done}>
-                <span aria-hidden="true" className="md-tick">{s.done ? "✓" : ""}</span>
-                <span>
-                  {s.href && !s.done ? <Link href={s.href}>{s.label}</Link> : <span>{s.label}</span>}
-                  <span className="sr-only">{s.done ? ` (${T.done})` : ` (${T.todo})`}</span>
-                  {!s.done ? <span className="md-note">{s.hint}</span> : null}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </details>
-      ) : null}
-
-      <section aria-label={T.all} className="md-groups">
-        {navGroups.map((g) => {
-          const main = g.entities.filter((e) => !SECONDARY.has(e.slug));
-          const more = g.entities.filter((e) => SECONDARY.has(e.slug));
-          return (
-            <div key={g.label} className="md-group">
-              <h2 data-ico={g.entities[0]?.slug}>{g.label}</h2>
-              <ul>{main.map(entityLink)}</ul>
-              {more.length ? (
-                <details>
-                  <summary>{T.more}</summary>
-                  <ul>{more.map(entityLink)}</ul>
-                </details>
-              ) : null}
-            </div>
-          );
-        })}
-      </section>
     </Gutter>
   );
 }

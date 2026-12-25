@@ -1,0 +1,22 @@
+# Weekly update proposals. Nothing merges by itself: each one runs the checks first.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      payload:
+        patterns: ["payload", "@payloadcms/*"]
+      small-updates:
+        update-types: [minor, patch]
+        exclude-patterns: ["payload", "@payloadcms/*", "tailwindcss", "@tailwindcss/*"]
+    ignore:
+      # Pinned: 4.3.4 breaks Turbopack.
+      - dependency-name: tailwindcss
+      - dependency-name: "@tailwindcss/*"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

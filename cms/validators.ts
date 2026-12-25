@@ -12,7 +12,7 @@ export const integerCents: NumberValidate = (value, options) => {
   if (base !== true) return base;
   if (value === null || value === undefined) return true;
   const values = Array.isArray(value) ? value : [value];
-  return values.every((v) => Number.isInteger(v)) ? true : "Usa céntimos enteros (450 = 4,50 €).";
+  return values.every((v) => Number.isInteger(v)) ? true : "Escribe un precio, por ejemplo 4,50.";
 };
 
 export const integer: NumberValidate = (value, options) => {

@@ -10,6 +10,7 @@ export async function sendEmail(to: string, subject: string, html: string): Prom
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(8000),
       body: JSON.stringify({ from: process.env.RESEND_FROM ?? "maisha matcha <hola@maishamatcha.es>", to, subject, html }),
     });
     return { sent: res.ok, status: res.ok ? "sent" : `http-${res.status}` };

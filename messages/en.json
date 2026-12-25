@@ -26,7 +26,16 @@
       "eyebrow": "Murcia · The first matcha salon",
       "line": "Leaf ground on stone, water at the right heat, a long pause.",
       "salonAlt": "The maisha bar: green tile, tea tools and the white wall with the logo.",
-      "ichigo": "Ichigo ichie: each meeting happens only once."
+      "ichigo": "Ichigo ichie: each meeting happens only once.",
+      "film": "A barista pours matcha from a black bowl over ice, milk and ube in a maisha cup.",
+      "pause": "Pause",
+      "play": "Play",
+      "again": "Watch again",
+      "back": "Back",
+      "swipe": "Swipe left or right",
+      "pour": "Drag to pour it yourself",
+      "salon": "The salon",
+      "pourOnly": "The pour"
     },
     "manifesto": {
       "eyebrow": "Manifesto",
@@ -42,14 +51,7 @@
       "eyebrow": "The menu",
       "title": "Teas from Japan",
       "line": "Whisked in the bowl, poured over ice, milk and whatever you choose.",
-      "photoAlt": "Three matcha drinks served at the maisha bar.",
-      "videoAlt": "A barista pours matcha from a black bowl over ice, milk and ube in a maisha cup.",
-      "videoPause": "Pause",
-      "videoPlay": "Play",
-      "videoAgain": "Watch again",
-      "step1": "Ube at the bottom",
-      "step2": "Milk and ice",
-      "step3": "The matcha, last"
+      "photoAlt": "Three matcha drinks served at the maisha bar."
     },
     "space": {
       "eyebrow": "The space",

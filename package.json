@@ -17,6 +17,8 @@
     "vercel-build": "node scripts/migrate.mjs && next build",
     "migrate": "payload migrate",
     "migrate:create": "node scripts/migrate-create.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:deps": "node scripts/check-deps.mjs",
     "db:up": "docker compose up -d --wait db",
     "db:down": "docker compose stop db"
   },

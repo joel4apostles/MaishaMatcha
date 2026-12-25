@@ -29,6 +29,8 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts"],
     environment: "node",
+    // Through Vite, so tests can stand in for its cookies.
+    server: { deps: { inline: ["payload-totp"] } },
     // One throwaway Postgres database per run (see tests/setup/postgres.ts).
     globalSetup: ["tests/setup/postgres.ts"],
     fileParallelism: false,
