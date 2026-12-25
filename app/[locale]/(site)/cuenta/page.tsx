@@ -3,6 +3,8 @@ import { getPayload } from "payload";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import config from "@payload-config";
 import { Eyebrow } from "@/components/Eyebrow";
+import { PageOpening } from "@/components/PageOpening";
+import salonSala from "@/public/images/salon-sala.jpg";
 import { Numeral } from "@/components/Numeral";
 import { AccountPanel, SignInForm } from "@/components/Account";
 import { foundingSettings } from "@/lib/founding";
@@ -48,8 +50,8 @@ function Header({ eyebrow, title, phrase, children }: { eyebrow: string; title: 
   );
 }
 
-const shell = "px-6 sm:px-8";
-const inner = "mx-auto max-w-[1100px] pb-24 sm:pb-32";
+const shell = "px-6 sm:px-8 lg:px-14";
+const inner = "mx-auto max-w-page pb-24 sm:pb-32";
 
 export default async function AccountPage({
   params,
@@ -66,35 +68,33 @@ export default async function AccountPage({
 
   if (!member) {
     return (
-      <div className={shell}>
-        <div className={inner}>
-          <Header eyebrow={t("eyebrow")} title={t("title")} phrase={t("phrase")}>
-            <p className="measure mt-7 text-lg text-sumi/80">{t("signInIntro")}</p>
-          </Header>
-          <div className="grid grid-cols-1 gap-14 border-t border-wood/35 pt-12 md:grid-cols-2 md:gap-16">
-            <div className="max-w-md">
-              {sp.enlace === "caducado" ? (
-                <p role="status" className="mb-6 text-sumi">
-                  {t("expired")}
-                </p>
-              ) : null}
-              <SignInForm next={typeof sp.next === "string" ? sp.next : undefined} />
-            </div>
-            {/* What an account keeps for you, in the order people use it. */}
-            <section aria-labelledby="a-benefits" className="md:border-l md:border-wood/35 md:pl-16">
-              <h2 id="a-benefits" className="text-eyebrow uppercase text-sumi/70">{t("benefitsTitle")}</h2>
-              <ul className="mt-6 space-y-5">
-                {BENEFITS.map((k, i) => (
-                  <li key={k} className="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-4">
-                    <Numeral>{NUMERALS[i]}</Numeral>
-                    <p className="pt-1 text-sumi/85">{t(k)}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
+      <>
+        <PageOpening eyebrow={t("eyebrow")} title={t("title")} brush="茶友" phrase={t("phrase")} photo={salonSala} alt="" photoClass="object-[50%_40%]">
+          <p className="mt-7 max-w-[36ch] text-lg text-sumi/80">{t("signInIntro")}</p>
+          <div className="mt-10 max-w-md">
+            {sp.enlace === "caducado" ? (
+              <p role="status" className="mb-6 text-sumi">
+                {t("expired")}
+              </p>
+            ) : null}
+            <SignInForm next={typeof sp.next === "string" ? sp.next : undefined} />
           </div>
-        </div>
-      </div>
+        </PageOpening>
+        {/* What an account keeps for you, in the order people use it. */}
+        <section aria-labelledby="a-benefits" className={`${shell} py-20 sm:py-28`}>
+          <div className="mx-auto max-w-page">
+            <h2 id="a-benefits" className="text-eyebrow uppercase text-sumi/70">{t("benefitsTitle")}</h2>
+            <ul className="mt-8 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+              {BENEFITS.map((k, i) => (
+                <li key={k} className="border-t border-wood/35 py-7">
+                  <Numeral>{NUMERALS[i]}</Numeral>
+                  <p className="mt-4 max-w-[28ch] font-serif text-2xl font-light leading-snug text-sumi">{t(k)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </>
     );
   }
 

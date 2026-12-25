@@ -2,7 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { site, siteHours, siteMapsUrl } from "@/content/site";
 import { LocaleSwitcher } from "./LocaleSwitcher";
-import { BrandWordmark } from "./BrandWordmark";
+import { FooterWordmark } from "./FooterWordmark";
 
 const quietLink =
   "inline-flex min-h-[44px] items-center gap-2 text-sm text-sumi/80 underline decoration-wood/40 decoration-1 underline-offset-4 transition-colors hover:text-sumi hover:decoration-sumi/70";
@@ -20,9 +20,12 @@ export function SiteFooter() {
   const locale = useLocale();
 
   return (
-    <footer className="border-t border-wood/20 px-6 sm:px-8">
-      <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-x-8 gap-y-10 py-16 md:grid-cols-[1.4fr_1fr_1fr_auto]">
-        <p className="max-w-xs font-serif text-xl font-light leading-snug text-sumi">{t("tagline")}</p>
+    <footer className="border-t border-wood/20 px-6 sm:px-8 lg:px-14">
+      <div className="mx-auto grid max-w-page grid-cols-1 gap-x-8 gap-y-10 py-16 md:grid-cols-[1.4fr_1fr_1fr_auto]">
+        <div>
+          <FooterWordmark size="small" />
+          <p className="max-w-xs font-serif text-xl font-light leading-snug text-sumi">{t("tagline")}</p>
+        </div>
 
         <div>
           <p className={label}>{t("visitLabel")}</p>
@@ -69,12 +72,11 @@ export function SiteFooter() {
 
       {/* Monumental closing wordmark, the kit's serif lockup in brand green at
           40% (founder decision 2026-11-05: present, never the loudest thing).
-          Decorative; held inside the page grid with air below it. */}
-      <div aria-hidden="true" className="mx-auto max-w-[1100px] select-none pb-10 text-matcha/40 sm:pb-16">
-        <BrandWordmark className="h-auto w-full" />
-      </div>
+          Home only: on short
+          pages it outweighed the page itself (2026-12-25). */}
+      <FooterWordmark size="large" />
 
-      <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-wood/25 py-4">
+      <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-wood/25 py-4">
         <p className="text-sm text-sumi/70">{t("rights")}</p>
         <nav aria-label={t("legalAria")} className="flex flex-wrap items-center gap-x-6">
           <Link href="/tienda" className={quietLink}>

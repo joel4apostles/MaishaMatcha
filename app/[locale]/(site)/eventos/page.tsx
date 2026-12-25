@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getPayload, type Payload } from "payload";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import config from "@payload-config";
-import { Eyebrow } from "@/components/Eyebrow";
+import { PageOpening } from "@/components/PageOpening";
+import salonBanco from "@/public/images/salon-banco.jpg";
 import { Numeral } from "@/components/Numeral";
 import { Reveal } from "@/components/Reveal";
 import { inkButtonClass } from "@/components/Button";
@@ -40,30 +41,15 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
   };
 
   return (
-    <div className="px-6 sm:px-8">
-      <div className="mx-auto max-w-[1100px] pb-24 sm:pb-32">
-        {/* Opening: the title, and one brushed word standing beside it. */}
-        <header className="grid grid-cols-[minmax(0,1fr)_auto] gap-6 pt-16 pb-12 sm:gap-12 sm:pt-28 sm:pb-20">
-          <Reveal>
-            <Eyebrow>{t("eyebrow")}</Eyebrow>
-            <h1 className="mt-6 max-w-[12ch] text-balance font-serif text-hero font-light text-sumi">{t("title")}</h1>
-            <p className="measure mt-7 text-lg text-sumi/80">{t("intro")}</p>
-          </Reveal>
-          <div>
-            <span
-              lang="ja"
-              aria-hidden="true"
-              className="ink-write block select-none font-brush text-[clamp(1.9rem,2vw+1.2rem,3.25rem)] leading-[1.12] text-sumi [writing-mode:vertical-rl]"
-              style={{ animationDelay: "300ms" }}
-            >
-              茶会
-            </span>
-            <span className="sr-only">{t("phrase")}</span>
-          </div>
-        </header>
+    <>
+      <PageOpening eyebrow={t("eyebrow")} title={t("title")} brush="茶会" phrase={t("phrase")} photo={salonBanco} alt={t("openingAlt")}>
+        <p className="mt-8 max-w-[34ch] text-xl leading-relaxed text-sumi/80">{t("intro")}</p>
+      </PageOpening>
+    <div className="px-6 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-page pt-6 pb-24 sm:pt-12 sm:pb-32">
 
         {/* The programme, printed like one: a date, the gathering, the seats. */}
-        <ol className="border-t border-wood/35">
+        <ol>
           {events.map((event, i) => {
             const date = event.startsAt ? dateParts(event.startsAt) : null;
             return (
@@ -124,5 +110,6 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
         </Reveal>
       </div>
     </div>
+    </>
   );
 }

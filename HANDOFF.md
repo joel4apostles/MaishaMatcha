@@ -16,10 +16,12 @@ Last updated: 2026-12-25 (Opus 5.6 session).
   anon/authenticated have no usage on the `payload` schema (2026-11-07).
 - **The salon is open** (since 2026-11-07; Mon to Sat 9:30 to 19:00, closed
   Sunday; milks: dairy, oat, almond, coconut). The site no longer says "before the opening".
-- **Photo release (2026-12-25)**: the founder's drink photos on home, carta,
-  pedir and /crea; rules in CLAUDE.md (drink photos). Mocks: claude.ai canvas
-  KC4gJmrgRrqzmPew5HEwaA. Two-column rows: founder checks heights and shared
-  edges at desktop width. Desktop nav and `MobileMenu.tsx` list the same pages.
+- **Redesign (2026-12-25)**: photos to the screen edge, shared `PageOpening`,
+  one left edge and one middle line (`--axis`), /crea with the film and drink
+  photos, the pour as a scroll scene on home, slow camera drift. Rules in
+  CLAUDE.md (page frame, motion) and the maisha-brand skill. The founder checks
+  alignment at desktop width and wants the hairline under split photos.
+  Checked in Chrome only: Safari and a real iPhone still to test.
 - **Admin sign-in is two-step** (`payload-totp`, forceSetup; see CLAUDE.md).
   Joel uses the TEST owner account. Real owner: sidebar Atajos → Invitar a
   alguien → copy the link (until Resend) → set password → scan QR; then untick Activo
@@ -46,7 +48,7 @@ Last updated: 2026-12-25 (Opus 5.6 session).
   DEFINER `payload.rate_limit_hit`) and Cloudflare Turnstile (off until keys).
   Vercel Firewall (DDoS, Hobby: 3 custom rules, 1 rate-limit rule) is the
   outer layer; app-level checks stay necessary.
-- 188 tests pass (30 files); phase1 always runs first (vitest.config.ts).
+- 190 tests pass (30 files); phase1 always runs first (vitest.config.ts).
 
 ## Next
 
@@ -54,9 +56,13 @@ Last updated: 2026-12-25 (Opus 5.6 session).
   19:00 (the saved row wins over the new defaults); add the milks almendra and
   coco (or run `npm run seed` against production from his own terminal).
   Confirm they cost nothing extra, that photos 31/24/28 are mango/strawberry/
-  ube, and that the people whose hands show agree. Send the original photos.
+  ube, and that the people whose hands show agree.
   "Cata de apertura" event is outdated. The legal notice still lacks the
   owner's identity (name, NIF): needed now that the salon is open.
+- **Hero** (founder asked 2026-12-25 "what can we add"): suggestions given, awaiting his pick.
+- **Joel (photos)**: which cup is Uji, Nishio, Kagoshima; is the dark latte
+  black tea or hojicha (he said everything is matcha or tea); photos of usucha
+  and hojicha. The original pour is ~/Downloads/IMG_8264.MOV (1080p60).
 - **Engineering, next piece**: the dashboard's premium pass (asked 2026-12-25;
   mock it first, not started).
 - **REMIND JOEL FIRST (asked 2026-11-10): Turnstile keys.** Steps in auto-memory

@@ -21,19 +21,21 @@ export function Hero() {
   const cta = useTranslations("cta");
   const footer = useTranslations("footer");
   return (
-    <section className="dark-band relative -mt-16 flex min-h-[100svh] flex-col overflow-hidden bg-sumi px-5 pt-16 sm:px-8">
-      <Image
-        src={salonPhoto}
-        alt={t("salonAlt")}
-        fill
-        priority
-        placeholder="blur"
-        sizes="100vw"
-        className="hero-settle object-cover object-[50%_40%] md:object-[50%_41%]"
-      />
+    <section className="dark-band relative -mt-16 flex min-h-[100svh] flex-col overflow-hidden bg-sumi px-6 pt-16 sm:px-8 lg:px-14">
+      <div className="hero-leave absolute inset-0">
+        <Image
+          src={salonPhoto}
+          alt={t("salonAlt")}
+          fill
+          priority
+          placeholder="blur"
+          sizes="100vw"
+          className="hero-settle object-cover object-[50%_40%] md:object-[50%_41%]"
+        />
+      </div>
       <div aria-hidden="true" className="absolute inset-0 bg-sumi/25" />
 
-      <div className="relative mx-auto flex w-full max-w-[1100px] flex-1 flex-col justify-end pb-20 pt-24 sm:pb-20">
+      <div className="relative mx-auto flex w-full max-w-page flex-1 flex-col justify-end pb-20 pt-24 sm:pb-20">
         <div className="brand-band anim-rise relative max-w-[40rem] overflow-hidden rounded-[2px]" style={riseDelay(100)}>
           {/* Real matcha powder under a flat green veil (AA-safe for sumi). */}
           <Image

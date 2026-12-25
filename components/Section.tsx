@@ -26,9 +26,9 @@ export function Section({
       id={id}
       aria-labelledby={labelledBy}
       aria-label={ariaLabel}
-      className={`px-6 py-16 sm:px-8 sm:py-24 lg:py-28 ${className}`.trim()}
+      className={`px-6 py-16 sm:px-8 lg:px-14 sm:py-28 lg:py-36 ${className}`.trim()}
     >
-      <div className={`mx-auto w-full max-w-[1100px] ${innerClassName}`.trim()}>
+      <div className={`mx-auto w-full max-w-page ${innerClassName}`.trim()}>
         {children}
       </div>
     </Tag>

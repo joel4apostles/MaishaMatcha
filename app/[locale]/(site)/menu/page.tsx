@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { useLocale, useTranslations } from "next-intl";
 import { Eyebrow } from "@/components/Eyebrow";
+import { PageOpening } from "@/components/PageOpening";
 import { Reveal } from "@/components/Reveal";
 import { inkButtonClass, quietLinkClass } from "@/components/Button";
 import { Link } from "@/i18n/navigation";
@@ -15,7 +16,7 @@ import type { Locale } from "@/i18n/routing";
 import { Numeral } from "@/components/Numeral";
 import { siteMapsUrl } from "@/content/site";
 import { extraPhotos } from "@/lib/drinkPhoto";
-import lattePortrait from "@/public/images/drinks/latte-portrait.jpg";
+import barThree from "@/public/images/drinks/bar-three.jpg";
 
 export async function generateMetadata({
   params,
@@ -76,38 +77,15 @@ function MenuContent() {
   const small = carta.filter((c) => c.slug !== "matcha" && c.slug !== "otros-tes");
 
   return (
-    <div className="px-6 sm:px-8">
-      <div className="mx-auto max-w-[1100px] pb-24 sm:pb-32">
-        {/* Opening: the title, and one brushed phrase standing beside it. */}
-        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 pt-12 pb-12 sm:gap-12 sm:pt-20 sm:pb-20 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,26rem)]">
-          <Reveal>
-            <Eyebrow>{t("eyebrow")}</Eyebrow>
-            <h1 className="mt-6 max-w-[12ch] text-balance font-serif text-hero font-light text-sumi">{t("title")}</h1>
-            <p className="measure mt-7 text-lg text-sumi/80">{t("intro")}</p>
-          </Reveal>
-          <div>
-            <span
-              lang="ja"
-              aria-hidden="true"
-              className="ink-write block select-none font-brush text-[clamp(1.9rem,2vw+1.2rem,3.25rem)] leading-[1.12] text-sumi [writing-mode:vertical-rl]"
-              style={{ animationDelay: "300ms" }}
-            >
-              和敬清寂
-            </span>
-            <span className="sr-only">{t("phrase")}</span>
-          </div>
-          <Image
-            src={lattePortrait}
-            alt={t("photoAlt")}
-            priority
-            placeholder="blur"
-            sizes="(min-width: 768px) 26rem, 100vw"
-            className="col-span-2 mt-4 h-auto w-full rounded-[2px] md:col-span-1 md:mt-0"
-          />
-        </header>
+    <>
+      <PageOpening eyebrow={t("eyebrow")} title={t("title")} brush="和敬清寂" phrase={t("phrase")} photo={barThree} alt={t("photoAlt")}>
+        <p className="mt-8 max-w-[34ch] text-xl leading-relaxed text-sumi/80">{t("intro")}</p>
+      </PageOpening>
+    <div className="px-6 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-page pb-24 sm:pb-32">
 
         {/* Jump to a section (a long page on a phone). */}
-        <nav aria-label={t("sectionsAria")} className={`grid grid-cols-2 gap-x-6 border-y ${hairline} py-1 sm:flex sm:flex-wrap sm:gap-x-8`}>
+        <nav aria-label={t("sectionsAria")} className={`grid grid-cols-2 gap-x-6 border-b ${hairline} py-3 sm:flex sm:flex-wrap sm:gap-x-8`}>
           {carta.map((c) => (
             <a
               key={c.slug}
@@ -135,7 +113,7 @@ function MenuContent() {
         ) : null}
 
         {/* Your way: the words, then the extras as they look in the cup. */}
-        <section id="extras" aria-labelledby="extras-title" className={`mt-20 grid scroll-mt-24 grid-cols-1 gap-10 border-t ${hairline} pt-12 sm:mt-28`}>
+        <section id="extras" aria-labelledby="extras-title" className={`mt-20 grid scroll-mt-24 grid-cols-1 gap-10 border-t ${hairline} pt-14 sm:mt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16`}>
           <Reveal>
             <Eyebrow>{t("yoursEyebrow")}</Eyebrow>
             <h2 id="extras-title" className="mt-5 text-balance font-serif text-title font-light text-sumi">
@@ -153,7 +131,7 @@ function MenuContent() {
             <ul className="grid grid-cols-3 gap-3 sm:gap-5">
               {pictured.map((extra) => (
                 <li key={extra.key}>
-                  <Image src={extraPhotos[extra.key]} alt="" placeholder="blur" sizes="(min-width: 1100px) 354px, 33vw" className="aspect-[4/5] h-auto w-full rounded-[2px] object-cover" />
+                  <Image src={extraPhotos[extra.key]} alt="" placeholder="blur" sizes="(min-width: 1100px) 354px, 33vw" className="aspect-[4/5] h-auto w-full object-cover" />
                   <div className="mt-3 flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
                     <p className="text-sm text-sumi sm:text-base">{extra.label}</p>
                     <p className="shrink-0 text-sm text-sumi/85 tabular-nums sm:text-base">+{extra.price}</p>
@@ -246,6 +224,7 @@ function MenuContent() {
         </Reveal>
       </div>
     </div>
+    </>
   );
 }
 

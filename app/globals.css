@@ -20,7 +20,7 @@
   --font-brush: var(--font-brush-face), "Hiragino Mincho ProN", "Yu Mincho", serif;
 
   /* Small-caps eyebrow */
-  --text-eyebrow: 0.75rem;
+  --text-eyebrow: 0.8125rem;
   --text-eyebrow--line-height: 1.1;
   --text-eyebrow--letter-spacing: 0.15em;
 
@@ -30,17 +30,20 @@
   --text-display--letter-spacing: -0.01em;
 
   /* The hero headline: the poetic line, set large */
-  --text-hero: clamp(2.6rem, 4.6vw + 0.6rem, 4.75rem);
-  --text-hero--line-height: 1.08;
+  --text-hero: clamp(2.75rem, 4.4vw + 0.7rem, 5.75rem);
+  --text-hero--line-height: 1.02;
   --text-hero--letter-spacing: -0.012em;
   /* Poetic hero line */
   --text-poem: clamp(1.25rem, 2.2vw + 0.5rem, 1.875rem);
   --text-poem--line-height: 1.5;
 
   /* Section title — pronounced, announces each section */
-  --text-title: clamp(2.25rem, 3.5vw + 0.75rem, 3.5rem);
-  --text-title--line-height: 1.08;
+  --text-title: clamp(2.4rem, 3.9vw + 0.6rem, 4.75rem);
+  --text-title--line-height: 1.04;
   --text-title--letter-spacing: -0.01em;
+
+  /* The page grid: one width for header, sections and footer */
+  --container-page: 85rem;
 
   /* Content rhythm */
   --spacing-measure: 65ch;
@@ -86,8 +89,8 @@
   }
 
   body {
-    font-size: 1rem;
-    line-height: 1.7;
+    font-size: 1.0625rem;
+    line-height: 1.65;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -141,6 +144,22 @@
     max-width: var(--spacing-measure);
   }
 
+  /* A split whose left column starts on the page grid while the right one
+     runs to the edge of the screen (PageOpening, the home carta). */
+  @media (min-width: 48rem) {
+    /* --axis: the left column ends exactly on the middle of the screen. */
+    .page-split {
+      --axis: calc(50% - 1rem);
+      padding-left: 2rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .page-split {
+      --axis: min(calc(50% - 1.75rem), 42.5rem);
+      padding-left: max(3.5rem, calc(50% - 42.5rem));
+    }
+  }
+
   /* Full-bleed band inside a centered column. */
   .bleed {
     width: 100vw;
@@ -188,6 +207,67 @@
 }
 .hero-settle {
   animation: settle 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+
+/*
+ * Camera work (founder, 2026-12-25: cinematic, still quiet). Scroll-driven
+ * CSS only: no JavaScript, compositor-only properties. Browsers without
+ * scroll timelines and reduced motion show the still photograph.
+ * - cine: a slow drift inside its frame (the frame needs overflow-clip;
+ *   overflow-hidden would become the timeline's scroller).
+ * - cine-open: a picture opening from a held frame to the full screen.
+ * - hero-leave: the salon falls back as the page rises over it.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cine {
+      animation: cine-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .cine-open {
+      animation: cine-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .hero-leave {
+      animation: hero-leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+  /* The pour: tall enough to scroll through, the stage held in view. */
+  @media (min-width: 48rem) and (pointer: fine) and (scripting: enabled) {
+    .film {
+      height: 260svh;
+    }
+    .film-stage {
+      position: sticky;
+      top: 4rem;
+      height: calc(100svh - 4rem);
+    }
+  }
+}
+@keyframes cine-drift {
+  from {
+    transform: scale(1.14) translateY(-3%);
+  }
+  to {
+    transform: scale(1.04) translateY(1.5%);
+  }
+}
+@keyframes cine-open {
+  from {
+    clip-path: inset(12% 14%);
+  }
+  to {
+    clip-path: inset(0 0);
+  }
+}
+@keyframes hero-leave {
+  to {
+    transform: translateY(22%) scale(1.1);
+  }
 }
 
 /* Story glyphs: written in like a brush stroke, top to bottom, once per

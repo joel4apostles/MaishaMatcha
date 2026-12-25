@@ -4,7 +4,7 @@ export type Band = { id: string; color: string; grow: number; label: string };
 
 /**
  * The till's picture of the drink being built: its layers top to bottom, as
- * in the cup (the same idea as the site's LayerColumn). Coconut Cloud on
+ * in the cup. Coconut Cloud on
  * top, the tea, the milk when it is a latte, then any purées. Items without
  * layers (a mochi, a juice) are one field of their own colour. Built only
  * from the catalog (item colour, option hues), so the owner's changes show.

@@ -60,8 +60,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const loc = locale as "es" | "en";
 
   return (
-    <div className="px-6 sm:px-8">
-      <div className="mx-auto max-w-[1100px] pb-24 pt-8 sm:pb-32 sm:pt-12">
+    <div className="px-6 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-page pb-24 pt-8 sm:pb-32 sm:pt-12">
         <Link href="/tienda" className={quietLinkClass}>
           <span aria-hidden="true" className="mr-2">←</span>
           {t("backToShop")}

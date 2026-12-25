@@ -24,8 +24,8 @@ export function Founding() {
         className="object-cover"
       />
       <div aria-hidden="true" className="absolute inset-0 bg-matcha/85" />
-      <Reveal className="relative grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16">
-        <div>
+      <Reveal className="relative grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-0">
+        <div className="md:pr-16">
           <p className="flex items-center gap-3 text-eyebrow font-medium uppercase text-sumi/85">
             <Numeral>六</Numeral>
             <span>{t("eyebrow")}</span>

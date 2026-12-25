@@ -47,16 +47,23 @@ Reduced palette, 2–3 colors maximum, much negative space.
 
 ## Layout
 - Whitespace is the primary material. Section padding ≥ 6rem desktop,
-  ≥ 4rem mobile. Text measure ≤ 65ch. Max content width 1100px.
+  ≥ 4rem mobile. Text measure ≤ 65ch. Content width 85rem (max-w-page).
+- Photographs are large: to the screen edge in openings, splits and galleries
+  (hair gaps, square corners). A small photo floating in empty paper reads as
+  cheap (founder, 2026-12-25). No boxed option tiles, colour dots or colour
+  bars where a real photo of the drink exists; choices are a printed list on
+  hairlines. Adjacent photo sections use different compositions.
 - One signature motif: a fine kigumi grid (0.5px wood-tone SVG lattice,
   ≤ 8% opacity) used in ONE hero element per page maximum.
 - Mobile-first at 390px.
 - NO gradients anywhere in the DESIGN. Flat color fields only (backgrounds,
   buttons, placeholders, OG image). Depth comes from whitespace and
   hairlines, not from blends.
-- FOUNDER EXEMPTION (2026-11-07): the home pour video (PourVideo) has its
-  edges feathered into washi with a CSS mask, so it reads printed on the
-  page. Only that video; photographs keep their clean edge.
+- One frame language (founder, 2026-12-25): photographs and film have clean
+  square edges, meet the middle of the screen, the section's top and the
+  screen edge (`page-split`, `--axis`), or sit a hair apart in a gallery.
+  No borders, rounding, feathering or shadows. Logo, headings and footer
+  share one left edge.
 - FOUNDER EXEMPTION (2026-09-07): the drink visualization in the recipe
   builder (today PhotoDrink; the Phase 6 live drink later) is treated like a photograph — it may use gradients
   (liquid depth, glass shine) and quiet ambient loops (rising bubbles,
@@ -78,7 +85,11 @@ Reduced palette, 2–3 colors maximum, much negative space.
     word by word, body follows; ~550ms sequence, once per chapter).
   - Hover only: image zoom ≤ 1.04 (0.7s), nav underline slide-in, menu
     bento focus-dim (others to 75%, never below AA).
-- No blur flourishes, no parallax, no pinned/sticky scroll scenes.
+- Camera work (founder, 2026-12-25, replaces the old ban on parallax and
+  pinned scenes): `cine` slow drift inside a frame, `cine-open` one picture
+  opening to the full screen, `hero-leave`, and ONE pinned scene on the site,
+  the pour (`PourFilm`, home). CSS scroll timelines, still under reduced
+  motion. Never on pages where people order or pay. Still no blur, no loops.
 
 ## Tone of voice (ES first, then EN)
 - Poetic, sober, almost silent. Short sentences. Concrete nouns.
@@ -123,7 +134,7 @@ Reduced palette, 2–3 colors maximum, much negative space.
   (dark veil) and closes on the matcha founding band. No other dark bands.
 - Header: sticky single row; transparent with washi text over the home hero,
   washi background everywhere else. Colors transition, layout never shifts.
-- Footer closes with the monumental wordmark in wood/35. Decorative,
+- Footer closes with the monumental wordmark, home page only. Decorative,
   aria-hidden, one per site.
 - On dark bands use the `.dark-band` class: focus rings switch to washi.
 - Interactive cards may tint matcha on hover (bg matcha-ink ≤6%, border

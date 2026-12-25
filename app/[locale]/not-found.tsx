@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[1100px] flex-1 flex-col justify-center px-6 py-24 sm:px-8">
+      <main className="mx-auto flex w-full max-w-page flex-1 flex-col justify-center px-6 py-24 sm:px-8">
         <p className="text-eyebrow uppercase text-sumi/70">404</p>
         <h1 className="mt-4 font-serif text-title font-light text-sumi">
           {t("title")}

@@ -28,8 +28,8 @@ export function StoryTeaser() {
         <Headline className="mt-5">{t("title")}</Headline>
       </Reveal>
 
-      <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,40rem)_1fr] lg:gap-16">
-      <div className="relative max-w-3xl">
+      <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-0">
+      <div className="relative max-w-3xl lg:pr-16">
         <TimelineRail />
         <ol className="pl-6 sm:pl-10">
           {chapters.map((chapter) => (

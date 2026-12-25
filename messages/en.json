@@ -42,12 +42,14 @@
       "eyebrow": "The menu",
       "title": "Teas from Japan",
       "line": "Whisked in the bowl, poured over ice, milk and whatever you choose.",
-      "photoAlt": "Three matcha drinks on the bar; a hand lifts the one in the middle.",
+      "photoAlt": "Three matcha drinks served at the maisha bar.",
       "videoAlt": "A barista pours matcha from a black bowl over ice, milk and ube in a maisha cup.",
-      "videoCaption": "At the bar",
       "videoPause": "Pause",
       "videoPlay": "Play",
-      "videoAgain": "Watch again"
+      "videoAgain": "Watch again",
+      "step1": "Ube at the bottom",
+      "step2": "Milk and ice",
+      "step3": "The matcha, last"
     },
     "space": {
       "eyebrow": "The space",
@@ -109,7 +111,7 @@
     "sectionsAria": "Menu sections",
     "phrase": "Wa kei sei jaku: harmony, respect, purity, tranquillity.",
     "prepare": "Create your drink with {name}",
-    "photoAlt": "Iced matcha latte in a maisha cup, on the green-tiled bar.",
+    "photoAlt": "Three matcha drinks served at the maisha bar.",
     "yoursEyebrow": "Your way",
     "yoursTitle": "Milk, extras, your recipe",
     "yoursBody": "Any matcha or tea as a latte (+{delta}), with milk, oat, almond or coconut. And if you like, one more layer."
@@ -122,7 +124,8 @@
     "phrase": "On ko chi shin: look at the old to understand the new.",
     "toCarta": "The three matchas, on the menu",
     "photoAlt": "Small tea jars on a wooden tray, on the green-tiled bar.",
-    "photoCaption": "the bar, up close"
+    "photoCaption": "the bar, up close",
+    "openingAlt": "A bamboo chasen and tea tools on the maisha bar."
   },
   "events": {
     "eyebrow": "Events",
@@ -138,7 +141,8 @@
       "workshop": "Workshop",
       "ceremony": "Ceremony",
       "gathering": "Gathering"
-    }
+    },
+    "openingAlt": "The bench by the window, in the maisha salon."
   },
   "legal": {
     "provisional": "Provisional text, pending legal review.",
@@ -289,7 +293,10 @@
     "save": "Save",
     "savedAs": "Saved as {name}.",
     "savedRemove": "Delete {name}",
-    "savedEmpty": "Kept on this device only."
+    "savedEmpty": "Kept on this device only.",
+    "photoWithout": "Not in the photo: {extras}.",
+    "stageSkip": "See your drink",
+    "stagePlay": "See how it is made"
   },
   "pos": {
     "title": "Counter",
@@ -795,6 +802,7 @@
     "left": "{count} left",
     "soldOut": "Sold out",
     "pickupCard": "Paid by card when you order, collected at the salon.",
-    "pickupCounter": "Paid and collected at the salon."
+    "pickupCounter": "Paid and collected at the salon.",
+    "phrase": "Cha: tea."
   }
 }

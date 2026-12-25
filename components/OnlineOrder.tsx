@@ -580,7 +580,16 @@ export function OnlineOrder({
             onClick={(e) => e.stopPropagation()}
             className={`grid max-h-[90dvh] w-full grid-rows-[auto_minmax(0,1fr)_auto] bg-washi sm:rounded-[2px] max-w-xl ${pictured ? "grid-cols-[38%_minmax(0,1fr)]" : "grid-cols-1"}`}
           >
-            {pictured ? <DrinkPicture item={sheet.item} modifierKeys={sheet.modifierKeys} /> : null}
+            {pictured ? (
+              <DrinkPicture
+                name={sheet.item.name}
+                color={sheet.item.color}
+                modifierKeys={sheet.modifierKeys}
+                labels={Object.fromEntries(sheet.item.groups.flatMap((g) => g.options.map((o) => [o.key, o.label])))}
+                sizes="(min-width: 640px) 14rem, 38vw"
+                className="aspect-[4/5] min-h-full"
+              />
+            ) : null}
             <div className={`flex items-start justify-between gap-2 border-b border-wood/30 pb-4 pt-6 ${pictured ? "pl-5 pr-3 sm:px-6" : "px-6"}`}>
               <div className="flex min-w-0 items-center gap-4">
                 {pictured ? null : <span aria-hidden="true" className="size-10 shrink-0 rounded-full ring-1 ring-sumi/15" style={{ backgroundColor: sheet.item.color }} />}

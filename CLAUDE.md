@@ -164,6 +164,10 @@ restart dev. And after ANY `npm install`, repair the lockfile:
 - Motion primitives (all hand-rolled, no animation deps): `WordReveal`
   (CSS-only staggered word entrance, hero), `ScrollInk` (scroll-linked
   faint→ink text, manifesto), `TimelineRail` (self-drawing historia rail).
+  `PourFilm` (home 四): the pour scrubs with the scroll on mouse screens
+  (`pour-scrub.mp4`, a keyframe every 4 frames), plays once in slow motion on
+  touch (`pour.mp4`, `pour-720.mp4` on phones). All three are cut from the
+  founder's original (IMG_8264.MOV, 1080p60) with the barista's face out of frame.
   Keyframes (`word-rise`, `rise`) + `--text-hero`/`--text-poem` tokens live in
   `app/globals.css`. See the maisha-brand skill for the sanctioned motion
   vocabulary — one effect per place, nothing loops.
@@ -173,20 +177,24 @@ restart dev. And after ANY `npm install`, repair the lockfile:
   founder deck's OTHER photos are third-party references and must NOT be
   published. Copy describing the space must match what the photos show.
 - Drink photos: `public/images/drinks/*.jpg` are the founder's (2026-12-25),
-  cropped, no EXIF. `lib/drinkPhoto.ts` decides when the order sheet may show
-  one: only a matcha latte, plain or with exactly one pictured extra (mango,
-  strawberry, ube). Anything else shows colour layers, never a wrong photo.
+  cropped, no EXIF. `lib/drinkPhoto.ts` gives
+  the closest photo of a chosen latte plus the extras it does not show;
+  `DrinkPicture` names those under the photo. Teas we have not photographed
+  (usucha, hojicha) are a field of their colour with 茶, never another cup.
   Photos showing another brand, an AI mark or a face are not published.
 - Brand assets: `components/BrandMark.tsx` (icon) + `BrandWordmark.tsx`
   (serif lockup) are exact vectors extracted from the brand kit PDF
   ("Maisha Proposed Brand Identity", Concept 1) via PyMuPDF path
   serialization, silhouettes verified by pixel IoU (0.988 / 0.979) against
   the kit's own render. Favicon = `app/icon.svg` (+ `apple-icon.png`),
-  auto-wired by Next conventions. `LayerColumn.tsx` is the recipe-builder visual
-  (2026-11-07, founder choice after a flat cup illustration looked cheap):
-  a quiet column of the recipe's layers (cloud, tea, milk, purées) in the
-  carta's hues, each named beside it. No imitation drink; real per-drink
-  photos can come from a shoot later.
+  auto-wired by Next conventions.
+- **Page frame (2026-12-25 redesign)**: one width, `max-w-page` (85rem), gutters
+  px-6 / sm:px-8 / lg:px-14. Every inner page opens with `PageOpening` (words on
+  the grid, one photo to the screen edge; `compact` where people order).
+  `.page-split` = left column on the grid, right column to the edge. /crea:
+  `DrinkStage` (pour video once on a first visit, then the drink's photo) is
+  sticky beside printed-list choices, and sticky on top on phones. The
+  monumental footer wordmark is on the home page only.
 - `cms/` — Payload: `collections/` (Users, Media, MenuCategories, MenuItems,
   ModifierGroups, Modifiers, TaxRates, PosDevices, AuditLog, Events, StoryChapters, InventoryItems, StockMovements
   append-only ledger + cached-stock hook, Orders, Members), `seed.ts`,
@@ -318,6 +326,11 @@ FIXED by `overrides`: `ws` 8.23.4, `dompurify` 3.5.2. Accepted: high
 it only parses our own email templates, never visitor HTML), plus the 5
 moderate build-tool ones as before. Remove both overrides once Payload ships
 fixed versions. Live Supabase SQL not re-run (needs the prod password).
+
+Audit 2026-12-25, second pass (redesign and film release): dependencies
+unchanged since the morning, same accepted advisories. New media carries no
+EXIF, GPS or device data (the original .MOV does: never publish it raw).
+`next.config.ts` gained a cache rule for /video only; security headers stay.
 
 Live Supabase check 2026-11-07: anon and authenticated have NO usage on
 the `payload` schema (has_schema_privilege false/false); "Automatically

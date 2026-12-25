@@ -42,12 +42,14 @@
       "eyebrow": "La carta",
       "title": "Tés de Japón",
       "line": "Batido en el cuenco, vertido sobre hielo, leche y lo que elijas.",
-      "photoAlt": "Tres bebidas de matcha en la barra; una mano levanta la del centro.",
+      "photoAlt": "Tres bebidas de matcha servidas en la barra de maisha.",
       "videoAlt": "Un barista vierte matcha desde un cuenco negro sobre hielo, leche y ube en un vaso maisha.",
-      "videoCaption": "En la barra",
       "videoPause": "Pausa",
       "videoPlay": "Ver",
-      "videoAgain": "Ver de nuevo"
+      "videoAgain": "Ver de nuevo",
+      "step1": "Ube en el fondo",
+      "step2": "Leche y hielo",
+      "step3": "El matcha, al final"
     },
     "space": {
       "eyebrow": "El espacio",
@@ -109,7 +111,7 @@
     "sectionsAria": "Secciones de la carta",
     "phrase": "Wa kei sei jaku: armonía, respeto, pureza, calma.",
     "prepare": "Crea tu bebida con {name}",
-    "photoAlt": "Matcha latte con hielo en un vaso maisha, sobre la barra de azulejo verde.",
+    "photoAlt": "Tres bebidas de matcha servidas en la barra de maisha.",
     "yoursEyebrow": "A tu manera",
     "yoursTitle": "Leche, extras, tu receta",
     "yoursBody": "Cualquier matcha o té como latte (+{delta}), con leche, avena, almendra o coco. Y si quieres, una capa más."
@@ -122,7 +124,8 @@
     "phrase": "On ko chi shin: mirar lo antiguo para entender lo nuevo.",
     "toCarta": "Los tres matchas, en la carta",
     "photoAlt": "Pequeños botes de té sobre una bandeja de madera, en la barra de azulejo verde.",
-    "photoCaption": "la barra, de cerca"
+    "photoCaption": "la barra, de cerca",
+    "openingAlt": "Un chasen de bambú y utensilios de té sobre la barra de maisha."
   },
   "events": {
     "eyebrow": "Eventos",
@@ -138,7 +141,8 @@
       "workshop": "Taller",
       "ceremony": "Ceremonia",
       "gathering": "Encuentro"
-    }
+    },
+    "openingAlt": "El banco junto al cristal, en la sala de maisha."
   },
   "legal": {
     "provisional": "Texto provisional, pendiente de revisión legal.",
@@ -289,7 +293,10 @@
     "save": "Guardar",
     "savedAs": "Guardada como {name}.",
     "savedRemove": "Borrar {name}",
-    "savedEmpty": "Se guardan solo en este dispositivo."
+    "savedEmpty": "Se guardan solo en este dispositivo.",
+    "photoWithout": "La foto no lleva {extras}.",
+    "stageSkip": "Ver tu bebida",
+    "stagePlay": "Ver cómo se prepara"
   },
   "pos": {
     "title": "Barra",
@@ -795,6 +802,7 @@
     "left": "Quedan {count}",
     "soldOut": "Agotado",
     "pickupCard": "Se paga con tarjeta al pedir y se recoge en el salón.",
-    "pickupCounter": "Se paga y se recoge en el salón."
+    "pickupCounter": "Se paga y se recoge en el salón.",
+    "phrase": "Cha: té."
   }
 }

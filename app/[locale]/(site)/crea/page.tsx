@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
-import { Section } from "@/components/Section";
 import { Eyebrow } from "@/components/Eyebrow";
-import { Headline } from "@/components/Headline";
-import { Reveal } from "@/components/Reveal";
 import { RecipeBuilder } from "@/components/RecipeBuilder";
 import { MadeYourWay } from "@/components/MadeYourWay";
 import { pageMetadata } from "@/lib/seo";
@@ -39,20 +36,12 @@ function CreateContent() {
   const t = useTranslations("create");
   return (
     <>
-    <Section>
-      <Reveal>
+      <RecipeBuilder>
         <Eyebrow>{t("eyebrow")}</Eyebrow>
-        <Headline as="h1" className="mt-5 text-display">
-          {t("title")}
-        </Headline>
-        <p className="measure mt-6 text-lg text-sumi/80">{t("intro")}</p>
-      </Reveal>
-
-      <div className="mt-14">
-        <RecipeBuilder />
-      </div>
-    </Section>
-    <MadeYourWay atBar />
+        <h1 className="mt-7 max-w-[12ch] text-balance font-serif text-hero font-light text-sumi">{t("title")}</h1>
+        <p className="mt-8 max-w-[34ch] text-xl leading-relaxed text-sumi/80">{t("intro")}</p>
+      </RecipeBuilder>
+      <MadeYourWay atBar />
     </>
   );
 }

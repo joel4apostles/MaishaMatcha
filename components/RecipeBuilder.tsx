@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { inkButtonClass, quietLinkClass } from "@/components/Button";
+import { inkButtonClass } from "@/components/Button";
 import { Link } from "@/i18n/navigation";
-import { LayerColumn } from "@/components/LayerColumn";
+import { DrinkStage } from "@/components/DrinkStage";
 import type { Locale } from "@/i18n/routing";
 import { itemSlug } from "@/lib/carta";
 import { formatEuro } from "@/lib/money";
@@ -22,20 +22,62 @@ import {
   fromParam,
   optionSuffix,
   prepOptionsFor,
+  recipeModifierKeys,
   priceCents,
   resolveRecipe,
   toParam,
 } from "@/lib/recipe";
 
-const optionClass = (selected: boolean) =>
-  `option-tile flex min-h-[56px] w-full cursor-pointer flex-col justify-center rounded-[2px] border px-4 py-3 transition-[border-color,background-color] duration-200 ease-out ${
-    selected ? "border-sumi/60 bg-matcha/[0.06]" : "border-wood/40 hover:border-wood/70"
-  }`;
+/** One line of the printed list: a mark, the name, a quiet note, the price. */
+function Choice({
+  type,
+  name,
+  checked,
+  onChange,
+  label,
+  note,
+  price,
+}: {
+  type: "radio" | "checkbox";
+  name?: string;
+  checked: boolean;
+  onChange: () => void;
+  label: string;
+  note?: string;
+  price?: string;
+}) {
+  return (
+    <label className="option-tile group grid min-h-[60px] cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 border-b border-wood/30 py-3.5">
+      <input type={type} name={name} className="sr-only" checked={checked} onChange={onChange} />
+      <span
+        aria-hidden="true"
+        className={`grid size-[1.125rem] place-items-center border transition-colors duration-200 ${type === "radio" ? "rounded-full" : "rounded-[2px]"} ${
+          checked ? "border-sumi bg-sumi" : "border-sumi/45 group-hover:border-sumi"
+        }`}
+      >
+        {checked ? (
+          type === "radio" ? (
+            <span className="size-1.5 rounded-full bg-washi" />
+          ) : (
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" className="text-washi">
+              <path d="M2 6.5l2.6 2.6L10 3.5" />
+            </svg>
+          )
+        ) : null}
+      </span>
+      <span className="min-w-0">
+        <span className={`block font-serif text-[1.625rem] font-light leading-tight transition-colors duration-200 ${checked ? "text-sumi" : "text-sumi/75 group-hover:text-sumi"}`}>{label}</span>
+        {note ? <span className="mt-0.5 block text-[0.9375rem] leading-snug text-sumi/70">{note}</span> : null}
+      </span>
+      {price ? <span className="text-sumi/85 tabular-nums">{price}</span> : <span />}
+    </label>
+  );
+}
 
 function Step({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
     <fieldset>
-      <legend className="flex flex-wrap items-baseline gap-x-3 text-eyebrow font-medium uppercase text-sumi/70">
+      <legend className="flex w-full flex-wrap items-baseline gap-x-3 border-b border-sumi/70 pb-3 text-eyebrow font-medium uppercase text-sumi/80">
         {title}
         {note ? <span className="normal-case tracking-normal text-sumi/70">{note}</span> : null}
       </legend>
@@ -44,24 +86,15 @@ function Step({ title, note, children }: { title: string; note?: string; childre
   );
 }
 
-function Swatch({ color }: { color: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="h-3.5 w-3.5 shrink-0 rounded-full ring-1 ring-sumi/10"
-      style={{ backgroundColor: color }}
-    />
-  );
-}
-
 /** "Ceremonial premium" from "Ceremonial premium. Dulzor natural, ..." */
 const firstClause = (text: string) => text.split(".")[0];
 
-export function RecipeBuilder() {
+export function RecipeBuilder({ children }: { children: ReactNode }) {
   const t = useTranslations("create");
-  const cta = useTranslations("cta");
   const locale = useLocale() as Locale;
   const [ids, setIds] = useState<RecipeIds>(DEFAULT_RECIPE);
+  // The stage plays the pour until a drink is chosen (or arrives by link).
+  const [chosenOnce, setChosenOnce] = useState(false);
   const [copied, setCopied] = useState(false);
   const [qrSvg, setQrSvg] = useState<string | null>(null);
   // The phone price bar steps aside when the card itself or the footer is
@@ -78,6 +111,7 @@ export function RecipeBuilder() {
 
   const choose = (updater: (s: RecipeIds) => RecipeIds) => {
     interacted.current = true;
+    setChosenOnce(true);
     setIds(updater);
   };
 
@@ -85,8 +119,11 @@ export function RecipeBuilder() {
   // the page is statically rendered, so the server never sees the query.
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get("r");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL, an external system
-    if (param) setIds(fromParam(param));
+    if (param) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL, an external system
+      setIds(fromParam(param));
+      setChosenOnce(true);
+    }
     // Saved recipes live on this device only; storage may be blocked.
     try {
       setSaved(parseSaved(window.localStorage.getItem(SAVED_KEY)));
@@ -137,6 +174,12 @@ export function RecipeBuilder() {
   const price = formatEuro(priceCents(recipe), locale);
   const code = displayCode(recipe);
   const prep = prepOptionsFor(recipe.tea);
+  const picture = {
+    name: recipe.tea.name,
+    color: recipe.tea.color,
+    modifierKeys: recipeModifierKeys(recipe),
+    labels: Object.fromEntries(recipe.extras.map((e) => [e.key, e.label[locale]])),
+  };
 
   useEffect(() => {
     // Canonical share URL: origin + localized path + the recipe, nothing else.
@@ -189,156 +232,140 @@ export function RecipeBuilder() {
     .filter(Boolean)
     .join(" · ");
 
+  const order = (
+    <Link href={{ pathname: "/pedir", query: { r: toParam(ids) } }} className={inkButtonClass}>
+      {t("orderThis", { price })}
+    </Link>
+  );
+
   return (
-    <div className="recipe-builder grid grid-cols-1 gap-12 pb-24 md:grid-cols-[1.1fr_0.9fr] md:gap-16 md:pb-0">
-      <div className="space-y-10">
-        <Step title={t("stepTea")}>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="recipe-builder">
+      {/* The list on the page grid; the drink beside it, held in view to the
+          edge of the screen. Phones: the drink stays on top while choosing. */}
+      <div className="page-split md:grid md:grid-cols-[var(--axis)_minmax(0,1fr)]">
+        <header className="px-6 pt-14 pb-10 sm:px-8 md:px-0 md:pt-20 md:pb-14 md:pr-12">{children}</header>
+
+        <div className="sticky top-16 z-20 h-[42svh] md:static md:col-start-2 md:row-span-2 md:row-start-1 md:h-auto">
+          <div className="flex h-full flex-col md:sticky md:top-16 md:h-[calc(100svh-4rem)]">
+            <div className="min-h-0 flex-1">
+              <DrinkStage chosen={chosenOnce} {...picture} />
+            </div>
+            <div className="hidden items-center justify-between gap-6 border-t border-wood/30 bg-washi px-8 py-5 md:flex">
+              <p className="text-balance font-serif text-2xl font-light leading-snug text-sumi">{chosen}</p>
+              <div className="shrink-0">{order}</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-14 px-6 pt-10 pb-20 sm:px-8 md:px-0 md:pt-0 md:pb-24 md:pr-12">
+          <Step title={t("stepTea")}>
             {builderTeas.map((tea) => {
               const slug = itemSlug(tea);
               return (
-                <label key={slug} className={optionClass(ids.tea === slug)}>
-                  <input
-                    type="radio"
-                    name="tea"
-                    className="sr-only"
-                    checked={ids.tea === slug}
-                    onChange={() => choose((s) => ({ ...s, tea: slug }))}
-                  />
-                  <span className="flex items-center gap-3 font-serif text-xl text-sumi">
-                    <Swatch color={tea.color} />
-                    {tea.name}
-                  </span>
-                  <span className="mt-0.5 text-sm text-sumi/70">
-                    {firstClause(tea.description[locale])} · {formatEuro(tea.priceCents, locale)}
-                  </span>
-                </label>
+                <Choice
+                  key={slug}
+                  type="radio"
+                  name="tea"
+                  checked={ids.tea === slug}
+                  onChange={() => choose((s) => ({ ...s, tea: slug }))}
+                  label={tea.name}
+                  note={firstClause(tea.description[locale])}
+                  price={formatEuro(tea.priceCents, locale)}
+                />
               );
             })}
-          </div>
-        </Step>
+          </Step>
 
-        <Step title={t("stepPrep")}>
-          <div className="mt-4 grid grid-cols-2 gap-3">
+          <Step title={t("stepPrep")}>
             {(["base", "latte"] as const).map((kind) => {
               const option = prep[kind];
-              const note = option.note?.[locale];
               return (
-                <label key={kind} className={optionClass(ids.prep === kind)}>
-                  <input
-                    type="radio"
-                    name="prep"
-                    className="sr-only"
-                    checked={ids.prep === kind}
-                    onChange={() => choose((s) => ({ ...s, prep: kind }))}
-                  />
-                  <span className="font-serif text-xl text-sumi">{option.label[locale]}</span>
-                  <span className="mt-0.5 text-sm text-sumi/70">
-                    {[
-                      note,
-                      option.priceDeltaCents ? `+${formatEuro(option.priceDeltaCents, locale)}` : null,
-                      kind === "latte" ? t("latteNote") : null,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ") || "\u00a0"}
-                  </span>
-                </label>
+                <Choice
+                  key={kind}
+                  type="radio"
+                  name="prep"
+                  checked={ids.prep === kind}
+                  onChange={() => choose((s) => ({ ...s, prep: kind }))}
+                  label={option.label[locale]}
+                  note={option.note?.[locale] ?? (kind === "latte" ? t("latteNote") : undefined)}
+                  price={option.priceDeltaCents ? `+${formatEuro(option.priceDeltaCents, locale)}` : undefined}
+                />
               );
             })}
-          </div>
-        </Step>
-
-        {ids.prep === "latte" ? (
-          <Step title={t("stepMilk")}>
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              {builderMilks.map((milk) => {
-                const key = optionSuffix(milk);
-                return (
-                  <label key={key} className={optionClass(ids.milk === key)}>
-                    <input
-                      type="radio"
-                      name="milk"
-                      className="sr-only"
-                      checked={ids.milk === key}
-                      onChange={() => choose((s) => ({ ...s, milk: key }))}
-                    />
-                    <span className="font-serif text-xl text-sumi">{milk.label[locale]}</span>
-                    {milk.note ? <span className="mt-0.5 text-sm text-sumi/70">{milk.note[locale]}</span> : null}
-                  </label>
-                );
-              })}
-            </div>
           </Step>
-        ) : null}
 
-        <Step title={t("stepExtras")} note={t("stepExtrasNote")}>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {ids.prep === "latte" ? (
+            <Step title={t("stepMilk")}>
+              <div className="grid grid-cols-2 gap-x-8">
+                {builderMilks.map((milk) => {
+                  const key = optionSuffix(milk);
+                  return (
+                    <Choice key={key} type="radio" name="milk" checked={ids.milk === key} onChange={() => choose((s) => ({ ...s, milk: key }))} label={milk.label[locale]} />
+                  );
+                })}
+              </div>
+            </Step>
+          ) : null}
+
+          <Step title={t("stepExtras")} note={t("stepExtrasNote")}>
             {builderExtras.map((extra) => {
               const key = optionSuffix(extra);
               const on = ids.extras.includes(key);
               return (
-                <label key={key} className={optionClass(on)}>
-                  <input
-                    type="checkbox"
-                    className="sr-only"
-                    checked={on}
-                    onChange={() =>
-                      choose((s) => ({
-                        ...s,
-                        extras: builderExtras
-                          .map(optionSuffix)
-                          .filter((k) => (k === key ? !on : s.extras.includes(k))),
-                      }))
-                    }
-                  />
-                  <span className="flex items-center gap-3 font-serif text-xl text-sumi">
-                    {extra.hue ? <Swatch color={extra.hue} /> : null}
-                    {extra.label[locale]}
-                  </span>
-                  <span className="mt-0.5 text-sm text-sumi/70">
-                    {extra.note ? `${extra.note[locale]} · ` : ""}+{formatEuro(extra.priceDeltaCents, locale)}
-                  </span>
-                </label>
+                <Choice
+                  key={key}
+                  type="checkbox"
+                  checked={on}
+                  onChange={() =>
+                    choose((s) => ({
+                      ...s,
+                      extras: builderExtras.map(optionSuffix).filter((k) => (k === key ? !on : s.extras.includes(k))),
+                    }))
+                  }
+                  label={extra.label[locale]}
+                  note={extra.note?.[locale]}
+                  price={`+${formatEuro(extra.priceDeltaCents, locale)}`}
+                />
               );
             })}
-          </div>
-        </Step>
+          </Step>
+        </div>
       </div>
 
-      {/* The living recipe card */}
-      <div id="receta" className="scroll-mt-24 md:sticky md:top-24 md:self-start">
-        <div className="rounded-[2px] border border-wood/40 p-7 sm:p-9">
-          <p className="text-eyebrow uppercase text-sumi/70">{t("cardTitle")}</p>
+      {/* The recipe card: what to show at the bar, and what to keep. */}
+      <div id="receta" className="scroll-mt-16 border-t border-wood/25 px-6 py-16 sm:px-8 md:py-24 lg:px-14">
+        <div className="mx-auto grid max-w-page grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <h2 className="text-eyebrow uppercase text-sumi/70">{t("cardTitle")}</h2>
+            <p className="mt-5 text-balance font-serif text-4xl font-light leading-[1.15] text-sumi">{chosen}</p>
+            <dl className="mt-8 space-y-2 border-t border-wood/25 pt-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-eyebrow uppercase text-sumi/70">{t("codeLabel")}</dt>
+                <dd className="font-medium tracking-wide text-sumi">{code}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-eyebrow uppercase text-sumi/70">{t("priceLabel")}</dt>
+                <dd className="font-serif text-3xl text-sumi tabular-nums">{price}</dd>
+              </div>
+            </dl>
+            <p className="mt-3 text-sm text-sumi/70">{t("priceNote")}</p>
+            <div className="mt-8 md:hidden">{order}</div>
+          </div>
 
-          {/* The recipe's layers, top to bottom as they sit in the cup, each named. */}
-          <LayerColumn recipe={recipe} locale={locale} className="mt-6 h-56 sm:h-64" />
-          <p className="mt-7 font-serif text-2xl font-light leading-snug text-sumi">{chosen}</p>
-
-          <dl className="mt-7 space-y-2 border-t border-wood/25 pt-5 text-sm">
-            <div className="flex items-baseline justify-between gap-4">
-              <dt className="text-eyebrow uppercase text-sumi/70">{t("codeLabel")}</dt>
-              <dd className="font-medium tracking-wide text-sumi">{code}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4">
-              <dt className="text-eyebrow uppercase text-sumi/70">{t("priceLabel")}</dt>
-              <dd className="font-serif text-2xl text-sumi tabular-nums">{price}</dd>
-            </div>
-          </dl>
-
-          <div className="mt-7 flex items-center gap-6 border-t border-wood/25 pt-6">
+          <div>
+            <div className="flex items-center gap-6 lg:flex-col lg:items-start">
             {qrSvg ? (
               <div
                 aria-hidden="true"
-                className="h-24 w-24 shrink-0 [&_svg]:h-full [&_svg]:w-full"
+                className="h-32 w-32 shrink-0 [&_svg]:h-full [&_svg]:w-full"
                 // Our own deterministic QR SVG output (no user input reaches it).
                 dangerouslySetInnerHTML={{ __html: qrSvg }}
               />
             ) : (
-              <div aria-hidden="true" className="h-24 w-24 shrink-0 rounded-[2px] border border-wood/25" />
+              <div aria-hidden="true" className="h-32 w-32 shrink-0 rounded-[2px] border border-wood/25" />
             )}
-            <p className="text-sm text-sumi/75">{t("cardHint")}</p>
-          </div>
-
+              <p className="max-w-[26ch] text-sumi/80">{t("cardHint")}</p>
+            </div>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <button
               type="button"
@@ -351,20 +378,9 @@ export function RecipeBuilder() {
               {copied ? t("copied") : ""}
             </span>
           </div>
-        </div>
+          </div>
 
-        <p className="mt-4 text-eyebrow uppercase text-sumi/70">{t("priceNote")}</p>
-
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link href={{ pathname: "/pedir", query: { r: toParam(ids) } }} className={inkButtonClass}>
-            {t("orderThis", { price })}
-          </Link>
-          <a href={`/${locale}#socios`} className={quietLinkClass}>
-            {cta("toWaitlist")}
-          </a>
-        </div>
-
-        <section aria-labelledby="mis-recetas" className="mt-12 border-t border-wood/25 pt-8">
+        <section aria-labelledby="mis-recetas" >
           <h3 id="mis-recetas" className="text-eyebrow uppercase text-sumi/70">
             {t("savedTitle")}
           </h3>
@@ -424,7 +440,7 @@ export function RecipeBuilder() {
             <p className="text-sm text-sumi/70">{t("savedEmpty")}</p>
           )}
         </section>
-
+        </div>
       </div>
 
       {/* Phones: the live price stays in reach while choosing. */}
@@ -434,10 +450,9 @@ export function RecipeBuilder() {
           barHidden ? "pointer-events-none translate-y-full" : "translate-y-0"
         }`}
       >
-        <div className="mx-auto flex max-w-[1100px] items-center justify-between gap-4">
-          <LayerColumn recipe={recipe} locale={locale} bare className="h-12 w-3 shrink-0" />
+        <div className="flex items-center justify-between gap-4">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm text-sumi/75">{code}</p>
+            <p className="truncate text-sm text-sumi/75">{chosen}</p>
             <p className="font-serif text-xl text-sumi tabular-nums" aria-live="polite">
               {price}
             </p>

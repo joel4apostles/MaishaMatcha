@@ -11,8 +11,8 @@ export function Manifesto() {
     "measure font-serif text-2xl font-light leading-relaxed text-sumi sm:text-[1.75rem]";
   return (
     <Section ariaLabel={t("eyebrow")} className="border-t border-wood/25">
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-        <Reveal>
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-0">
+        <Reveal className="md:pr-12">
           <Eyebrow numeral="一">{t("eyebrow")}</Eyebrow>
           <Headline className="mt-5">{t("title")}</Headline>
           {/* Paz stands beside the prose as its epigraph, not under it as a footnote. */}

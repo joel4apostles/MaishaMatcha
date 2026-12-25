@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import stillLife from "@/public/images/shop-tins.jpg";
 import { getPayload } from "payload";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import config from "@payload-config";
-import { Eyebrow } from "@/components/Eyebrow";
+import { PageOpening } from "@/components/PageOpening";
 import { QuietLink } from "@/components/Button";
 import { OnlineOrder } from "@/components/OnlineOrder";
 import { availableSlots } from "@/lib/online";
@@ -51,28 +50,19 @@ export default async function ShopPage({
   const [data, member] = await Promise.all([load(locale as "es" | "en"), currentMember()]);
 
   return (
-    <div className="px-6 sm:px-8">
-      <div className="mx-auto max-w-[1100px] pb-24 sm:pb-32">
-        <header className="grid grid-cols-1 items-end gap-10 pt-10 pb-12 sm:pt-24 sm:pb-16 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-16">
-          <div>
-            <Eyebrow>{t("eyebrow")}</Eyebrow>
-            <h1 className="mt-6 max-w-[12ch] text-balance font-serif text-hero font-light text-sumi">{data.open ? t("title") : t("soon")}</h1>
-            <p className="measure mt-7 text-lg text-sumi/80">{data.open ? t("intro") : t("soonBody")}</p>
-            {!data.open ? (
-              <div className="mt-8">
-                <QuietLink href="/menu">{o("toCarta")}</QuietLink>
-              </div>
-            ) : null}
+    <>
+      <PageOpening compact={data.open} eyebrow={t("eyebrow")} title={data.open ? t("title") : t("soon")} brush="茶" phrase={t("phrase")} photo={stillLife} alt={t("photoAlt")} photoClass="object-[50%_75%]">
+        <p className="mt-8 max-w-[34ch] text-xl leading-relaxed text-sumi/80">{data.open ? t("intro") : t("soonBody")}</p>
+        {!data.open ? (
+          <div className="mt-8">
+            <QuietLink href="/menu">{o("toCarta")}</QuietLink>
           </div>
-          {/* The salon's own still life: tins, chasen, chawan on the bar tiles. */}
-          <figure className="max-w-sm md:max-w-none">
-            <div className="overflow-hidden rounded-[2px]">
-              <Image src={stillLife} alt={t("photoAlt")} sizes="(min-width: 768px) 420px, 90vw" placeholder="blur" className="h-auto w-full" priority />
-            </div>
-          </figure>
-        </header>
-        {data.open ? (
-          <OnlineOrder
+        ) : null}
+      </PageOpening>
+      {data.open ? (
+    <div className="px-6 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-page pt-12 pb-24 sm:pt-16 sm:pb-32">
+        <OnlineOrder
             variant="shop"
             catalog={data.products}
             slots={data.slots}
@@ -80,8 +70,9 @@ export default async function ShopPage({
             initialLines={addLine(data.products, add)}
             customer={member ? { name: member.name, email: member.email } : null}
           />
-        ) : null}
       </div>
     </div>
+      ) : null}
+    </>
   );
 }

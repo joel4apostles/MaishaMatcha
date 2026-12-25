@@ -26,25 +26,25 @@ export function TheSpace() {
         <p className="measure mt-6 text-lg text-sumi/80">{t("body")}</p>
       </Reveal>
 
-      {/* Full-bleed triptych: swipeable snap gallery on mobile, grid on desktop. */}
+      {/* Edge to edge: the room large, two details beside it. Phones: a swipe row. */}
       <Reveal className="mt-14">
-        <div className="bleed px-4 sm:px-6">
-          <div tabIndex={0} role="region" aria-label={t("eyebrow")} className="mx-auto flex max-w-[1600px] snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:snap-none sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:pb-0">
-            {details.map((image) => (
+        <div className="bleed cine-open">
+          <div tabIndex={0} role="region" aria-label={t("eyebrow")} className="flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:grid sm:snap-none sm:aspect-[3/2] sm:max-h-[60rem] sm:w-full sm:grid-cols-[2fr_1fr] sm:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-1 sm:overflow-visible sm:px-0 sm:pb-0">
+            {details.map((image, i) => (
               <figure
                 key={image.caption}
-                className="group w-[82%] shrink-0 snap-start sm:w-auto sm:shrink"
+                className={`relative w-[82%] shrink-0 snap-start sm:h-full sm:min-h-0 sm:w-auto sm:shrink ${i === 0 ? "sm:row-span-2" : ""}`}
               >
-                <div className="overflow-hidden rounded-[2px]">
+                <div className="overflow-clip sm:h-full">
                   <Image
                     src={image.src}
                     alt={image.alt}
-                    sizes="(min-width: 640px) 33vw, 82vw"
+                    sizes={i === 0 ? "(min-width: 640px) 67vw, 82vw" : "(min-width: 640px) 33vw, 82vw"}
                     placeholder="blur"
-                    className="aspect-[3/4] h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className={`cine aspect-[3/4] h-auto w-full object-cover sm:aspect-auto sm:h-full ${i === 0 ? "sm:object-[50%_60%]" : ""}`}
                   />
                 </div>
-                <figcaption className="mt-3 text-eyebrow uppercase text-sumi/70">
+                <figcaption className="mt-3 text-eyebrow uppercase text-sumi/70 sm:absolute sm:bottom-0 sm:left-0 sm:mt-0 sm:bg-washi sm:px-4 sm:py-2.5 sm:text-sumi/80">
                   {image.caption}
                 </figcaption>
               </figure>
@@ -54,7 +54,7 @@ export function TheSpace() {
       </Reveal>
 
       {/* Where and when, set like a colophon: the address large in the serif. */}
-      <Reveal className="mt-16 grid grid-cols-1 gap-8 border-t border-wood/25 pt-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-end md:gap-12">
+      <Reveal className="mt-16 grid grid-cols-1 gap-8 border-t border-wood/25 pt-10 md:grid-cols-2 md:items-end md:gap-0">
         <div>
           <Eyebrow>{t("visitEyebrow")}</Eyebrow>
           <p className="mt-5 font-serif text-[clamp(2rem,3.4vw+0.5rem,3.25rem)] font-light leading-[1.08] text-sumi">

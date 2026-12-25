@@ -66,6 +66,7 @@ const nextConfig: NextConfig = {
       },
       // Later rules win for the same header: the counter gets the strict CSP.
       { source: "/pos/:path*", headers: [{ key: "Content-Security-Policy", value: posCsp }] },
+      { source: "/video/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       { source: "/pos", headers: [{ key: "Content-Security-Policy", value: posCsp }] },
       { source: "/kds", headers: [{ key: "Content-Security-Policy", value: posCsp }] },
     ];

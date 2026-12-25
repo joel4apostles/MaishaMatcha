@@ -4,11 +4,13 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { useLocale, useTranslations } from "next-intl";
 import salonDetalle from "@/public/images/salon-detalle.jpg";
+import salonChasen from "@/public/images/salon-chasen.jpg";
 import { inkButtonClass, quietLinkClass } from "@/components/Button";
 import { Link } from "@/i18n/navigation";
 import { StageReveal } from "@/components/StageReveal";
 import { StageWords } from "@/components/StageWords";
 import { Eyebrow } from "@/components/Eyebrow";
+import { PageOpening } from "@/components/PageOpening";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Reveal";
 import { TimelineRail } from "@/components/TimelineRail";
@@ -51,27 +53,12 @@ function StoryContent() {
   const cta = useTranslations("cta");
   const locale = useLocale() as Locale;
   return (
-    <div className="px-6 sm:px-8">
-      <div className="mx-auto max-w-[1100px] pb-24 sm:pb-32">
-        {/* Opening: the title, and one brushed phrase standing beside it. */}
-        <header className="grid grid-cols-[minmax(0,1fr)_auto] gap-6 pt-16 pb-14 sm:gap-12 sm:pt-28 sm:pb-24">
-          <Reveal>
-            <Eyebrow>{t("eyebrow")}</Eyebrow>
-            <h1 className="mt-6 max-w-[12ch] text-balance font-serif text-hero font-light text-sumi">{t("title")}</h1>
-            <p className="measure mt-7 text-lg text-sumi/80">{t("intro")}</p>
-          </Reveal>
-          <div>
-            <span
-              lang="ja"
-              aria-hidden="true"
-              className="ink-write block select-none font-brush text-[clamp(1.9rem,2vw+1.2rem,3.25rem)] leading-[1.12] text-sumi [writing-mode:vertical-rl]"
-              style={{ animationDelay: "300ms" }}
-            >
-              温故知新
-            </span>
-            <span className="sr-only">{t("phrase")}</span>
-          </div>
-        </header>
+    <>
+      <PageOpening eyebrow={t("eyebrow")} title={t("title")} brush="温故知新" phrase={t("phrase")} photo={salonChasen} alt={t("openingAlt")}>
+        <p className="mt-8 max-w-[34ch] text-xl leading-relaxed text-sumi/80">{t("intro")}</p>
+      </PageOpening>
+    <div className="px-6 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-page pt-20 pb-24 sm:pt-28 sm:pb-32">
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,40rem)_1fr] lg:gap-16">
           <div className="relative">
@@ -114,15 +101,15 @@ function StoryContent() {
                   ) : null}
                   {/* One breath of imagery, at the wabi-sabi chapter: the tree. */}
                   {chapter.id === "wabisabi" ? (
-                    <Reveal className="mt-10 max-w-sm">
+                    <Reveal className="mt-10 max-w-xl">
                       <figure>
-                        <div className="overflow-hidden rounded-[2px]">
+                        <div className="overflow-clip">
                           <Image
                             src={salonDetalle}
                             alt={t("photoAlt")}
-                            sizes="(min-width: 640px) 384px, 100vw"
+                            sizes="(min-width: 640px) 576px, 100vw"
                             placeholder="blur"
-                            className="h-auto w-full"
+                            className="cine h-auto w-full"
                           />
                         </div>
                         <figcaption className="mt-3 text-eyebrow uppercase text-sumi/70">{t("photoCaption")}</figcaption>
@@ -164,5 +151,6 @@ function StoryContent() {
         </Reveal>
       </div>
     </div>
+    </>
   );
 }
