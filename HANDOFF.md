@@ -10,7 +10,7 @@ Last updated: 2026-12-26 (Opus 5.6 session).
 ## Where things stand
 
 - **Live** at https://www.maishamatcha.es (Vercel fra1 + Supabase EU), code =
-  `c4ab920`: drink photos, redesign, interactive hero, new dashboard, admin
+  `main`: drink photos, redesign, interactive hero with the recut pour film, new dashboard, admin
   security layer, passkeys, attack alert, new sign-in screens. CI and the Vercel
   deploy passed; live pages checked. Live admin sign-in not tested (Joel's password).
 - **The salon is open** (Mon to Sat 9:30 to 19:00; dairy, oat, almond, coconut milk).
@@ -29,22 +29,13 @@ Last updated: 2026-12-26 (Opus 5.6 session).
   `delete from payload.passkeys where user_id = (select id from payload.users where email = '<email>');`
   then sign in and scan the new QR straight away.
 
-## In progress: pour film recut (on Joel's Mac, NOT committed, waiting for his OK)
+## Last shipped: pour film recut (2026-12-26, Joel approved)
 
-- Why: the pouring fingers looked large and blurry in the hero. Recut from his
-  original: cup held still, pouring hand out of frame, light sharpening.
-- Uncommitted: new `public/video/pour-cup{,-phone,-scrub}.mp4`,
-  `public/images/pour-cup.jpg`; old `pour*.mp4` and `pour-last.jpg` deleted;
-  `HeroStage.tsx` (`CUP`), `DrinkStage.tsx`, the HeroStage lines in CLAUDE.md.
-  New file names on purpose: /video is cached for a day.
-- Checked: tsc, lint, 241 tests (34 files), hero and /crea in Chrome at desktop
-  and phone sizes, no location or device data in the media.
+- Cup held still, pouring hand out of frame, light sharpening. Files `pour-cup*`
+  (a changed film always gets a new name: /video is cached for a day).
 - Known: film alone on a wide screen still shows the resting hand (left) and a
   soft fingertip (top right). The hand was not erased: the bowl would float.
-- Preview: http://localhost:3001/es (production build, database `maisha`).
-- **On his OK**: security-audit skill, `npm run check:secrets`, `npm run check:deps`,
-  mark this shipped, commit everything, push; check CI, Vercel, live /es and
-  /es/crea; stop port 3001.
+- Nothing is in progress.
 
 ## Next
 

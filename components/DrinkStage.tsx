@@ -64,10 +64,10 @@ export function DrinkStage({
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${playing ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`absolute inset-0 h-full w-full origin-[45%_88%] object-cover object-[45%_85%] transition-opacity md:scale-[1.4] duration-700 ease-out ${playing ? "opacity-100" : "pointer-events-none opacity-0"}`}
       >
-        <source src="/video/pour-720.mp4" type="video/mp4" media="(max-width: 47.99rem)" />
-        <source src="/video/pour.mp4" type="video/mp4" />
+        <source src="/video/pour-cup-phone.mp4" type="video/mp4" media="(max-width: 47.99rem)" />
+        <source src="/video/pour-cup.mp4" type="video/mp4" />
       </video>
       <button
         type="button"
