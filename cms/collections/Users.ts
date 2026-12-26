@@ -133,6 +133,8 @@ export const Users: CollectionConfig = {
       },
       async ({ operation, args, req }) => {
         if (operation !== "forgotPassword" && operation !== "login") return args;
+        // For the attack alert, should this end in a refusal (lib/auth/plugin.ts).
+        if (operation === "login") req.context.loginEmail = (args as { data?: { email?: unknown } }).data?.email;
         const ip = clientIp(req.headers);
         // Our own server code (invitations, tests) has no client address.
         if (!ip) return args;

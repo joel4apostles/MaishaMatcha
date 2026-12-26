@@ -30,6 +30,9 @@ export type AuditAction =
   | "staff.backup-codes"
   | "staff.backup-code-used"
   | "staff.code-removed"
+  | "staff.passkey-added"
+  | "staff.passkey-removed"
+  | "staff.attack-alert"
   | "report.export"
   | "member.delete";
 

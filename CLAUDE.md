@@ -351,6 +351,16 @@ payload-totp in payload.config.ts):
   closed session. TOTP secrets are
   sealed (AES-256-GCM, key derived from PAYLOAD_SECRET). Changing
   PAYLOAD_SECRET makes them unreadable: everyone must scan a new QR.
+- Passkeys (2026-12-26, `lib/auth/passkeys.ts`, SimpleWebAuthn): instead of the
+  6-digit code, always AFTER the password; the code stays as the fallback. RP id =
+  the site host without www (`NEXT_PUBLIC_SITE_URL`), so they do not work on
+  preview addresses. Questions are single use, per session and purpose.
+  Tables `passkeys`, `passkey-challenges`: hidden, no API access.
+- Attack alert (`lib/auth/alerts.ts`, table `sign-in-failures`): 5 wrong
+  passwords in an hour or 10 in a day, or 3 failed second steps in a day, raise
+  one alert per person, kind and day (Hoy, Seguridad, email once Resend is
+  set). Any new way to fail a sign-in must call `failedSignIn`. Recognise a
+  login by the operation, never by its URL (Payload also answers at /LOGIN).
 - Browser rules in `lib/csp.ts`: /admin gets a nonce per page from `proxy.ts`;
   a new third-party script or video host must be added there.
 - CI `security.yml` (every change and Mondays): `npm run check:secrets`,

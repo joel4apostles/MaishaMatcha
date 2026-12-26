@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNod
 import { useAuth, useTranslation } from "@payloadcms/ui";
 import { FRESH_CODE_MESSAGE } from "@/lib/auth/messages";
 import { provideAsk } from "./askCode";
+import { PasskeyButton } from "./PasskeyButton";
 
 /**
  * Around every admin screen (2026-12-25): the bottom bar on phones, and the
@@ -35,16 +36,19 @@ const TABS = [
 export function AdminShell({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const { i18n } = useTranslation();
-  const w = WORDS[i18n.language === "en" ? "en" : "es"];
+  const lang = i18n.language === "en" ? "en" : "es";
+  const w = WORDS[lang];
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const waiting = useRef<{ promise: Promise<boolean>; done: (ok: boolean) => void } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [asking, setAsking] = useState(false);
 
   const settle = useCallback((ok: boolean) => {
     dialog.current?.close();
+    setAsking(false);
     waiting.current?.done(ok);
     waiting.current = null;
   }, []);
@@ -57,6 +61,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       const promise = new Promise<boolean>((r) => (done = r));
       waiting.current = { promise, done };
       setError("");
+      setAsking(true);
       dialog.current?.showModal();
       if (input.current) {
         input.current.value = "";
@@ -124,6 +129,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <button type="submit" disabled={busy}>{w.ok}</button>
             <button type="button" onClick={() => settle(false)}>{w.cancel}</button>
           </div>
+          {asking ? <PasskeyButton lang={lang} onDone={() => settle(true)} /> : null}
         </form>
       </dialog>
     </>

@@ -5,6 +5,7 @@ import { Gutter } from "@payloadcms/ui";
 import { inventoryAlerts } from "@/lib/inventory";
 import { pendingBoxes } from "@/lib/premium";
 import { drinkPhoto } from "@/lib/drinkPhoto";
+import { openAlerts } from "@/lib/auth/alerts";
 import { verifiedBackOffice } from "@/lib/auth/roles";
 import { backupCodesLeft, openSessions, type SessionUser } from "@/lib/auth/sessions";
 import { today } from "@/lib/reports";
@@ -42,7 +43,7 @@ export async function OwnerDashboardView({ payload, i18n, user }: { payload: Pay
   const { now, weekAgo } = clock();
   const soonWhere: Where = { and: [{ startsAt: { greater_than: now.toISOString() } }, { capacity: { exists: true } }] };
 
-  const [business, t, before, preparing, refundFlags, draftLetters, soon, boxes, sessions, codesLeft] = await Promise.all([
+  const [business, t, before, preparing, refundFlags, draftLetters, soon, boxes, sessions, codesLeft, attacks] = await Promise.all([
     payload.findGlobal({ slug: "business", overrideAccess: true, depth: 0 }),
     today(payload),
     today(payload, weekAgo),
@@ -56,6 +57,7 @@ export async function OwnerDashboardView({ payload, i18n, user }: { payload: Pay
     pendingBoxes(payload).catch(() => ({ pickup: [], shipping: [] })),
     openSessions(payload, me),
     backupCodesLeft(payload, me.id),
+    openAlerts(payload, me.id),
   ]);
   const alerts = await inventoryAlerts(payload, business.targetMarginPercent ?? 65);
 
@@ -72,6 +74,9 @@ export async function OwnerDashboardView({ payload, i18n, user }: { payload: Pay
   const strangers = sessions.filter((s) => s.newDevice && !s.current);
 
   const pending: Pending[] = [
+    // One line per kind, the serious one first; Seguridad lists them all.
+    ...(attacks.some((a) => a.kind === "code") ? [{ key: "known", text: T.known, href: "/admin/seguridad" }] : []),
+    ...(attacks.some((a) => a.kind === "password") ? [{ key: "guessing", text: T.guessing, href: "/admin/seguridad" }] : []),
     ...strangers.map((s) => ({ key: `new-${s.id}`, text: T.newDevice([s.label, s.place].filter(Boolean).join(", ")), href: "/admin/seguridad" })),
     ...(refundFlags.totalDocs ? [{ key: "refund", text: T.refundFlags(refundFlags.totalDocs), href: "/admin/collections/orders" }] : []),
     ...(boxes.shipping.length ? [{ key: "box-ship", text: T.boxesShip(boxes.shipping.length), href: "/admin/cajas" }] : []),

@@ -33,7 +33,7 @@ import { Orders } from "./cms/collections/Orders";
 import { Members } from "./cms/collections/Members";
 import { Rsvps } from "./cms/collections/Rsvps";
 import { Campaigns } from "./cms/collections/Campaigns";
-import { BackupCodes, SignIns } from "./cms/collections/SignIns";
+import { BackupCodes, PasskeyChallenges, Passkeys, SignInFailures, SignIns } from "./cms/collections/SignIns";
 import { securityAdditions } from "./lib/auth/plugin";
 import { appSecret } from "./lib/secret";
 import { resendEmail } from "./lib/payloadEmail";
@@ -189,6 +189,7 @@ export default buildConfig({
       // The whole sidebar, and what surrounds every screen (phone bar, code dialog).
       providers: ["/cms/components/AdminShell#AdminShell"],
       beforeNavLinks: ["/cms/components/NavShortcuts#NavShortcuts"],
+      beforeLogin: ["/cms/components/AdminLogo#LoginTitle"],
       graphics: {
         Icon: "/cms/components/AdminIcon#AdminIcon",
         Logo: "/cms/components/AdminLogo#AdminLogo",
@@ -263,6 +264,9 @@ export default buildConfig({
     [Sequences, { es: "Más herramientas", en: "More tools" }],
     [SignIns, { es: "Más herramientas", en: "More tools" }],
     [BackupCodes, { es: "Más herramientas", en: "More tools" }],
+    [Passkeys, { es: "Más herramientas", en: "More tools" }],
+    [PasskeyChallenges, { es: "Más herramientas", en: "More tools" }],
+    [SignInFailures, { es: "Más herramientas", en: "More tools" }],
   ]),
   globals: [inEuros(Business)],
   plugins: [

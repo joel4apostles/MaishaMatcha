@@ -21,6 +21,7 @@ import * as migration_20261112_182940_welcome_email from './20261112_182940_welc
 import * as migration_20261113_173257_consent_time from './20261113_173257_consent_time';
 import * as migration_20261225_201225_opening_hours from './20261225_201225_opening_hours';
 import * as migration_20261225_222843_security_sessions from './20261225_222843_security_sessions';
+import * as migration_20261226_001340_passkeys_alerts from './20261226_001340_passkeys_alerts';
 
 export const migrations = [
   {
@@ -136,6 +137,11 @@ export const migrations = [
   {
     up: migration_20261225_222843_security_sessions.up,
     down: migration_20261225_222843_security_sessions.down,
-    name: '20261225_222843_security_sessions'
+    name: '20261225_222843_security_sessions',
+  },
+  {
+    up: migration_20261226_001340_passkeys_alerts.up,
+    down: migration_20261226_001340_passkeys_alerts.down,
+    name: '20261226_001340_passkeys_alerts'
   },
 ];

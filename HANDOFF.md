@@ -34,6 +34,7 @@ Last updated: 2026-12-26 (Opus 5.6 session).
   **Lost phone** (Joel, Supabase SQL editor):
   `update payload.users set totp_secret = null where email = '<email>';`
   `delete from payload.users_sessions where _parent_id = (select id from payload.users where email = '<email>');`
+  `delete from payload.passkeys where user_id = (select id from payload.users where email = '<email>');`
   then sign in and scan the new QR straight away.
 - **Monthly subscription box + subscriber events** (2026-11-09, CLAUDE.md):
   one fixed product, pickup at the bar or posted in Spain, /admin/cajas,
@@ -49,7 +50,7 @@ Last updated: 2026-12-26 (Opus 5.6 session).
   DEFINER `payload.rate_limit_hit`) and Cloudflare Turnstile (off until keys).
   Vercel Firewall (DDoS, Hobby: 3 custom rules, 1 rate-limit rule) is the
   outer layer; app-level checks stay necessary.
-- 220 tests pass (33 files); phase1 always runs first (vitest.config.ts).
+- 241 tests pass (34 files); phase1 always runs first (vitest.config.ts).
 
 ## Next
 
@@ -67,9 +68,14 @@ Last updated: 2026-12-26 (Opus 5.6 session).
   After the deploy: existing accounts enter the code again for sensitive
   actions and see one new-device notice; each owner creates backup codes in
   /admin/seguridad. Alerts by email only once Resend is set (they show in Hoy).
-- **Next build (approved 2026-12-26): passkeys** as an alternative to the 6-digit code
-  (WebAuthn, after the password) **and an attack alert** in Hoy when someone keeps
-  failing to log in. Not started.
+- **Passkeys and attack alert (2026-12-26): shipped
+  2026-12-26.** Touch ID tried by Joel on his Mac: passed. Same release: new sign-in
+  screens (form left, salon photo right, framed fields, errors under the field;
+  `.template-minimal` in custom.scss, `LoginTitle`).
+  Each owner adds a passkey in
+  /admin/seguridad on each device (iPhone can only be tested live).
+- GitHub CI passes again since 44f659a. The repo is PUBLIC: Joel was advised to
+  make it private. Open Dependabot proposals 1 to 4 still to go through.
 - **Interactive hero (2026-12-26): shipped 2026-12-26.** Joel approved
   the mock and asked for left/right swipes. Still to test on Safari and a real
   iPhone (swipe, blob seeking, low-power mode without autoplay).

@@ -10,6 +10,7 @@ import { InviteLink as InviteLink_7a23368bb17271c2eb7f7f24a7017a77 } from '../..
 import { PoPdfLink as PoPdfLink_8033211cbfcc58ba3f6707dfc92d26d5 } from '../../../cms/components/PoPdfLink'
 import { AdminIcon as AdminIcon_c7fdbd615166afffd15ee81a874b56b9 } from '../../../cms/components/AdminIcon'
 import { AdminLogo as AdminLogo_97f5c82efe5ea508e03c7ffe61b5f830 } from '../../../cms/components/AdminLogo'
+import { LoginTitle as LoginTitle_97f5c82efe5ea508e03c7ffe61b5f830 } from '../../../cms/components/AdminLogo'
 import { NavShortcuts as NavShortcuts_0d277c0b8a9da534dc48552459e07683 } from '../../../cms/components/NavShortcuts'
 import { AdminShell as AdminShell_f59ddfc60a172a40ac3dea03eb2af717 } from '../../../cms/components/AdminShell'
 import { TOTPProvider as TOTPProvider_4eaf6cb33cfb75be01716613e3c9a512 } from 'payload-totp/rsc'
@@ -36,6 +37,7 @@ export const importMap = {
   "/cms/components/PoPdfLink#PoPdfLink": PoPdfLink_8033211cbfcc58ba3f6707dfc92d26d5,
   "/cms/components/AdminIcon#AdminIcon": AdminIcon_c7fdbd615166afffd15ee81a874b56b9,
   "/cms/components/AdminLogo#AdminLogo": AdminLogo_97f5c82efe5ea508e03c7ffe61b5f830,
+  "/cms/components/AdminLogo#LoginTitle": LoginTitle_97f5c82efe5ea508e03c7ffe61b5f830,
   "/cms/components/NavShortcuts#NavShortcuts": NavShortcuts_0d277c0b8a9da534dc48552459e07683,
   "/cms/components/AdminShell#AdminShell": AdminShell_f59ddfc60a172a40ac3dea03eb2af717,
   "payload-totp/rsc#TOTPProvider": TOTPProvider_4eaf6cb33cfb75be01716613e3c9a512,
