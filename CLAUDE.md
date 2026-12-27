@@ -45,7 +45,7 @@ OG, admin) inherits them.
 
 - **Next.js 16 (App Router) + TypeScript strict + Tailwind CSS 4.3.3 (pinned:
   4.3.4 breaks Turbopack)**, Node 24 (`.nvmrc`), Vercel.
-- **Payload CMS 3.93** embedded at `/admin` (route group `app/(payload)/`,
+- **Payload CMS 3.97** embedded at `/admin` (route group `app/(payload)/`,
   config `payload.config.ts`, collections in `cms/collections/`).
 - **Postgres everywhere** (no SQLite): local = docker-compose `db`
   (`npm run db:up`, port 54322), tests = a throwaway database per run, prod =

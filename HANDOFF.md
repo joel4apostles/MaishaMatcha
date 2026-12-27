@@ -5,7 +5,7 @@ hook). Update it with the `handoff` skill before ending any session that
 changed something. Keep it short: state, next steps, blockers. History
 belongs in git, plans in `POS-PLAN.md`, rules in `CLAUDE.md`.
 
-Last updated: 2026-12-26 (Opus 5.6 session).
+Last updated: 2026-12-27 (Opus 5.6 session).
 
 ## Where things stand
 
@@ -39,13 +39,13 @@ Last updated: 2026-12-26 (Opus 5.6 session).
 ## Also shipped: member race fix (2026-12-27, Joel approved)
 
 - Simultaneous member changes undid each other (it made Dependabot 3 and 4 fail CI).
-  Fixed, see CLAUDE.md "Member changes". Then the four Dependabot updates go into
-  main one at a time, each after a green run.
+  Fixed, see CLAUDE.md "Member changes". Then the four Dependabot updates were
+  merged (Payload 3.97, Next 16.5.3, GitHub actions 7), no database change. When two
+  touch package-lock.json: start from the Payload one, then `npm install --package-lock-only`.
 
 ## Next
 
 Engineering:
-- Dependabot pull requests 1 to 4: 3 and 4 fine to take after the fix above; 1 and 2 (GitHub actions) failed before the CI fix of 26 Dec, need a fresh run. Never two at once.
 - Safari and a real iPhone: hero swipes, pouring by hand, low-power mode without
   autoplay, keyboard over forms, passkeys (live only).
 - /eventos is fully dynamic (cache, revalidate on change); sticky "Pedir" bar on
