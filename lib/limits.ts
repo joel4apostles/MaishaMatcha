@@ -65,6 +65,9 @@ export const LIMITS = {
   ],
   /** Authenticator codes typed, per person. */
   code: (userId: number) => [{ key: `code:user:${userId}`, limit: 20, windowSeconds: 15 * MIN }],
+  /** Passkeys: questions per session, answers per person. */
+  passkeyAsk: (sid: string) => [{ key: `passkey:ask:${sid}`, limit: 60, windowSeconds: 15 * MIN }],
+  passkey: (userId: number) => [{ key: `passkey:user:${userId}`, limit: 60, windowSeconds: 15 * MIN }],
   /** Backup codes are long, but ten tries an hour is plenty. */
   backupCode: (ip: string, userId: number) => [
     { key: `backup:user:${userId}`, limit: 10, windowSeconds: HOUR },

@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import type { Payload, Where } from "payload";
-import { query, sql, table } from "@/cms/db";
+import { commitTransaction, createLocalReq, initTransaction, killTransaction, type Payload, type PayloadRequest, type Where } from "payload";
+import { lockMember, query, sql, table } from "@/cms/db";
 import { writeAudit } from "@/cms/audit";
 import { emailFrame, escapeHtml, sendEmail } from "@/lib/email";
 import { formatEuro, taxBreakdown } from "@/lib/money";
@@ -300,6 +300,9 @@ const monthName = (iso: string, locale: "es" | "en") =>
 async function sendBoxReady(payload: Payload, orderId: number) {
   const o = await payload.findByID({ collection: "orders", id: orderId, depth: 0, overrideAccess: true });
   if (o.kind !== "subscription" || !o.customerEmail || o.readyNotifiedAt || o.status !== "ready") return;
+  // Claimed first, so the same invoice arriving twice at once writes once.
+  const claimed = await query(payload, sql`update ${table(payload, "orders")} set ready_notified_at = now() where id = ${orderId} and ready_notified_at is null returning id`);
+  if (claimed.length === 0) return;
   const month = monthName(o.createdAt, "es");
   const pickup = o.fulfilment !== "shipping";
   await sendEmail(
@@ -312,7 +315,6 @@ async function sendBoxReady(payload: Payload, orderId: number) {
         : `<p>La preparamos y te avisamos cuando salga.</p>`,
     ),
   );
-  await payload.update({ collection: "orders", id: orderId, overrideAccess: true, data: { readyNotifiedAt: new Date().toISOString() } });
 }
 
 /**
@@ -416,10 +418,38 @@ const STATUS: Record<string, "active" | "past_due" | "cancelled"> = {
 /** customer.subscription.updated / .deleted: mirror Stripe's status. */
 export async function onPremiumSubscription(payload: Payload, sub: StripeSubscription, deleted = false, eventCreated?: number) {
   if (sub.metadata?.kind !== "premium") return false;
-  const m = await findMember(payload, sub.metadata, sub.id, sub.customer);
-  if (!m) return false;
+  const found = await findMember(payload, sub.metadata, sub.id, sub.customer);
+  if (!found) return false;
+  // Events can arrive together: each is judged against the record as the
+  // one before it left it.
+  const req = await createLocalReq({}, payload);
+  await initTransaction(req);
+  let applied: boolean;
+  try {
+    await lockMember(req, found.id);
+    applied = await applySubscription(req, found.id, sub, deleted, eventCreated);
+    await commitTransaction(req);
+  } catch (err) {
+    await killTransaction(req);
+    throw err;
+  }
+  if (applied && !deleted && STATUS[sub.status] === "active") await sendPremiumWelcome(payload, found.id, sub.id).catch(() => undefined);
+  return applied;
+}
+
+/** The status change itself. The caller holds the member's row. */
+async function applySubscription(req: PayloadRequest, memberId: number, sub: StripeSubscription, deleted: boolean, eventCreated?: number) {
+  const { payload } = req;
+  const m = await payload.findByID({ collection: "members", id: memberId, req, depth: 0, overrideAccess: true, showHiddenFields: true, disableErrors: true });
+  if (!m) return false; // Erased meanwhile.
   // Stripe does not deliver in order: an older event never overwrites a newer one.
   if (eventCreated && m.subscriptionEventAt && eventCreated < m.subscriptionEventAt) return false;
+  // Stripe's clock counts whole seconds. In a tie, a cancellation stays and a
+  // paid subscription does not go back to "first payment pending".
+  if (eventCreated && eventCreated === m.subscriptionEventAt && m.stripeSubscriptionId === sub.id) {
+    if (m.subscriptionStatus === "cancelled" && !deleted) return false;
+    if (m.subscriptionStatus === "active" && sub.status === "incomplete") return false;
+  }
   // While one subscription is live, events about a different one (an old or
   // duplicate subscription) must not flip this member. A new one after a
   // cancellation is fine.
@@ -429,6 +459,7 @@ export async function onPremiumSubscription(payload: Payload, sub: StripeSubscri
   await payload.update({
     collection: "members",
     id: m.id,
+    req,
     overrideAccess: true,
     data: {
       subscriptionStatus: deleted ? "cancelled" : (STATUS[sub.status] ?? "past_due"),
@@ -438,7 +469,6 @@ export async function onPremiumSubscription(payload: Payload, sub: StripeSubscri
       ...(eventCreated ? { subscriptionEventAt: eventCreated } : {}),
     },
   });
-  if (!deleted && STATUS[sub.status] === "active") await sendPremiumWelcome(payload, m.id, sub.id).catch(() => undefined);
   return true;
 }
 

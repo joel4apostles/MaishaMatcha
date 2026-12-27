@@ -47,3 +47,19 @@ export async function query(
   }
   return db.all!(statement);
 }
+
+/**
+ * Holds a member's row (every row for a bulk change, always in the same
+ * order) until the request's transaction ends. Payload writes the whole
+ * record back, so two changes at once would otherwise undo each other.
+ */
+export async function lockMember(req: PayloadRequest, id?: number) {
+  const members = table(req.payload, "members");
+  await query(
+    req.payload,
+    id === undefined
+      ? sql`select id from ${members} order by id for no key update`
+      : sql`select id from ${members} where id = ${id} for no key update`,
+    req,
+  );
+}

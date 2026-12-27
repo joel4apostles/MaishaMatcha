@@ -48,7 +48,8 @@ jobs:
         run: npm run lint
 
       - name: Type check
-        run: npx tsc --noEmit
+        # Next writes its own types first (next-env.d.ts is not in the repo).
+        run: npx next typegen && npx tsc --noEmit
 
       - name: Tests
         # Unit tests plus Payload integration tests on a throwaway Postgres

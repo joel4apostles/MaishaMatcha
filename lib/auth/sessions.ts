@@ -74,7 +74,7 @@ export const lockUser = (req: PayloadRequest, userId: number) =>
  * all back. Taking the same lock (see beforeOperation in Users) means a
  * renewal can never bring back a session, or a secret, removed meanwhile.
  */
-async function lockingUser<T>(payload: Payload, userId: number, run: (req: PayloadRequest) => Promise<T>): Promise<T> {
+export async function lockingUser<T>(payload: Payload, userId: number, run: (req: PayloadRequest) => Promise<T>): Promise<T> {
   const transactionID = await payload.db.beginTransaction();
   if (!transactionID) throw new Error("no transaction");
   const req = { payload, transactionID } as unknown as PayloadRequest;
@@ -94,12 +94,16 @@ export async function sessionOpen(req: PayloadRequest, user: SessionUser): Promi
   return (await query(req.payload, sql`select 1 as ok from payload.users_sessions where id = ${user._sid ?? ""} and _parent_id = ${user.id}`, req)).length > 0;
 }
 
-type Notice = "new-device" | "backup-code" | "code-set" | "code-removed";
+type Notice = "new-device" | "backup-code" | "code-set" | "code-removed" | "passkey-added" | "passkey-removed" | "guessing" | "password-known";
 const NOTICE: Record<Notice, { subject: string; line: string }> = {
   "new-device": { subject: "Una entrada nueva en maisha matcha", line: "Alguien ha entrado en la administración con tu cuenta desde un dispositivo que no conocíamos." },
   "backup-code": { subject: "Se ha usado un código de repuesto", line: "Alguien ha entrado en la administración con uno de tus códigos de repuesto." },
   "code-set": { subject: "Tu código de acceso está activado", line: "Se ha activado una app de autenticación para tu cuenta de administración." },
   "code-removed": { subject: "Cambio de teléfono en maisha matcha", line: "Se ha pedido cambiar el teléfono que da tu código de acceso." },
+  "passkey-added": { subject: "Una llave de acceso nueva en tu cuenta", line: "Se ha añadido un aparato que puede confirmar tu entrada con la cara o la huella. Si no has sido tú, quítala en Seguridad: cambiar la contraseña no la borra." },
+  "passkey-removed": { subject: "Una llave de acceso quitada de tu cuenta", line: "Un aparato ya no puede confirmar tu entrada con la cara o la huella." },
+  guessing: { subject: "Alguien intenta entrar en tu cuenta", line: "Alguien ha fallado varias veces la contraseña de tu cuenta de administración. Hasta ese momento no había entrado." },
+  "password-known": { subject: "Puede que alguien tenga tu contraseña", line: "Alguien ha acertado tu contraseña y ha fallado varias veces el segundo paso. Hasta ese momento no había entrado. Si no has sido tú, cambia la contraseña ahora." },
 };
 
 /** Tell the account's owner. A failed email never blocks the sign-in. */
@@ -130,7 +134,7 @@ export async function recordCode(
   payload: Payload,
   user: SessionUser,
   from: { deviceToken?: string; userAgent?: string | null; place?: string | null },
-  notice?: Exclude<Notice, "new-device">,
+  notice?: "backup-code" | "code-set",
 ): Promise<{ deviceToken: string; newDevice: boolean }> {
   const deviceToken = from.deviceToken && /^[\w-]{40,50}$/.test(from.deviceToken) ? from.deviceToken : newDeviceToken();
   if (!user._sid) return { deviceToken, newDevice: false };
@@ -147,6 +151,8 @@ export async function recordCode(
   );
   await query(payload, sql`delete from payload.sign_ins where user_id = ${user.id} and created_at < now() - interval '180 days'`);
   await sealStoredSecret(payload, user.id);
+  // Mistyped, then right: that was the person, not an attack.
+  await query(payload, sql`delete from payload.sign_in_failures where user_id = ${user.id} and sid = ${user._sid} and alert is null`);
 
   const where = [label, place].filter(Boolean).join(" · ");
   if (newDevice) await writeAudit({ payload }, { action: "staff.new-device", entity: "users", entityId: user.id, actorId: user.id, reason: where });
@@ -246,13 +252,17 @@ export async function spendBackupCode(payload: Payload, userId: number, code: st
 }
 
 /**
- * New phone: forget the authenticator and the old backup codes, and close
+ * New phone: forget the authenticator, passkeys and old backup codes, and close
  * every other session. This one goes straight to the set-up screen.
  */
 export async function forgetAuthenticator(payload: Payload, user: SessionUser) {
   await closeSessions(payload, user, "others");
   await query(payload, sql`delete from payload.backup_codes where user_id = ${user.id}`);
-  await lockingUser(payload, user.id, (req) => query(payload, sql`update payload.users set totp_secret = null where id = ${user.id}`, req));
+  // Together, under the lock: a passkey being added right now cannot slip through (addPasskey).
+  await lockingUser(payload, user.id, async (req) => {
+    await query(payload, sql`update payload.users set totp_secret = null where id = ${user.id}`, req);
+    await query(payload, sql`delete from payload.passkeys where user_id = ${user.id}`, req);
+  });
   await writeAudit({ payload }, { action: "staff.code-removed", entity: "users", entityId: user.id, actorId: user.id });
   await notify(user, "code-removed", "");
 }

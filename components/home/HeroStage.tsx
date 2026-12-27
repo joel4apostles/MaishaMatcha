@@ -9,7 +9,9 @@ type Drag = { id: number; x: number; y: number; at: number; from: HeroView; film
 
 /** Same condition as in globals.css: upright tablets stack, like phones. */
 const SIDE_BY_SIDE = "(min-width: 64rem), (min-width: 40rem) and (orientation: landscape)";
-const STILL = "/images/pour-last.jpg";
+/** Where the cup is in the square film, with room above the rim for the header and the stream, as shares of its side. */
+const CUP = { x: 0.45, y: 0.53, wide: 0.52, tall: 0.74 };
+const STILL = "/images/pour-cup.jpg";
 
 /**
  * The hero's stage (founder, 2026-12-26). It opens on the salon; after a
@@ -52,14 +54,15 @@ export function HeroStage({ salon, children, words: w }: { salon: ReactNode; chi
     s.setProperty("--slide", slide.toFixed(4));
     s.setProperty("--seam", (seam + (100 - seam) * slide).toFixed(3));
     s.setProperty("--tall", tall.toFixed(3));
-    // The film fills its window like object-fit: cover, but by transform
-    // only: moving the divide never lays the page out again.
+    // The film fills its window by transform only: moving the divide never
+    // lays the page out again. The cup stays still in the film, so the window
+    // is set on CUP, which leaves the hand above it out of the picture.
     const w = (W * (100 - seam)) / 100 + 52;
     const h = (H * tall) / 100 + 40;
-    const scale = Math.max(w / fw, h / fh) * (1 + slide * 0.12);
-    const [px, py] = wide ? [0.35, 0.5] : [0.5, 0.6];
-    const x = (W * seam) / 100 - 26 - (fw * scale - w) * px + slide * w * 0.3 - m.x * 22;
-    const y = -20 - (fh * scale - h) * py - m.y * 14;
+    const scale = Math.max(w / fw, h / fh, Math.min(h / (fh * CUP.tall), w / (fw * CUP.wide))) * (1 + slide * 0.12);
+    const place = (room: number, picture: number, centre: number) => Math.min(0, Math.max(room - picture, room / 2 - picture * centre));
+    const x = (W * seam) / 100 - 26 + place(w, fw * scale, CUP.x) + slide * w * 0.3 - m.x * 22;
+    const y = -20 + place(h, fh * scale, CUP.y) - m.y * 14;
     s.setProperty("--film", `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(5)})`);
     // Either picture alone is the whole picture: the card and the veil leave.
     // Not before the film has first arrived, when the salon opens with its card.
@@ -136,7 +139,7 @@ export function HeroStage({ salon, children, words: w }: { salon: ReactNode; chi
     seek.current.want = null;
     setRest(false);
     v.preload = "auto";
-    v.src = window.matchMedia("(min-width: 48rem)").matches ? "/video/pour.mp4" : "/video/pour-720.mp4";
+    v.src = window.matchMedia("(min-width: 48rem)").matches ? "/video/pour-cup.mp4" : "/video/pour-cup-phone.mp4";
   }, []);
 
   /* Sizes are read when they change, never while moving. */
@@ -270,7 +273,7 @@ export function HeroStage({ salon, children, words: w }: { salon: ReactNode; chi
     new Image().src = STILL;
     try {
       const s = seek.current;
-      s.url ||= URL.createObjectURL(await (await fetch("/video/pour-scrub.mp4")).blob());
+      s.url ||= URL.createObjectURL(await (await fetch("/video/pour-cup-scrub.mp4")).blob());
       if (!v.ended) return; // Played again meanwhile.
       hand.current = true;
       v.poster = STILL;
