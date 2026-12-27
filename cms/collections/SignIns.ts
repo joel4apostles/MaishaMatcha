@@ -34,3 +34,46 @@ export const BackupCodes: CollectionConfig = {
     { name: "usedAt", type: "date" },
   ],
 };
+
+const hiddenTable = { admin: { hidden: true }, lockDocuments: false as const, access: { read: nobody, create: nobody, update: nobody, delete: nobody } };
+
+/** Face ID, fingerprint or security key: public keys only (lib/auth/passkeys.ts). */
+export const Passkeys: CollectionConfig = {
+  slug: "passkeys",
+  ...hiddenTable,
+  fields: [
+    { name: "user", type: "relationship", relationTo: "users", required: true },
+    { name: "credentialId", type: "text", required: true, unique: true },
+    { name: "publicKey", type: "text", required: true },
+    { name: "counter", type: "number", required: true, defaultValue: 0 },
+    { name: "transports", type: "text" },
+    { name: "label", type: "text", required: true },
+    { name: "lastUsedAt", type: "date" },
+  ],
+};
+
+/** The one-time question a passkey signs: one per session and purpose, minutes long. */
+export const PasskeyChallenges: CollectionConfig = {
+  slug: "passkey-challenges",
+  ...hiddenTable,
+  fields: [
+    { name: "key", type: "text", required: true, unique: true },
+    { name: "user", type: "relationship", relationTo: "users", required: true },
+    { name: "challenge", type: "text", required: true },
+    { name: "expiresAt", type: "date", required: true },
+  ],
+};
+
+/** Failed sign-ins and the alerts they raise (`alert` set, once a day). lib/auth/alerts.ts. */
+export const SignInFailures: CollectionConfig = {
+  slug: "sign-in-failures",
+  ...hiddenTable,
+  fields: [
+    { name: "user", type: "relationship", relationTo: "users", required: true },
+    { name: "kind", type: "text", required: true },
+    { name: "sid", type: "text", index: true },
+    { name: "place", type: "text" },
+    { name: "alert", type: "text", unique: true },
+    { name: "seenAt", type: "date" },
+  ],
+};

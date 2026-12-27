@@ -118,7 +118,7 @@ export const DASH = {
   es: {
     weekday: "El {day} pasado", closedNow: "Cerrado ahora.", closedToday: "Hoy está cerrado.", openUntil: "Abierto hasta las {t}.", opensAt: "Abre a las {t}.", atBar: "{names} en la barra.",
     salesOf: "Ventas de hoy", preparing: "En preparación", nothingPreparing: "Nada en marcha.", top: "Lo más pedido hoy", byHour: "Ventas por hora", inProgress: "en marcha", tableN: "Mesa {n}",
-    line: "{orders} pedidos, {avg} de media.", newDevice: (where: string) => `Entrada nueva con tu cuenta: ${where}. ¿Eres tú?`, noCodes: "Crea tus códigos de repuesto, por si pierdes el teléfono",
+    line: "{orders} pedidos, {avg} de media.", newDevice: (where: string) => `Entrada nueva con tu cuenta: ${where}. ¿Eres tú?`, guessing: "Alguien ha fallado varias veces tu contraseña", known: "Puede que alguien tenga tu contraseña. Cámbiala si no has sido tú", noCodes: "Crea tus códigos de repuesto, por si pierdes el teléfono",
     everything: "Todo lo demás", everythingIntro: "Cada pantalla de la administración, los atajos y lo que falta por configurar.", shortcuts: "Atajos", waitlist: "Lista de espera", boxes: "Cajas del mes", invite: "Invitar a alguien",
     today: "Hoy", quick: "Accesos rápidos", openBar: "Abrir la caja", newProduct: "Nuevo producto", newEvent: "Nuevo evento", newLetter: "Nueva carta", seeSite: "Ver la web",
     sales: "Ventas", orders: "Pedidos", avg: "Ticket medio", onShift: "En turno", nobody: "Nadie", weekAgo: "Hace una semana", refunds: "Devoluciones",
@@ -139,7 +139,7 @@ export const DASH = {
   en: {
     weekday: "Last {day}", closedNow: "Closed now.", closedToday: "Closed today.", openUntil: "Open until {t}.", opensAt: "Opens at {t}.", atBar: "{names} at the bar.",
     salesOf: "Sales today", preparing: "Being prepared", nothingPreparing: "Nothing in progress.", top: "Most ordered today", byHour: "Sales by hour", inProgress: "in progress", tableN: "Table {n}",
-    line: "{orders} orders, {avg} on average.", newDevice: (where: string) => `New sign-in with your account: ${where}. Was it you?`, noCodes: "Make your backup codes, in case you lose your phone",
+    line: "{orders} orders, {avg} on average.", newDevice: (where: string) => `New sign-in with your account: ${where}. Was it you?`, guessing: "Someone has failed your password several times", known: "Someone may have your password. Change it if it was not you", noCodes: "Make your backup codes, in case you lose your phone",
     everything: "Everything else", everythingIntro: "Every admin screen, shortcuts, and what is left to set up.", shortcuts: "Shortcuts", waitlist: "Waiting list", boxes: "This month's boxes", invite: "Invite someone",
     today: "Today", quick: "Quick actions", openBar: "Open the till", newProduct: "New product", newEvent: "New event", newLetter: "New letter", seeSite: "See the website",
     sales: "Sales", orders: "Orders", avg: "Average ticket", onShift: "On shift", nobody: "Nobody", weekAgo: "A week ago", refunds: "Refunds",

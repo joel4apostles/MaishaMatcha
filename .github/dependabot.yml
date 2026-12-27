@@ -16,6 +16,9 @@ updates:
       # Pinned: 4.3.4 breaks Turbopack.
       - dependency-name: tailwindcss
       - dependency-name: "@tailwindcss/*"
+      # Big version jumps are done by hand. Security fixes still arrive.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
