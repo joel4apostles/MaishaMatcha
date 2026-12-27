@@ -165,13 +165,15 @@ restart dev. And after ANY `npm install`, repair the lockfile:
   (CSS-only staggered word entrance, hero), `ScrollInk` (scroll-linked
   faint→ink text, manifesto), `TimelineRail` (self-drawing historia rail).
   `HeroStage` (home hero, 2026-12-26): salon first, then the pour
-  (`pour.mp4`, `pour-720.mp4` on phones) slides in beside it, plays once and
+  (`pour-cup.mp4`, `pour-cup-phone.mp4`) slides in beside it, plays once and
   rests. Views 0 salon alone (no card), 1 both, 2 film alone; swipe rules in `lib/heroSwipe.ts`
   (finger, mouse, trackpad; buttons do the same). At rest a slow drag on the
-  cup pours by hand (`pour-scrub.mp4`, a keyframe every 4 frames, as a blob).
+  cup pours by hand (`pour-cup-scrub.mp4`, a keyframe every 4 frames, as a blob).
   Movement = CSS variables + transform/clip-path only, never left/width (CLS).
   The pour is shown once on the home page. All three files are cut from the
   founder's original (IMG_8264.MOV, 1080p60) with the barista's face out of frame.
+  Since 2026-12-26 the cup is held still in the film (tracked, 24 fps slow motion) and
+  `CUP` in HeroStage frames it from just above the rim, so the pouring hand stays out.
   Keyframes (`word-rise`, `rise`) + `--text-hero`/`--text-poem` tokens live in
   `app/globals.css`. See the maisha-brand skill for the sanctioned motion
   vocabulary — one effect per place, nothing loops.
@@ -383,6 +385,13 @@ on /es, /pos, /admin. A build and every public page work with NO reachable
 database (ordering shows "no disponible", events fall back to the static
 list). Pending: the live Supabase checks (section 3) once DATABASE_URL
 exists; Payload GraphQL is disabled (2026-11-09).
+
+Member changes one at a time (2026-12-27): Payload writes the whole record back, so
+two changes at once undid each other (a second welcome email; a cancelled
+subscription active again). `lockMember` (cms/db.ts) runs in the Members
+`beforeOperation` hook and around every subscription event. Read and decide
+under the lock; claim an email with a conditional update before sending it.
+Races are tested in `tests/integration/member-races.test.ts`.
 
 ## Content editing
 
