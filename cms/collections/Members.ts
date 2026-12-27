@@ -2,7 +2,9 @@ import { APIError, type CollectionConfig } from "payload";
 import { hiddenField, owner, ownerField, ownerOrManager } from "../access";
 import { shipToFields } from "../shipTo";
 import { requireFreshCode } from "@/lib/auth/sessions";
+import { verifiedBackOffice } from "@/lib/auth/roles";
 import { writeAudit } from "../audit";
+import { lockMember } from "../db";
 
 /**
  * Customer accounts. Optional: nobody needs one to order. Signing in is by
@@ -19,6 +21,18 @@ export const Members: CollectionConfig = {
   },
   access: { read: ownerOrManager, create: ownerOrManager, update: ownerOrManager, delete: owner },
   hooks: {
+    // One change at a time per member, each starting from the current record.
+    beforeOperation: [
+      async ({ operation, args, overrideAccess, req }) => {
+        // This runs before Payload's access check: someone it will refuse
+        // must not hold up everybody else's changes on the way.
+        if (operation !== "update" || (!overrideAccess && !verifiedBackOffice(req.user, "owner", "manager"))) return args;
+        const id = (args as { id?: unknown }).id;
+        if (id == null) await lockMember(req);
+        else if (Number.isInteger(Number(id))) await lockMember(req, Number(id));
+        return args;
+      },
+    ],
     // Never erase someone Stripe still bills (owner delete in the admin too):
     // cancel the subscription first, then delete.
     beforeDelete: [
