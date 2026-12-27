@@ -35,12 +35,17 @@ Last updated: 2026-12-26 (Opus 5.6 session).
   (a changed film always gets a new name: /video is cached for a day).
 - Known: film alone on a wide screen still shows the resting hand (left) and a
   soft fingertip (top right). The hand was not erased: the bowl would float.
-- Nothing is in progress.
+
+## Also shipped: member race fix (2026-12-27, Joel approved)
+
+- Simultaneous member changes undid each other (it made Dependabot 3 and 4 fail CI).
+  Fixed, see CLAUDE.md "Member changes". Then the four Dependabot updates go into
+  main one at a time, each after a green run.
 
 ## Next
 
 Engineering:
-- Dependabot pull requests 1 to 4: go through them, tell Joel which to take.
+- Dependabot pull requests 1 to 4: 3 and 4 fine to take after the fix above; 1 and 2 (GitHub actions) failed before the CI fix of 26 Dec, need a fresh run. Never two at once.
 - Safari and a real iPhone: hero swipes, pouring by hand, low-power mode without
   autoplay, keyboard over forms, passkeys (live only).
 - /eventos is fully dynamic (cache, revalidate on change); sticky "Pedir" bar on

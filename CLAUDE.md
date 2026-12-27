@@ -386,6 +386,13 @@ database (ordering shows "no disponible", events fall back to the static
 list). Pending: the live Supabase checks (section 3) once DATABASE_URL
 exists; Payload GraphQL is disabled (2026-11-09).
 
+Member changes one at a time (2026-12-27): Payload writes the whole record back, so
+two changes at once undid each other (a second welcome email; a cancelled
+subscription active again). `lockMember` (cms/db.ts) runs in the Members
+`beforeOperation` hook and around every subscription event. Read and decide
+under the lock; claim an email with a conditional update before sending it.
+Races are tested in `tests/integration/member-races.test.ts`.
+
 ## Content editing
 
 Until public pages read from the CMS, `CONTENT.md` remains the team guide:
