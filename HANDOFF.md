@@ -50,7 +50,8 @@ Last updated: 2026-12-28 (Opus 5.6 session).
 - Not used: two near-identical photos at the bar, two more by the window (repeats).
 - Joel wants no Claude co-author: history on GitHub is clean; `.claude/settings.json` now
   turns the line off. The repo is PRIVATE since 2026-12-28
-  (so CI results can no longer be read without signing in). Turnstile: he adds the keys
+  (so CI results can no longer be read without signing in; Vercel lost access and Joel
+  reconnected it the same evening: check a deploy arrives after every push). Turnstile: he adds the keys
   on 2026-12-29 with step-by-step help.
 
 ## Next
