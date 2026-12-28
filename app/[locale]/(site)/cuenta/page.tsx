@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import config from "@payload-config";
 import { Eyebrow } from "@/components/Eyebrow";
 import { PageOpening } from "@/components/PageOpening";
-import salonSala from "@/public/images/salon-sala.jpg";
+import windowCup from "@/public/images/window-cup.jpg";
 import { Numeral } from "@/components/Numeral";
 import { AccountPanel, SignInForm } from "@/components/Account";
 import { foundingSettings } from "@/lib/founding";
@@ -69,7 +69,7 @@ export default async function AccountPage({
   if (!member) {
     return (
       <>
-        <PageOpening eyebrow={t("eyebrow")} title={t("title")} brush="茶友" phrase={t("phrase")} photo={salonSala} alt="" photoClass="object-[50%_40%]">
+        <PageOpening eyebrow={t("eyebrow")} title={t("title")} brush="茶友" phrase={t("phrase")} photo={windowCup} alt="" photoClass="object-[50%_62%]">
           <p className="mt-7 max-w-[36ch] text-lg text-sumi/80">{t("signInIntro")}</p>
           <div className="mt-10 max-w-md">
             {sp.enlace === "caducado" ? (

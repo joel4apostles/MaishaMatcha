@@ -5,7 +5,7 @@ hook). Update it with the `handoff` skill before ending any session that
 changed something. Keep it short: state, next steps, blockers. History
 belongs in git, plans in `POS-PLAN.md`, rules in `CLAUDE.md`.
 
-Last updated: 2026-12-27 (Opus 5.6 session).
+Last updated: 2026-12-28 (Opus 5.6 session).
 
 ## Where things stand
 
@@ -43,6 +43,16 @@ Last updated: 2026-12-27 (Opus 5.6 session).
   merged (Payload 3.97, Next 16.5.3, GitHub actions 7), no database change. When two
   touch package-lock.json: start from the Payload one, then `npm install --package-lock-only`.
 
+## Also shipped: new photos and films (2026-12-28, Joel approved)
+
+- Kettle film in "El espacio", mango film on the menu, the pair by the window large in
+  the gallery (replaces `made-sparkling`), the red cup on the account page.
+- Not used: two near-identical photos at the bar, two more by the window (repeats).
+- Joel wants no Claude co-author: history on GitHub is clean; `.claude/settings.json` now
+  turns the line off. The repo is PRIVATE since 2026-12-28
+  (so CI results can no longer be read without signing in). Turnstile: he adds the keys
+  on 2026-12-29 with step-by-step help.
+
 ## Next
 
 Engineering:
@@ -56,7 +66,6 @@ Engineering:
 Joel, security (REMIND HIM FIRST):
 - **Turnstile keys** (asked 2026-11-10): steps in auto-memory `turnstile-setup.md`.
 - /admin/seguridad: a passkey on the Mac and the iPhone, and backup codes.
-- Make the GitHub repo private (it is PUBLIC), then check Vercel still deploys.
 - Two-step sign-in on Vercel, GitHub, Supabase, GoDaddy, Stripe and email.
 - Invite his real owner account. Supabase daily backups. One Vercel WAF
   rate-limit rule on /api/.

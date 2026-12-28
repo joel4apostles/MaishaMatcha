@@ -177,6 +177,11 @@ restart dev. And after ANY `npm install`, repair the lockfile:
   Keyframes (`word-rise`, `rise`) + `--text-hero`/`--text-poem` tokens live in
   `app/globals.css`. See the maisha-brand skill for the sanctioned motion
   vocabulary — one effect per place, nothing loops.
+- `QuietFilm` (2026-12-28): a short silent film over its own still. Plays once when
+  60% is on screen, rests on its last frame; over 5 s it must pass `labels` (pause
+  button). Used for the kettle in "El espacio" (`bar-kettle.mp4`) and the mango tile
+  on the menu (`mango-window.mp4`, reversed on purpose: later frames show passers-by).
+  Both cut from WhatsApp copies (576 px wide): keep them small on the page.
 - Imagery: `public/images/salon-*.jpg` are REAL photos of the finished salon
   (founder folder "FOTOS MAISHA MATCHA", 2026-11-06), rotated, resized and
   stripped of EXIF/GPS with sharp. The old project renders are gone; the

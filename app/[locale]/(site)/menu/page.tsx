@@ -16,6 +16,8 @@ import type { Locale } from "@/i18n/routing";
 import { Numeral } from "@/components/Numeral";
 import { siteMapsUrl } from "@/content/site";
 import { extraPhotos } from "@/lib/drinkPhoto";
+import mangoWindow from "@/public/images/drinks/latte-mango-window.jpg";
+import { QuietFilm } from "@/components/QuietFilm";
 import barThree from "@/public/images/drinks/bar-three.jpg";
 
 export async function generateMetadata({
@@ -131,7 +133,14 @@ function MenuContent() {
             <ul className="grid grid-cols-3 gap-3 sm:gap-5">
               {pictured.map((extra) => (
                 <li key={extra.key}>
-                  <Image src={extraPhotos[extra.key]} alt="" placeholder="blur" sizes="(min-width: 1100px) 354px, 33vw" className="aspect-[4/5] h-auto w-full object-cover" />
+                  {extra.key === "extra.pure-mango" ? (
+                    // Under 5 seconds and once, so it needs no controls.
+                    <QuietFilm src="/video/mango-window.mp4">
+                      <Image src={mangoWindow} alt="" placeholder="blur" sizes="(min-width: 1100px) 354px, 33vw" className="aspect-[4/5] h-auto w-full object-cover" />
+                    </QuietFilm>
+                  ) : (
+                    <Image src={extraPhotos[extra.key]} alt="" placeholder="blur" sizes="(min-width: 1100px) 354px, 33vw" className="aspect-[4/5] h-auto w-full object-cover" />
+                  )}
                   <div className="mt-3 flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
                     <p className="text-sm text-sumi sm:text-base">{extra.label}</p>
                     <p className="shrink-0 text-sm text-sumi/85 tabular-nums sm:text-base">+{extra.price}</p>

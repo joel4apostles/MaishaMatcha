@@ -228,7 +228,7 @@
     .cine-open {
       animation: cine-open linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 45%;
+      animation-range: entry 0% cover 34%;
     }
     .hero-leave {
       animation: hero-leave linear both;
