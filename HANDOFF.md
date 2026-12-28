@@ -52,9 +52,14 @@ Last updated: 2026-12-28 (Opus 5.6 session).
   turns the line off. Vercel (Hobby) BLOCKS deploys
   while the repo is private: the commit author joel4apostles is linked to Joel's OTHER Vercel
   account. Never relink it (breaks the other project). Made public again on 2026-12-28 to
-  ship. Lasting fix, his choice: move this project to the other account, or Pro here with
-  the other login as a member. Then make the repo private. Turnstile: he adds the keys
-  on 2026-12-29 with step-by-step help.
+  ship. Joel wants maisha SEPARATE from the
+  CafeRadar Vercel team: do not move it. Joel stays on the FREE plan for now
+  (2026-12-28). GitHub was linked to Maisha by mistake that evening and moved back to
+  CafeRadar: never connect it in the Maisha account again. Vercel requires an authenticator
+  app on the Maisha account by 2027-01-20. Later fix: Pro on the Maisha Matcha team, invite
+  the login linked to joel4apostles as owner, then repo private, test push, live check. Until
+  then the repo stays public or updates are blocked. Turnstile: he adds the keys
+  on 2026-12-29, guided ONE step at a time.
 
 ## Next
 
