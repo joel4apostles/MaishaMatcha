@@ -12,7 +12,7 @@ const roundButton = "grid size-12 place-items-center rounded-full border border-
  * A row of cups to swipe (or step with the arrows); a tap opens one to the
  * full screen, its photograph growing out of the row and going back to it.
  */
-export function DrinkGallery({ drinks, words }: { drinks: GalleryDrink[]; words: { row: string; open: string; close: string; previous: string; next: string; ask: string } }) {
+export function DrinkGallery({ drinks, words }: { drinks: GalleryDrink[]; words: { row: string; open: string; close: string; previous: string; next: string; ask: string; asked: string } }) {
   const row = useRef<HTMLUListElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(0);
@@ -107,10 +107,10 @@ export function DrinkGallery({ drinks, words }: { drinks: GalleryDrink[]; words:
       >
         <div className="grid min-h-full grid-cols-1 grid-rows-[62svh_auto] md:grid-cols-2 md:grid-rows-1">
           <div data-large="" className="relative overflow-clip">
-            <Image src={drinks[open].src} alt="" fill placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            <Image src={drinks[open].src} alt={drinks[open].line} fill placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="self-center px-6 py-10 sm:px-8 md:px-14">
-            <h3 id="drink-open" className="max-w-[18ch] text-balance font-serif text-title font-light">{drinks[open].line}</h3>
+            <h3 id="drink-open" className="max-w-[18ch] text-balance font-serif text-title font-light">{words.asked}</h3>
             <p className="mt-6 max-w-[34ch] text-lg text-sumi/80">{words.ask}</p>
           </div>
         </div>

@@ -117,6 +117,9 @@ Reduced palette, 2–3 colors maximum, much negative space.
 - NO em dashes and NO en dashes in user-facing copy. Use commas, periods,
   or parentheses. Ranges read as words ("Mar a Dom", "9:00 a 20:00").
 - The Octavio Paz register: matter and light, calm, presence.
+- Visible copy never lists what the photo beside it shows (founder, 2026-12-29): say what
+  maisha stands for. Descriptions of a photo belong in its alt text. Ingredients, milk and
+  prices stay plain: they help people choose.
 
 ## Composition patterns (sanctioned)
 - HOME HERO (founder, 2026-11-06, final): the full picture. The salon render

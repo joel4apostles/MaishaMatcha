@@ -53,22 +53,22 @@
     "menuPreview": {
       "eyebrow": "La carta",
       "title": "Tés de Japón",
-      "line": "Batido en el cuenco, vertido sobre hielo, leche y lo que elijas.",
+      "line": "El matcha es nuestro. La bebida, tuya.",
       "photoAlt": "Tres bebidas de matcha servidas en la barra de maisha."
     },
     "space": {
       "eyebrow": "El espacio",
-      "title": "Una sala de té en Murcia",
-      "body": "Azulejo verde, madera clara y una pared blanca con nuestra hoja. Junto al cristal, un banco para quedarse.",
-      "caption1": "la barra",
+      "title": "Aquí el tiempo es tuyo",
+      "body": "Maisha es té y calma. Lo demás puede esperar fuera.",
+      "caption1": "el oficio",
       "caption2": "el agua",
-      "caption3": "el banco",
+      "caption3": "la pausa",
       "alt1": "La sala de maisha: la barra de azulejo verde frente a la pared blanca con el logotipo.",
       "alt2": "En la barra, una tetera de cuello largo vierte agua caliente en un cuenco negro, junto a un chasen.",
       "alt3": "Un banco con cojines junto al cristal, bajo un marco de madera clara.",
       "visitEyebrow": "Visítanos",
-      "line1": "La barra está a la vista.",
-      "line2": "Aquí se bate cada té."
+      "line1": "Un té cada vez.",
+      "line2": "Con toda la atención."
     },
     "made": {
       "eyebrow": "A tu manera",
@@ -85,7 +85,8 @@
       "close": "Cerrar",
       "previous": "Anteriores",
       "next": "Siguientes",
-      "ask": "Pídela en la barra, o cuéntanos la tuya."
+      "ask": "Pídela en la barra, o cuéntanos la tuya.",
+      "asked": "Alguien la pidió así."
     },
     "founding": {
       "eyebrow": "Socios fundadores",
@@ -173,7 +174,7 @@
     "photoCaption": "la barra, de cerca",
     "openingAlt": "Un chasen de bambú y utensilios de té sobre la barra de maisha.",
     "arrival1": "La historia continúa en Murcia.",
-    "arrival2": "Una barra, un cuenco, una pausa.",
+    "arrival2": "Y empieza de nuevo en cada cuenco.",
     "arrivalAlt": "La barra de maisha en Murcia: azulejo verde, utensilios de té y la pared blanca con el logotipo.",
     "actsAria": "Las tres etapas",
     "acts": {

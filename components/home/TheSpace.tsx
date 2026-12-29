@@ -27,7 +27,7 @@ export function TheSpace() {
       <Reveal>
         <Eyebrow numeral="五">{t("eyebrow")}</Eyebrow>
         <Headline className="mt-5">{t("title")}</Headline>
-        <p className="measure mt-6 text-lg text-sumi/80">{t("body")}</p>
+        <p className="measure text-balance mt-6 text-lg text-sumi/80">{t("body")}</p>
       </Reveal>
 
       {/* Edge to edge: the room large, two details beside it. Phones: a swipe row. */}

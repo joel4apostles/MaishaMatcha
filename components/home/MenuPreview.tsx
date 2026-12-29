@@ -31,7 +31,7 @@ export function MenuPreview() {
         <Reveal className="self-center px-6 py-16 sm:px-8 md:px-0 md:pr-12">
           <Eyebrow numeral="三">{t("eyebrow")}</Eyebrow>
           <Headline className="mt-6">{t("title")}</Headline>
-          <p className="mt-6 max-w-[30ch] text-xl leading-relaxed text-sumi/80">{t("line")}</p>
+          <p className="text-balance mt-6 max-w-[30ch] text-xl leading-relaxed text-sumi/80">{t("line")}</p>
           <div className="mt-8">
             <QuietLink href="/menu">{cta("toMenu")}</QuietLink>
           </div>

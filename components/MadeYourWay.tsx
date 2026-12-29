@@ -38,7 +38,7 @@ export function MadeYourWay({ atBar = false, children }: { atBar?: boolean; chil
       </div>
       <DrinkGallery
         drinks={DRINKS.map((d) => ({ ...d, line: t(d.key) }))}
-        words={{ row: t("title"), open: t("open"), close: t("close"), previous: t("previous"), next: t("next"), ask: t("ask") }}
+        words={{ row: t("title"), open: t("open"), close: t("close"), previous: t("previous"), next: t("next"), ask: t("ask"), asked: t("asked") }}
       />
       {children}
     </section>

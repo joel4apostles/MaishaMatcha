@@ -53,22 +53,22 @@
     "menuPreview": {
       "eyebrow": "The menu",
       "title": "Teas from Japan",
-      "line": "Whisked in the bowl, poured over ice, milk and whatever you choose.",
+      "line": "The matcha is ours. The drink is yours.",
       "photoAlt": "Three matcha drinks served at the maisha bar."
     },
     "space": {
       "eyebrow": "The space",
-      "title": "A tea room in Murcia",
-      "body": "Green tile, pale wood and a white wall with our leaf. By the glass, a bench to stay a while.",
-      "caption1": "the bar",
+      "title": "Here, the time is yours",
+      "body": "Maisha is tea and calm. The rest can wait outside.",
+      "caption1": "the craft",
       "caption2": "the water",
-      "caption3": "the bench",
+      "caption3": "the pause",
       "alt1": "The maisha room: the green-tiled bar before the white wall with the logo.",
       "alt2": "At the bar, a long-necked kettle pours hot water into a black bowl, beside a bamboo whisk.",
       "alt3": "A bench with cushions by the glass, under a pale wooden frame.",
       "visitEyebrow": "Visit",
-      "line1": "The bar is in plain sight.",
-      "line2": "Every tea is whisked here."
+      "line1": "One tea at a time.",
+      "line2": "With all our attention."
     },
     "made": {
       "eyebrow": "Your way",
@@ -85,7 +85,8 @@
       "close": "Close",
       "previous": "Previous",
       "next": "Next",
-      "ask": "Ask for it at the bar, or tell us yours."
+      "ask": "Ask for it at the bar, or tell us yours.",
+      "asked": "Someone asked for it this way."
     },
     "founding": {
       "eyebrow": "Founding members",
@@ -173,7 +174,7 @@
     "photoCaption": "the bar, up close",
     "openingAlt": "A bamboo chasen and tea tools on the maisha bar.",
     "arrival1": "The story continues in Murcia.",
-    "arrival2": "A bar, a bowl, a pause.",
+    "arrival2": "And begins again in every bowl.",
     "arrivalAlt": "The maisha bar in Murcia: green tile, tea utensils and the white wall with the logo.",
     "actsAria": "The three stages",
     "acts": {

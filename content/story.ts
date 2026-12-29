@@ -99,8 +99,8 @@ export const story: StoryChapter[] = [
     era: { es: "Murcia · hoy", en: "Murcia · today" },
     title: { es: "Por qué aquí, por qué ahora", en: "Why here, why now" },
     body: {
-      es: "Murcia tiene luz y huerta, y un modo pausado de estar. Traemos el matcha a una ciudad que sabe esperar la fruta. Un salón para beber despacio, entre madera y verde.",
-      en: "Murcia has light and orchard, and an unhurried way of being. We bring matcha to a city that knows how to wait for fruit. A salon to drink slowly, among wood and green.",
+      es: "Murcia tiene luz y huerta, y un modo pausado de estar. Traemos el matcha a una ciudad que sabe esperar la fruta. Un salón para beber despacio.",
+      en: "Murcia has light and orchard, and an unhurried way of being. We bring matcha to a city that knows how to wait for fruit. A salon to drink slowly.",
     },
   },
 ];

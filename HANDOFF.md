@@ -35,10 +35,12 @@ Last updated: 2026-12-29 (Opus 5.6 session).
   one matcha at a time, sticky links. Historia in three acts. Photos travel between pages.
   Brush characters written stroke by stroke. Hero and footer untouched. Rules: CLAUDE.md
   "Scenes and page transitions" and "Brush characters", brand skill.
+- Copy that only described photos became brand lines (rule in the brand skill).
+- Turnstile: started 2026-12-29, Joel is on step 1 of 5 (opening Cloudflare).
 - Phone pass the same day: ten public pages at six sizes (320 to 768, and sideways). A photo
   frame used by Scene must stay `relative overflow-clip`, or it is blank without scroll scenes.
-- Tested in Chrome only. Ask Joel: Safari and iPhone; which cup is Uji, Nishio,
-  Kagoshima; a Japanese reader to check the characters and meanings; usucha photos.
+- Tested in Chrome only. Cups confirmed by Joel: first Uji, second
+  Nishio, third Kagoshima. Still from him: Safari and iPhone; a Japanese reader to check the characters and meanings; usucha photos.
 - Preview of a build: `npm run build`, then `npx next start -p 3001`.
 
 ## Also shipped: pour film recut (2026-12-26, Joel approved)
@@ -99,7 +101,7 @@ Joel, setup and facts:
 - "Cata de apertura" is outdated; real event dates, shop products, English content.
 - Resend key + audience. Stripe in TEST first (webhook /api/stripe/webhook, the
   events in CLAUDE.md, customer portal), then live.
-- Photos: which cup is Uji, Nishio, Kagoshima; dark latte black tea or hojicha;
+- Photos: dark latte black tea or hojicha;
   are 31/24/28 mango/strawberry/ube; consent of people whose hands show; photos
   of usucha and hojicha.
 - Carta: cultivar, harvest, allergens; "Calidad diaria" vs "Para cada día"; OJ
