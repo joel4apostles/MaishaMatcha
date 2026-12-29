@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { teaInk } from "@/lib/teaInk";
 import { drinkPhoto } from "@/lib/drinkPhoto";
+import { Ink } from "./Ink";
 
 /**
  * The drink being chosen: the closest photograph from the bar, with a line
  * naming any extra it does not show. A tea we have not photographed is a
- * field of its own colour with 茶 brushed on it, never someone else's cup.
+ * field of its own colour with its character written on it, never someone else's cup.
  */
 export function DrinkPicture({
   name,
@@ -32,8 +34,8 @@ export function DrinkPicture({
         <Image key={shot.photo.src} src={shot.photo} alt="" fill sizes={sizes} placeholder="blur" className="anim-rise object-cover" />
       ) : (
         <div aria-hidden="true" className="absolute inset-0 grid place-items-center" style={{ backgroundColor: color }}>
-          <span lang="ja" className="select-none font-brush text-[clamp(3.5rem,8vw,7rem)] leading-none text-washi/85">
-            茶
+          <span key={name} className="ink-go block w-[min(42%,15rem)] text-washi/85">
+            <Ink strokes={teaInk(name)} ms={1100} />
           </span>
         </div>
       )}

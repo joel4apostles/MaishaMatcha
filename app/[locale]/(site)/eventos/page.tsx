@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import config from "@payload-config";
 import { PageOpening } from "@/components/PageOpening";
 import salonBanco from "@/public/images/salon-banco.jpg";
+import salonSala from "@/public/images/salon-sala.jpg";
+import { OpenPicture } from "@/components/Scene";
 import { Numeral } from "@/components/Numeral";
 import { Reveal } from "@/components/Reveal";
 import { inkButtonClass } from "@/components/Button";
@@ -96,8 +98,12 @@ export default async function EventsPage({ params }: { params: Promise<{ locale:
           })}
         </ol>
 
+        <div className="bleed mt-20 sm:mt-28">
+          <OpenPicture photo={salonSala} alt={t("roomAlt")} position="object-[50%_45%]" />
+        </div>
+
         {/* The invitation: the matcha card, mounted like the hero's. */}
-        <Reveal className="mt-20 sm:mt-24">
+        <Reveal className="mt-14 sm:mt-20">
           <div className="brand-band relative rounded-[2px] bg-matcha p-8 sm:p-12">
             <div aria-hidden="true" className="pointer-events-none absolute inset-2.5 border border-sumi/25" />
             <div className="relative flex flex-wrap items-end justify-between gap-8">

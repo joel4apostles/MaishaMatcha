@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { inkButtonClass } from "@/components/Button";
 import { Link } from "@/i18n/navigation";
+import { SharedPhoto } from "@/components/SharedPhoto";
 import { DrinkStage } from "@/components/DrinkStage";
 import type { Locale } from "@/i18n/routing";
 import { itemSlug } from "@/lib/carta";
@@ -117,7 +118,8 @@ export function RecipeBuilder({ children }: { children: ReactNode }) {
 
   // Prefill from a shared link (?r=...). Read after hydration on purpose:
   // the page is statically rendered, so the server never sees the query.
-  useEffect(() => {
+  // Before paint, so a drink carried from another page is never replaced on screen.
+  useLayoutEffect(() => {
     const param = new URLSearchParams(window.location.search).get("r");
     if (param) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL, an external system
@@ -248,7 +250,9 @@ export function RecipeBuilder({ children }: { children: ReactNode }) {
         <div className="sticky top-16 z-20 h-[42svh] md:static md:col-start-2 md:row-span-2 md:row-start-1 md:h-auto">
           <div className="flex h-full flex-col md:sticky md:top-16 md:h-[calc(100svh-4rem)]">
             <div className="min-h-0 flex-1">
-              <DrinkStage chosen={chosenOnce} {...picture} />
+              <SharedPhoto name="drink">
+                <DrinkStage chosen={chosenOnce} {...picture} />
+              </SharedPhoto>
             </div>
             <div className="hidden items-center justify-between gap-6 border-t border-wood/30 bg-washi px-8 py-5 md:flex">
               <p className="text-balance font-serif text-2xl font-light leading-snug text-sumi">{chosen}</p>

@@ -155,7 +155,7 @@ restart dev. And after ANY `npm install`, repair the lockfile:
   `events.ts`, `site.ts`. Fields that vary by language use `Record<Locale, …>`.
 - `components/home/` — one file per home section (Hero, Manifesto, StoryTeaser,
   MenuPreview, TheSpace, Founding) + `motion.ts` delays; the page composes them.
-  `components/MadeYourWay.tsx` (四, between MenuPreview and TheSpace, also under
+  `components/MadeYourWay.tsx` (四, between CupScene and TheSpace, also under
   the /crea builder) shows drinks customers asked for: they are NOT on the
   carta, so they never get a name or a price.
 - `components/` — primitives: `Section`, `Eyebrow`, `Headline`, `Button`
@@ -182,6 +182,27 @@ restart dev. And after ANY `npm install`, repair the lockfile:
   button). Used for the kettle in "El espacio" (`bar-kettle.mp4`) and the mango tile
   on the menu (`mango-window.mp4`, reversed on purpose: later frames show passers-by).
   Both cut from WhatsApp copies (576 px wide): keep them small on the page.
+- Scenes and page transitions (2026-12-29, founder-approved mock): `components/Scene.tsx`
+  + "Scenes" in globals.css. Scroll-driven CSS (`view-timeline: --scene`), transform and
+  opacity ONLY (never clip-path, size, position), no JS; without support, on short screens
+  and with reduced motion the plain layout under it shows. Write animation longhands there:
+  the CSS minifier breaks `animation: linear both`. Home order: 三 carta → `CupScene` →
+  四 `MadeYourWay` (`DrinkGallery`, then `PickYours`/`DrinkPicker` → /crea with the same
+  drink) → 五 `TheSpace`. `CupScene` layer heights are measured on `latte-fresa-close.jpg`.
+  `PhotoScene` closes historia; `OpenPicture` on carta and eventos. `(site)/template.tsx`
+  fades pages; `SharedPhoto name` moves a photo between two pages (carta, drink,
+  product-<id>). `<html data-scroll-behavior="smooth">` is needed: without it a new page
+  arrives half scrolled and no photo travels. Scroll listeners go through
+  `lib/whileNear.ts` (they only run near the screen).
+- Brush characters (founder, 2026-12-29): `components/Ink.tsx` draws a character stroke by
+  stroke, in the real order; `InkCharacter` writes it on arrival and on tap, `InkPhrase` in
+  page openings. Data in `content/ink/{teas,words}.ts` is generated (Yuji Syuku outlines cut
+  along KanjiVG strokes, CC BY-SA 3.0: the credit in the legal notice must stay); import
+  `words` only from server components (48 KB). Each tea has its own (`lib/teaInk.ts`).
+  A new character needs its strokes there first (`tests/unit/ink.test.ts` checks).
+- Carta = `ReachNav` (sticky section links, also on historia) + `MatchaChooser` (one matcha,
+  usucha or latte, keeps the choice in sessionStorage). Historia = three `Act`s; `pull` in
+  content/story.ts is the sentence set large. Manifesto: quote, stone and light, three lines.
 - Imagery: `public/images/salon-*.jpg` are REAL photos of the finished salon
   (founder folder "FOTOS MAISHA MATCHA", 2026-11-06), rotated, resized and
   stripped of EXIF/GPS with sharp. The old project renders are gone; the
@@ -342,6 +363,10 @@ Audit 2026-12-25, second pass (redesign and film release): dependencies
 unchanged since the morning, same accepted advisories. New media carries no
 EXIF, GPS or device data (the original .MOV does: never publish it raw).
 `next.config.ts` gained a cache rule for /video only; security headers stay.
+
+Audit 2026-12-29 (scenes, carta, historia, written characters): no BLOCKERs. Public pages
+only: no server code, dependency or header change; new photo without EXIF. Live Supabase
+SQL not re-run (needs the prod password).
 
 Admin security layer 2026-12-25 (`lib/auth/`, `securityAdditions` right after
 payload-totp in payload.config.ts):

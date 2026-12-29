@@ -40,12 +40,15 @@
     "manifesto": {
       "eyebrow": "Manifiesto",
       "title": "Lujo silencioso",
-      "p1": "El lujo no está en el precio ni en quién puede pagarlo. Está en la experiencia: cómo se siente algo al tocarlo, al sostenerlo.",
-      "p2": "Es materia y es luz. Piedra fría, madera con vetas, el vapor que sube. La mañana que se posa sobre el verde.",
-      "p3": "Es el equilibrio entre la materia y la luz. Confort, calma, un té bebido sin prisa.",
+      "p1": "El lujo no está en el precio.",
+      "p2": "Está en cómo se siente algo al sostenerlo.",
+      "p3": "Un té bebido sin prisa.",
       "quote": "Lo que no es piedra es luz.",
       "quoteNote": "",
-      "quoteAuthor": "Octavio Paz"
+      "quoteAuthor": "Octavio Paz",
+      "stoneAlt": "Los azulejos verdes de la barra, de cerca.",
+      "light": "hikari, luz",
+      "lightAgain": "Escribir otra vez el carácter hikari, luz"
     },
     "menuPreview": {
       "eyebrow": "La carta",
@@ -56,26 +59,33 @@
     "space": {
       "eyebrow": "El espacio",
       "title": "Una sala de té en Murcia",
-      "body": "Azulejo verde, madera clara y una pared blanca con nuestra hoja. La barra está a la vista: aquí se bate cada té. Junto al cristal, un banco para quedarse.",
+      "body": "Azulejo verde, madera clara y una pared blanca con nuestra hoja. Junto al cristal, un banco para quedarse.",
       "caption1": "la barra",
       "caption2": "el agua",
       "caption3": "el banco",
       "alt1": "La sala de maisha: la barra de azulejo verde frente a la pared blanca con el logotipo.",
       "alt2": "En la barra, una tetera de cuello largo vierte agua caliente en un cuenco negro, junto a un chasen.",
       "alt3": "Un banco con cojines junto al cristal, bajo un marco de madera clara.",
-      "visitEyebrow": "Visítanos"
+      "visitEyebrow": "Visítanos",
+      "line1": "La barra está a la vista.",
+      "line2": "Aquí se bate cada té."
     },
     "made": {
       "eyebrow": "A tu manera",
       "title": "Ningún vaso es igual",
-      "line": "Bebidas que nos han pedido en la barra. Cuéntanos la tuya, o empieza por aquí.",
+      "line": "Bebidas que nos han pedido en la barra. Cuéntanos la tuya.",
       "lineBar": "Bebidas que nos han pedido en la barra. Si buscas algo que no está aquí, pregúntanos.",
       "violet": "Matcha con leche y una crema violeta.",
       "pink": "Bebida rosada con crema violeta y fruta roja en el fondo.",
       "cloud": "Matcha con crema de matcha por encima.",
       "pair": "Dos bebidas de matcha con burbujas, una dorada y otra roja, junto al cristal.",
       "magenta": "Bebida de color magenta con matcha por encima.",
-      "hands": "Unas manos ofrecen un matcha con crema rosada."
+      "hands": "Unas manos ofrecen un matcha con crema rosada.",
+      "open": "Ver de cerca:",
+      "close": "Cerrar",
+      "previous": "Anteriores",
+      "next": "Siguientes",
+      "ask": "Pídela en la barra, o cuéntanos la tuya."
     },
     "founding": {
       "eyebrow": "Socios fundadores",
@@ -84,6 +94,26 @@
       "privilege1": "Primera invitación a cata",
       "privilege2": "Acceso anticipado a los eventos",
       "privilege3": "Precio fundador en la futura membresía"
+    },
+    "cup": {
+      "aria": "Un latte de fresa, capa a capa",
+      "alt": "Un latte de matcha con fresa: el puré en el fondo, la leche en medio y el matcha encima.",
+      "fruit": "Fresa",
+      "fruitLine": "El puré, en el fondo.",
+      "milk": "Leche",
+      "milkLine": "De vaca o vegetal, tú eliges.",
+      "matcha": "Matcha",
+      "matchaLine": "Batido en el cuenco, vertido al final.",
+      "whole": "Remueve, o no",
+      "wholeLine": "Nishio en latte con puré de fresa. {price}"
+    },
+    "pick": {
+      "eyebrow": "Elige el tuyo",
+      "legend": "Sabor",
+      "hint": "O desliza la foto.",
+      "cta": "Sigue con esta bebida",
+      "plain": "{tea} en latte",
+      "with": "{tea} en latte con {extra}"
     }
   },
   "waitlist": {
@@ -112,22 +142,58 @@
     "price": "Precio",
     "sectionsAria": "Secciones de la carta",
     "phrase": "Wa kei sei jaku: armonía, respeto, pureza, calma.",
-    "prepare": "Crea tu bebida con {name}",
     "photoAlt": "Tres bebidas de matcha servidas en la barra de maisha.",
     "yoursEyebrow": "A tu manera",
     "yoursTitle": "Leche, extras, tu receta",
-    "yoursBody": "Cualquier matcha o té como latte (+{delta}), con leche, avena, almendra o coco. Y si quieres, una capa más."
+    "yoursBody": "Cualquier matcha o té como latte (+{delta}), con leche, avena, almendra o coco. Y si quieres, una capa más.",
+    "closingAlt": "El banco del salón, con cojines claros sobre azulejo verde.",
+    "teasShort": "Otros tés",
+    "way": "Cómo lo tomas",
+    "usuchaNote": "Batido con agua en el cuenco.",
+    "latteNote": "Con leche, sobre hielo.",
+    "cupAlt": "{name} en latte, en la barra de maisha.",
+    "writeAgain": "Escribir otra vez el carácter {note}",
+    "marks": {
+      "uji": "u, de Uji",
+      "nishio": "nishi, de Nishio",
+      "kagoshima": "ka, de Kagoshima",
+      "hojicha": "hō, tostar",
+      "black-tea": "kō, rojo"
+    },
+    "prepare": "Crea tu bebida con {name}"
   },
   "story": {
     "eyebrow": "Historia",
     "title": "De China a Murcia",
     "intro": "Ocho momentos en el camino del matcha.",
-    "closing": "La historia continúa en Murcia, con cincuenta socios fundadores.",
+    "closing": "Cincuenta socios fundadores abren el siguiente capítulo.",
     "phrase": "On ko chi shin: mirar lo antiguo para entender lo nuevo.",
     "toCarta": "Los tres matchas, en la carta",
     "photoAlt": "Pequeños botes de té sobre una bandeja de madera, en la barra de azulejo verde.",
     "photoCaption": "la barra, de cerca",
-    "openingAlt": "Un chasen de bambú y utensilios de té sobre la barra de maisha."
+    "openingAlt": "Un chasen de bambú y utensilios de té sobre la barra de maisha.",
+    "arrival1": "La historia continúa en Murcia.",
+    "arrival2": "Una barra, un cuenco, una pausa.",
+    "arrivalAlt": "La barra de maisha en Murcia: azulejo verde, utensilios de té y la pared blanca con el logotipo.",
+    "actsAria": "Las tres etapas",
+    "acts": {
+      "china": "China",
+      "japan": "Japón",
+      "murcia": "Murcia"
+    },
+    "actNotes": {
+      "china": "cha, té",
+      "japan": "wa, armonía, y también Japón",
+      "murcia": "maisha, nuestro signo"
+    },
+    "writeAgain": "Escribir otra vez el carácter {note}",
+    "whiskAlt": "Un chasen de bambú junto al hervidor, en la barra de maisha.",
+    "powderAlt": "Polvo de matcha con el signo de maisha grabado.",
+    "when": {
+      "china": "Siglos VIII a XI",
+      "japan": "Desde 1191",
+      "murcia": "Hoy"
+    }
   },
   "events": {
     "eyebrow": "Eventos",
@@ -144,7 +210,8 @@
       "ceremony": "Ceremonia",
       "gathering": "Encuentro"
     },
-    "openingAlt": "El banco junto al cristal, en la sala de maisha."
+    "openingAlt": "El banco junto al cristal, en la sala de maisha.",
+    "roomAlt": "La sala de maisha, con la barra de azulejo verde, donde se celebran los encuentros."
   },
   "legal": {
     "provisional": "Texto provisional, pendiente de revisión legal.",
@@ -152,7 +219,8 @@
       "title": "Aviso legal",
       "p1": "maisha matcha es un salón de matcha en Plaza Cetina, 3, Murcia, España. Este sitio informa sobre el salón, su carta y sus eventos.",
       "p2": "Los datos de titularidad, domicilio social y registro mercantil están pendientes de publicar.",
-      "p3": "Para cualquier consulta, escribe a hola@maishamatcha.es."
+      "p3": "Para cualquier consulta, escribe a hola@maishamatcha.es.",
+      "credits": "Los caracteres a pincel usan la letra Yuji Syuku (licencia SIL OFL) y el orden de los trazos de KanjiVG, de Ulrich Apel (kanjivg.tagaini.net, licencia CC BY-SA 3.0)."
     },
     "privacy": {
       "title": "Privacidad",

@@ -71,7 +71,7 @@ Reduced palette, 2–3 colors maximum, much negative space.
   this component; ambient loops must die under prefers-reduced-motion.
 
 ## Motion (v2 vocabulary, founder-approved cinematic pass)
-- Base: fade-and-rise, 12px, 0.6s, ease-out, once. Nothing loops, bounces,
+- Base: fade-and-rise, 12px, 0.4s, ease-out, once (not on phones). Nothing loops, bounces,
   or pulses. Respect prefers-reduced-motion; no-JS fallback is fully visible.
 - Sanctioned extensions, each used in ONE place:
   - Hero word-rise: per-word staggered fade-and-rise on load (CSS only).
@@ -86,9 +86,24 @@ Reduced palette, 2–3 colors maximum, much negative space.
   - Hover only: image zoom ≤ 1.04 (0.7s), nav underline slide-in, menu
     bento focus-dim (others to 75%, never below AA).
 - Camera work (founder, 2026-12-25, replaces the old ban on parallax and
-  pinned scenes): `cine` slow drift inside a frame, `cine-open` one picture
-  opening to the full screen, and `hero-leave`. No pinned scenes. CSS scroll timelines, still under reduced
+  pinned scenes): `cine` slow drift inside a frame, `hero-leave`,
+  `opening-leave`. CSS scroll timelines, still under reduced
   motion. Never on pages where people order or pay. Still no blur, no loops.
+- SCENES (founder, 2026-12-29, "like Apple", still quiet): a stage may hold
+  still while the scroll moves it (components/Scene.tsx). At most two on the
+  home page (the cup by layers, the room), one on any other page (historia's
+  arrival); never where people order or pay. One idea per step, two short
+  lines at most, and the page reads the same without it. The scroll itself is
+  never taken over. `OpenPicture` opens a photo from a held frame, unpinned.
+- CHARACTERS (founder, 2026-12-29): brand kanji are WRITTEN, stroke by stroke in
+  the real order: wet ink (leaf) that dries to matcha, or sumi for phrases, washi
+  on photographs and colour fields. Once on arrival, again on tap. Always beside
+  its reading and meaning in words. Every tea owns one: 宇 Uji, 西 Nishio,
+  鹿 Kagoshima, 焙 hojicha, 紅 black tea; never mix them or invent one without a
+  true meaning. maisha's own mark is the last character of the story.
+- Page to page: a photograph both pages show travels to its new place (0.45s),
+  everything else is a short fade. No curtains, no loaders.
+- Drink picker: the ground takes a 26% tint of the drink's own hue, nowhere else.
 - HOME HERO, INTERACTIVE (founder, 2026-12-26): the salon, then the pour beside
   it. Swipe or drag moves between salon, both and film; layers drift with the
   pointer; the divide leans a little; dragging the resting cup pours. Every
@@ -143,8 +158,8 @@ Reduced palette, 2–3 colors maximum, much negative space.
 - On dark bands use the `.dark-band` class: focus rings switch to washi.
 - Interactive cards may tint matcha on hover (bg matcha-ink ≤6%, border
   matcha-ink/50) — links only, never on inert surfaces.
-- Mobile: image rows become snap-scroll galleries (82% cells); no carousels
-  on desktop, no autoplay anywhere.
+- Mobile: image rows become snap-scroll galleries (82% cells). On desktop
+  only the customers' drinks (DrinkGallery) are a row, with arrows. No autoplay.
 
 ## The quiet test (apply before declaring any screen done)
 Look at the rendered result and ask: does anything shout? A color used

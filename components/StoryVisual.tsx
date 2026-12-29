@@ -1,20 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { BrandMark } from "./BrandMark";
 
 export type StoryVisualItem = {
   id: string;
-  /** Calligraphic emblem; null renders the brand icon (the arrival). */
-  glyph: string | null;
+  /** The era's character (Ink); null renders the brand icon (the arrival). */
+  glyph: ReactNode;
   era: string;
 };
 
 /**
  * The sticky visual that accompanies the story: as each chapter scrolls into
  * the reading band, the panel turns to that era's emblem: calligraphic
- * characters for the historical chapters, written in top to bottom like a
- * brush stroke, resolving into the brand icon when the story arrives in
+ * characters for the historical chapters, written stroke by stroke, resolving into the brand icon when the story arrives in
  * Murcia. Scroll-spy via IntersectionObserver on [data-story-id] elements;
  * one reveal per change, nothing loops; reduced motion gets a plain fade.
  * Decorative (aria-hidden) — the chapters themselves carry the content.
@@ -57,7 +56,7 @@ export function StoryVisual({ items }: { items: StoryVisualItem[] }) {
           style={{ opacity: i === active ? 1 : 0 }}
         >
           {item.glyph ? (
-            <span className={`select-none font-brush text-[clamp(9rem,20vw,19rem)] leading-none text-matcha/40 ${i === active ? "ink-write" : ""}`}>
+            <span className={`block w-[clamp(11rem,22vw,20rem)] text-matcha/60 ${i === active ? "ink-go" : ""}`}>
               {item.glyph}
             </span>
           ) : (

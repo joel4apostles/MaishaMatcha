@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Reveal";
 import { QuietLink } from "@/components/Button";
+import { SharedPhoto } from "@/components/SharedPhoto";
 import { TastingCard } from "@/components/TastingCard";
 import barThree from "@/public/images/drinks/bar-three.jpg";
 import { carta } from "@/content/carta";
@@ -35,9 +36,11 @@ export function MenuPreview() {
             <QuietLink href="/menu">{cta("toMenu")}</QuietLink>
           </div>
         </Reveal>
+        <SharedPhoto name="carta">
         <div className="relative aspect-[4/5] overflow-clip md:aspect-auto">
           <Image src={barThree} alt={t("photoAlt")} fill placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="cine object-cover" />
         </div>
+        </SharedPhoto>
       </div>
       <Reveal className="px-6 py-16 sm:px-8 sm:py-24 lg:px-14">
         <div className="mx-auto max-w-page">

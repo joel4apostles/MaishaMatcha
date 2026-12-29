@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import Image, { type StaticImageData } from "next/image";
+import { WORDS } from "@/content/ink/words";
 import { Eyebrow } from "./Eyebrow";
+import { InkPhrase } from "./Ink";
+import { SharedPhoto } from "./SharedPhoto";
 
 /**
  * The opening every inner page shares: the words on the left, on the page
@@ -17,17 +20,20 @@ export function PageOpening({
   alt,
   photoClass = "",
   compact = false,
+  shared,
   children,
 }: {
   eyebrow: string;
   title: string;
-  /** The brushed phrase beside the title, and its meaning for screen readers. */
+  /** The phrase brushed beside the title (characters of content/ink/words.ts), and its meaning for screen readers. */
   brush: string;
   phrase: string;
   photo: StaticImageData;
   alt: string;
   photoClass?: string;
   compact?: boolean;
+  /** Set when another page shows the same photograph under this name. */
+  shared?: string;
   children?: ReactNode;
 }) {
   return (
@@ -41,18 +47,13 @@ export function PageOpening({
           {children}
         </div>
         <div className="self-start md:self-center">
-          <span
-            lang="ja"
-            aria-hidden="true"
-            className="ink-write block select-none font-brush text-[clamp(1.9rem,2vw+1.2rem,3.5rem)] leading-[1.12] text-sumi [writing-mode:vertical-rl]"
-            style={{ animationDelay: "300ms" }}
-          >
-            {brush}
-          </span>
+          <InkPhrase words={[...brush].map((c) => WORDS[c as keyof typeof WORDS])} className="text-[clamp(1.9rem,2vw+1.2rem,3.5rem)]" />
           <span className="sr-only">{phrase}</span>
         </div>
       </div>
+      <SharedPhoto name={shared}>
       <div className={`hero-unveil relative overflow-clip md:aspect-auto ${compact ? "aspect-[3/2]" : "aspect-[4/5]"}`}>
+        <div className={`${compact ? "" : "opening-leave "}absolute inset-0`}>
         <Image
           src={photo}
           alt={alt}
@@ -62,7 +63,9 @@ export function PageOpening({
           sizes="(min-width: 768px) 50vw, 100vw"
           className={`hero-settle object-cover ${photoClass}`.trim()}
         />
+        </div>
       </div>
+      </SharedPhoto>
     </header>
   );
 }

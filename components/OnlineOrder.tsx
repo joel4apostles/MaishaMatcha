@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Image from "next/image";
+import { SharedPhoto } from "@/components/SharedPhoto";
 import { useLocale, useTranslations } from "next-intl";
 import { placeOrderAction } from "@/app/[locale]/(site)/pedir/actions";
 import { BrandMark } from "@/components/BrandMark";
@@ -331,6 +332,7 @@ export function OnlineOrder({
                   .filter((i) => i.category === c)
                   .map((item) => (
                     <li key={item.id} className="group flex flex-col">
+                      <SharedPhoto name={`product-${item.id}`}>
                       <Link
                         href={{ pathname: "/tienda/[slug]", params: { slug: productSlug(item.name) } }}
                         aria-label={item.name}
@@ -349,6 +351,7 @@ export function OnlineOrder({
                           <BrandMark className="w-10 text-wood/30" />
                         )}
                       </Link>
+                      </SharedPhoto>
                       <div className="mt-4 flex items-baseline justify-between gap-4">
                         <h3 className="font-serif text-[1.4rem] font-light leading-tight">
                           <Link href={{ pathname: "/tienda/[slug]", params: { slug: productSlug(item.name) } }} className="hover:underline hover:decoration-wood/60 hover:underline-offset-4">

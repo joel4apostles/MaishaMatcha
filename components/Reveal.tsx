@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 type Phase = "static" | "hidden" | "in";
 
 /**
- * Fade-and-rise on scroll. Brand law: 12px rise, 0.6s ease-out, once.
+ * Fade-and-rise on scroll. Brand law: 12px rise, 0.4s ease-out, once.
  *
  * SSR renders content fully visible, so no-JS and above-the-fold content is
  * never hidden. On mount (JS only), below-the-fold elements are set to the
@@ -29,7 +29,8 @@ export function Reveal({
     if (!el) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    // Phones read text at once: fades there only make people wait.
+    if (reduce || window.matchMedia("(max-width: 47.99rem)").matches) return;
 
     // Already in view on load (e.g. hero) — do not animate.
     const rect = el.getBoundingClientRect();
@@ -55,8 +56,8 @@ export function Reveal({
     phase === "static"
       ? ""
       : phase === "hidden"
-        ? "translate-y-3 opacity-0 transition-[opacity,transform] duration-[600ms] ease-out"
-        : "translate-y-0 opacity-100 transition-[opacity,transform] duration-[600ms] ease-out";
+        ? "translate-y-3 opacity-0 transition-[opacity,transform] duration-[400ms] ease-out"
+        : "translate-y-0 opacity-100 transition-[opacity,transform] duration-[400ms] ease-out";
 
   return (
     <div

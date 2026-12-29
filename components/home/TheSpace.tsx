@@ -8,6 +8,7 @@ import { Section } from "@/components/Section";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Headline } from "@/components/Headline";
 import { Reveal } from "@/components/Reveal";
+import { SceneLines, Shutters } from "@/components/Scene";
 import { QuietFilm } from "@/components/QuietFilm";
 
 export function TheSpace() {
@@ -30,9 +31,9 @@ export function TheSpace() {
       </Reveal>
 
       {/* Edge to edge: the room large, two details beside it. Phones: a swipe row. */}
-      <Reveal className="mt-14">
-        <div className="bleed cine-open">
-          <div tabIndex={0} role="region" aria-label={t("eyebrow")} className="flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:grid sm:snap-none sm:aspect-[3/2] sm:max-h-[60rem] sm:w-full sm:grid-cols-[2fr_1fr] sm:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-1 sm:overflow-visible sm:px-0 sm:pb-0">
+      <div className="scene scene-space bleed mt-14">
+        <div className="scene-stage">
+          <div className="space-grid flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:grid sm:snap-none sm:aspect-[3/2] sm:max-h-[60rem] sm:w-full sm:grid-cols-[2fr_1fr] sm:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-1 sm:overflow-visible sm:px-0 sm:pb-0">
             {details.map((image, i) => {
               const framing = `sm:aspect-auto sm:h-full ${i === 0 ? "sm:object-[50%_60%]" : ""} ${image.film ? "sm:object-[50%_35%]" : ""}`;
               const still = (
@@ -41,7 +42,7 @@ export function TheSpace() {
                   alt={image.alt}
                   sizes={i === 0 ? "(min-width: 640px) 67vw, 82vw" : "(min-width: 640px) 33vw, 82vw"}
                   placeholder="blur"
-                  className={`${image.film ? "" : "cine "}aspect-[3/4] h-auto w-full object-cover ${framing}`}
+                  className={`${image.film ? "" : i === 0 ? "scene-drift " : "cine "}aspect-[3/4] h-auto w-full object-cover ${framing}`}
                 />
               );
               return (
@@ -65,8 +66,11 @@ export function TheSpace() {
               );
             })}
           </div>
+          <div aria-hidden="true" className="scene-veil" />
+          <Shutters />
+          <SceneLines lines={[t("line1"), t("line2")]} />
         </div>
-      </Reveal>
+      </div>
 
       {/* Where and when, set like a colophon: the address large in the serif. */}
       <Reveal className="mt-16 grid grid-cols-1 gap-8 border-t border-wood/25 pt-10 md:grid-cols-2 md:items-end md:gap-0">

@@ -8,6 +8,9 @@ import { StageWords } from "@/components/StageWords";
 import { QuietLink } from "@/components/Button";
 import { TimelineRail } from "@/components/TimelineRail";
 import { StoryVisual } from "@/components/StoryVisual";
+import { Ink } from "@/components/Ink";
+import { InkCharacter } from "@/components/InkCharacter";
+import { WORDS } from "@/content/ink/words";
 import { story } from "@/content/story";
 import { stageDelay } from "./motion";
 
@@ -45,8 +48,10 @@ export function StoryTeaser() {
               {/* Dramatic staged entrance: era, then title word by word, then body. */}
               <StageReveal>
                 {chapter.glyph ? (
-                  <div data-s aria-hidden="true" style={stageDelay(0)} className="mb-4 lg:hidden">
-                    <span className="select-none font-brush text-[4.5rem] leading-none text-matcha/40">{chapter.glyph}</span>
+                  <div className="mb-6 lg:hidden">
+                    <InkCharacter note={chapter.note[locale]} again={t("writeAgain", { note: chapter.note[locale] })} className="w-24 text-matcha">
+                      <Ink strokes={WORDS[chapter.glyph as keyof typeof WORDS]} />
+                    </InkCharacter>
                   </div>
                 ) : null}
                 <div data-s style={stageDelay(0)}>
@@ -76,7 +81,7 @@ export function StoryTeaser() {
           <StoryVisual
             items={chapters.map((c) => ({
               id: c.id,
-              glyph: c.glyph,
+              glyph: c.glyph ? <Ink strokes={WORDS[c.glyph as keyof typeof WORDS]} /> : null,
               era: c.era[locale],
             }))}
           />

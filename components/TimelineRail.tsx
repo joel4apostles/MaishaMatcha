@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { whileNear } from "@/lib/whileNear";
 
 /**
  * Self-drawing timeline rail: a faint hairline is always present (no-JS
@@ -19,9 +20,7 @@ export function TimelineRail({ className = "" }: { className?: string }) {
       return;
     }
 
-    let raf = 0;
-    const update = () => {
-      raf = 0;
+    return whileNear(rail, () => {
       const rect = rail.getBoundingClientRect();
       const vh = window.innerHeight;
       const progress = Math.min(
@@ -29,19 +28,7 @@ export function TimelineRail({ className = "" }: { className?: string }) {
         Math.max(0, (vh * 0.7 - rect.top) / rect.height),
       );
       line.style.transform = `scaleY(${progress})`;
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    });
   }, []);
 
   return (

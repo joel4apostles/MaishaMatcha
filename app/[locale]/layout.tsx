@@ -39,7 +39,7 @@ export default async function LocaleLayout({
   const messages = pickClientMessages(await getMessages());
 
   return (
-    <html lang={locale} className={`${serif.variable} ${sans.variable} ${brush.variable}`}>
+    <html data-scroll-behavior="smooth" lang={locale} className={`${serif.variable} ${sans.variable} ${brush.variable}`}>
       <body className="min-h-dvh bg-washi font-sans text-sumi antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}

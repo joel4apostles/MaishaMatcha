@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getPayload } from "payload";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import config from "@payload-config";
+import { InkPhrase } from "@/components/Ink";
+import { WORDS } from "@/content/ink/words";
 import { Eyebrow } from "@/components/Eyebrow";
 import { PageOpening } from "@/components/PageOpening";
 import windowCup from "@/public/images/window-cup.jpg";
@@ -36,14 +38,7 @@ function Header({ eyebrow, title, phrase, children }: { eyebrow: string; title: 
         {children}
       </div>
       <div>
-        <span
-          lang="ja"
-          aria-hidden="true"
-          className="ink-write block select-none font-brush text-[clamp(1.9rem,2vw+1.2rem,3.25rem)] leading-[1.12] text-sumi [writing-mode:vertical-rl]"
-          style={{ animationDelay: "300ms" }}
-        >
-          茶友
-        </span>
+        <InkPhrase words={[WORDS.茶, WORDS.友]} className="text-[clamp(1.9rem,2vw+1.2rem,3.25rem)]" />
         <span className="sr-only">{phrase}</span>
       </div>
     </header>

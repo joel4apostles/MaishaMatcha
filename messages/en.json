@@ -40,12 +40,15 @@
     "manifesto": {
       "eyebrow": "Manifesto",
       "title": "Quiet luxury",
-      "p1": "Luxury is not in the price. It is in the experience: how a thing feels in the hand.",
-      "p2": "Cool stone, grained wood, the rising steam. Morning settling on green.",
-      "p3": "The balance between matter and light. Comfort, calm, tea drunk without hurry.",
+      "p1": "Luxury is not in the price.",
+      "p2": "It is in how a thing feels in the hand.",
+      "p3": "Tea drunk without hurry.",
       "quote": "Lo que no es piedra es luz.",
       "quoteNote": "What is not stone is light.",
-      "quoteAuthor": "Octavio Paz"
+      "quoteAuthor": "Octavio Paz",
+      "stoneAlt": "The green tiles of the bar, up close.",
+      "light": "hikari, light",
+      "lightAgain": "Write the character again: hikari, light"
     },
     "menuPreview": {
       "eyebrow": "The menu",
@@ -56,26 +59,33 @@
     "space": {
       "eyebrow": "The space",
       "title": "A tea room in Murcia",
-      "body": "Green tile, pale wood and a white wall with our leaf. The bar is in plain sight: every tea is whisked here. By the glass, a bench to stay a while.",
+      "body": "Green tile, pale wood and a white wall with our leaf. By the glass, a bench to stay a while.",
       "caption1": "the bar",
       "caption2": "the water",
       "caption3": "the bench",
       "alt1": "The maisha room: the green-tiled bar before the white wall with the logo.",
       "alt2": "At the bar, a long-necked kettle pours hot water into a black bowl, beside a bamboo whisk.",
       "alt3": "A bench with cushions by the glass, under a pale wooden frame.",
-      "visitEyebrow": "Visit"
+      "visitEyebrow": "Visit",
+      "line1": "The bar is in plain sight.",
+      "line2": "Every tea is whisked here."
     },
     "made": {
       "eyebrow": "Your way",
       "title": "No two cups alike",
-      "line": "Drinks people have asked for at the bar. Tell us yours, or start here.",
+      "line": "Drinks people have asked for at the bar. Tell us yours.",
       "lineBar": "Drinks people have asked for at the bar. If you want something that is not here, ask us.",
       "violet": "Matcha with milk and a violet cream.",
       "pink": "A pink drink with violet cream and red fruit at the bottom.",
       "cloud": "Matcha with matcha cream on top.",
       "pair": "Two sparkling matcha drinks, one golden and one red, by the window.",
       "magenta": "A magenta drink with matcha on top.",
-      "hands": "Two hands offer a matcha with pink cream."
+      "hands": "Two hands offer a matcha with pink cream.",
+      "open": "See up close:",
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next",
+      "ask": "Ask for it at the bar, or tell us yours."
     },
     "founding": {
       "eyebrow": "Founding members",
@@ -84,6 +94,26 @@
       "privilege1": "First tasting invitation",
       "privilege2": "Early access to events",
       "privilege3": "Founding price on the future membership"
+    },
+    "cup": {
+      "aria": "A strawberry latte, layer by layer",
+      "alt": "A matcha latte with strawberry: the purée at the bottom, milk in the middle and matcha on top.",
+      "fruit": "Strawberry",
+      "fruitLine": "The purée, at the bottom.",
+      "milk": "Milk",
+      "milkLine": "Dairy or plant-based, you choose.",
+      "matcha": "Matcha",
+      "matchaLine": "Whisked in the bowl, poured last.",
+      "whole": "Stir it, or don’t",
+      "wholeLine": "Nishio latte with strawberry purée. {price}"
+    },
+    "pick": {
+      "eyebrow": "Choose yours",
+      "legend": "Flavour",
+      "hint": "Or swipe the photo.",
+      "cta": "Carry on with this drink",
+      "plain": "{tea} latte",
+      "with": "{tea} latte with {extra}"
     }
   },
   "waitlist": {
@@ -112,22 +142,58 @@
     "price": "Price",
     "sectionsAria": "Menu sections",
     "phrase": "Wa kei sei jaku: harmony, respect, purity, tranquillity.",
-    "prepare": "Create your drink with {name}",
     "photoAlt": "Three matcha drinks served at the maisha bar.",
     "yoursEyebrow": "Your way",
     "yoursTitle": "Milk, extras, your recipe",
-    "yoursBody": "Any matcha or tea as a latte (+{delta}), with milk, oat, almond or coconut. And if you like, one more layer."
+    "yoursBody": "Any matcha or tea as a latte (+{delta}), with milk, oat, almond or coconut. And if you like, one more layer.",
+    "closingAlt": "The salon bench, with pale cushions on green tile.",
+    "teasShort": "Other teas",
+    "way": "How you take it",
+    "usuchaNote": "Whisked with water in the bowl.",
+    "latteNote": "With milk, over ice.",
+    "cupAlt": "{name} as a latte, at the maisha bar.",
+    "writeAgain": "Write the character again: {note}",
+    "marks": {
+      "uji": "u, as in Uji",
+      "nishio": "nishi, as in Nishio",
+      "kagoshima": "ka, as in Kagoshima",
+      "hojicha": "hō, to roast",
+      "black-tea": "kō, red"
+    },
+    "prepare": "Create your drink with {name}"
   },
   "story": {
     "eyebrow": "Story",
     "title": "From China to Murcia",
     "intro": "Eight moments on the path of matcha.",
-    "closing": "The story continues in Murcia, with fifty founding members.",
+    "closing": "Fifty founding members open the next chapter.",
     "phrase": "On ko chi shin: look at the old to understand the new.",
     "toCarta": "The three matchas, on the menu",
     "photoAlt": "Small tea jars on a wooden tray, on the green-tiled bar.",
     "photoCaption": "the bar, up close",
-    "openingAlt": "A bamboo chasen and tea tools on the maisha bar."
+    "openingAlt": "A bamboo chasen and tea tools on the maisha bar.",
+    "arrival1": "The story continues in Murcia.",
+    "arrival2": "A bar, a bowl, a pause.",
+    "arrivalAlt": "The maisha bar in Murcia: green tile, tea utensils and the white wall with the logo.",
+    "actsAria": "The three stages",
+    "acts": {
+      "china": "China",
+      "japan": "Japan",
+      "murcia": "Murcia"
+    },
+    "actNotes": {
+      "china": "cha, tea",
+      "japan": "wa, harmony, and also Japan",
+      "murcia": "maisha, our mark"
+    },
+    "writeAgain": "Write the character again: {note}",
+    "whiskAlt": "A bamboo chasen beside the kettle, at the maisha bar.",
+    "powderAlt": "Matcha powder pressed with the maisha mark.",
+    "when": {
+      "china": "8th to 11th century",
+      "japan": "Since 1191",
+      "murcia": "Today"
+    }
   },
   "events": {
     "eyebrow": "Events",
@@ -144,7 +210,8 @@
       "ceremony": "Ceremony",
       "gathering": "Gathering"
     },
-    "openingAlt": "The bench by the window, in the maisha salon."
+    "openingAlt": "The bench by the window, in the maisha salon.",
+    "roomAlt": "The maisha room, with its green-tiled bar, where the gatherings are held."
   },
   "legal": {
     "provisional": "Provisional text, pending legal review.",
@@ -152,7 +219,8 @@
       "title": "Legal notice",
       "p1": "maisha matcha is a matcha salon at Plaza Cetina, 3, Murcia, Spain. This site describes the salon, its menu and its events.",
       "p2": "Ownership, registered address and company registry details are still to be published.",
-      "p3": "For any question, write to hola@maishamatcha.es."
+      "p3": "For any question, write to hola@maishamatcha.es.",
+      "credits": "The brush characters use the typeface Yuji Syuku (SIL OFL licence) and the stroke order of KanjiVG, by Ulrich Apel (kanjivg.tagaini.net, CC BY-SA 3.0 licence)."
     },
     "privacy": {
       "title": "Privacy",

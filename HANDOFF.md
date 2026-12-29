@@ -5,12 +5,12 @@ hook). Update it with the `handoff` skill before ending any session that
 changed something. Keep it short: state, next steps, blockers. History
 belongs in git, plans in `POS-PLAN.md`, rules in `CLAUDE.md`.
 
-Last updated: 2026-12-28 (Opus 5.6 session).
+Last updated: 2026-12-29 (Opus 5.6 session).
 
 ## Where things stand
 
 - **Live** at https://www.maishamatcha.es (Vercel fra1 + Supabase EU), code =
-  `main`: drink photos, redesign, interactive hero with the recut pour film, new dashboard, admin
+  `main`: drink photos, redesign, scroll scenes, written characters, interactive hero with the recut pour film, new dashboard, admin
   security layer, passkeys, attack alert, new sign-in screens. CI and the Vercel
   deploy passed; live pages checked. Live admin sign-in not tested (Joel's password).
 - **The salon is open** (Mon to Sat 9:30 to 19:00; dairy, oat, almond, coconut milk).
@@ -29,7 +29,17 @@ Last updated: 2026-12-28 (Opus 5.6 session).
   `delete from payload.passkeys where user_id = (select id from payload.users where email = '<email>');`
   then sign in and scan the new QR straight away.
 
-## Last shipped: pour film recut (2026-12-26, Joel approved)
+## Last shipped: scenes, new pages, written characters (2026-12-29, Joel approved)
+
+- Home: cup by layers, drink gallery and picker, El espacio scene, new Manifiesto. Carta:
+  one matcha at a time, sticky links. Historia in three acts. Photos travel between pages.
+  Brush characters written stroke by stroke. Hero and footer untouched. Rules: CLAUDE.md
+  "Scenes and page transitions" and "Brush characters", brand skill.
+- Tested in Chrome only. Ask Joel: Safari and iPhone; which cup is Uji, Nishio,
+  Kagoshima; a Japanese reader to check the characters and meanings; usucha photos.
+- Preview of a build: `npm run build`, then `npx next start -p 3001`.
+
+## Also shipped: pour film recut (2026-12-26, Joel approved)
 
 - Cup held still, pouring hand out of frame, light sharpening. Files `pour-cup*`
   (a changed film always gets a new name: /video is cached for a day).

@@ -4,15 +4,20 @@ export type StoryChapter = {
   id: string;
   /** Calligraphic emblem of the era; null = the brand icon (the arrival). */
   glyph: string | null;
+  /** How the character is read, and what it says. */
+  note: Record<Locale, string>;
   era: Record<Locale, string>;
   title: Record<Locale, string>;
   body: Record<Locale, string>;
+  /** The sentence of the body that /historia sets large, word for word. */
+  pull?: Record<Locale, string>;
 };
 
 export const story: StoryChapter[] = [
   {
     id: "tang",
     glyph: "茶",
+    note: { es: "cha, té", en: "cha, tea" },
     era: { es: "China · s. VIII", en: "China · 8th c." },
     title: { es: "El primer libro del té", en: "The first book of tea" },
     body: {
@@ -23,6 +28,7 @@ export const story: StoryChapter[] = [
   {
     id: "song",
     glyph: "点",
+    note: { es: "ten, batir el té", en: "ten, to whisk tea" },
     era: { es: "China · s. XI", en: "China · 11th c." },
     title: { es: "El té batido", en: "Whisked tea" },
     body: {
@@ -33,6 +39,7 @@ export const story: StoryChapter[] = [
   {
     id: "eisai",
     glyph: "禅",
+    note: { es: "zen, meditación", en: "zen, meditation" },
     era: { es: "Japón · 1191", en: "Japan · 1191" },
     title: { es: "Eisai trae la semilla", en: "Eisai brings the seed" },
     body: {
@@ -43,16 +50,19 @@ export const story: StoryChapter[] = [
   {
     id: "rikyu",
     glyph: "和",
+    note: { es: "wa, armonía", en: "wa, harmony" },
     era: { es: "Japón · s. XVI", en: "Japan · 16th c." },
     title: { es: "Sen no Rikyū y el chanoyu", en: "Sen no Rikyū and chanoyu" },
     body: {
       es: "El maestro Sen no Rikyū depura la ceremonia del té. Una sala pequeña, pocos objetos, un solo encuentro. El lujo se vuelve atención: cada gesto cuenta, nada sobra.",
       en: "The master Sen no Rikyū distils the tea ceremony. A small room, few objects, a single meeting. Luxury becomes attention: every gesture counts, nothing is spare.",
     },
+    pull: { es: "Una sala pequeña, pocos objetos, un solo encuentro.", en: "A small room, few objects, a single meeting." },
   },
   {
     id: "wabisabi",
     glyph: "侘",
+    note: { es: "wabi, lo sencillo", en: "wabi, the plain" },
     era: { es: "Estética", en: "Aesthetic" },
     title: { es: "Wabi-sabi", en: "Wabi-sabi" },
     body: {
@@ -63,6 +73,7 @@ export const story: StoryChapter[] = [
   {
     id: "cultivo",
     glyph: "陰",
+    note: { es: "kage, sombra", en: "kage, shade" },
     era: { es: "El campo", en: "The field" },
     title: { es: "Sombra, piedra, grado", en: "Shade, stone, grade" },
     body: {
@@ -73,6 +84,7 @@ export const story: StoryChapter[] = [
   {
     id: "uji",
     glyph: "宇",
+    note: { es: "u, de Uji", en: "u, as in Uji" },
     era: { es: "Uji, Kioto", en: "Uji, Kyoto" },
     title: { es: "El origen", en: "The origin" },
     body: {
@@ -83,6 +95,7 @@ export const story: StoryChapter[] = [
   {
     id: "murcia",
     glyph: null,
+    note: { es: "maisha, nuestro signo", en: "maisha, our mark" },
     era: { es: "Murcia · hoy", en: "Murcia · today" },
     title: { es: "Por qué aquí, por qué ahora", en: "Why here, why now" },
     body: {

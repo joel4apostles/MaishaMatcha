@@ -15,6 +15,7 @@ import { stripeEnabled } from "@/lib/stripe";
 import { pageMetadata } from "@/lib/seo";
 import type { CatalogItem } from "@/lib/pos/pricing";
 import type { Locale } from "@/i18n/routing";
+import { SharedPhoto } from "@/components/SharedPhoto";
 import { Numeral } from "@/components/Numeral";
 
 // Stock changes by the minute.
@@ -68,6 +69,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         </Link>
 
         <article className="mt-6 grid grid-cols-1 gap-10 md:mt-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-16">
+          <SharedPhoto name={`product-${product.id}`}>
           <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[2px] bg-sumi/[0.03]">
             {product.photo ? (
               <Image
@@ -83,6 +85,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               <BrandMark className="w-14 text-wood/30" />
             )}
           </div>
+          </SharedPhoto>
 
           <div className="md:pt-6">
             <Eyebrow>{product.category}</Eyebrow>
@@ -127,6 +130,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               {pairings.map((p) => (
                 <li key={p.id} className="group">
                   <Link href={{ pathname: "/tienda/[slug]", params: { slug: productSlug(p.name) } }} className="block">
+                    <SharedPhoto name={`product-${p.id}`}>
                     <span className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[2px] bg-sumi/[0.03]">
                       {p.photo ? (
                         <Image
@@ -141,6 +145,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                         <BrandMark className="w-10 text-wood/30" />
                       )}
                     </span>
+                    </SharedPhoto>
                     <span className="mt-3 block font-serif text-xl font-light leading-tight text-sumi">{p.name}</span>
                     <span className="mt-1 block text-sumi/75 tabular-nums">{formatEuro(p.priceCents, loc)}</span>
                   </Link>

@@ -8,6 +8,8 @@ import { Manifesto } from "@/components/home/Manifesto";
 import { StoryTeaser } from "@/components/home/StoryTeaser";
 import { MenuPreview } from "@/components/home/MenuPreview";
 import { MadeYourWay } from "@/components/MadeYourWay";
+import { CupScene } from "@/components/home/CupScene";
+import { PickYours } from "@/components/home/PickYours";
 import { TheSpace } from "@/components/home/TheSpace";
 import { Founding } from "@/components/home/Founding";
 
@@ -80,7 +82,10 @@ function Home() {
       <Manifesto />
       <StoryTeaser />
       <MenuPreview />
-      <MadeYourWay />
+      <CupScene />
+      <MadeYourWay>
+        <PickYours />
+      </MadeYourWay>
       <TheSpace />
       <Founding />
     </>

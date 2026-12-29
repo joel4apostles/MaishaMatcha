@@ -47,6 +47,7 @@ function LegalNoticeContent() {
         <p>{t("notice.p1")}</p>
         <p>{t("notice.p2")}</p>
         <p>{t("notice.p3")}</p>
+        <p>{t("notice.credits")}</p>
       </div>
     </Section>
   );

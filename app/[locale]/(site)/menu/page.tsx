@@ -8,14 +8,19 @@ import { Reveal } from "@/components/Reveal";
 import { inkButtonClass, quietLinkClass } from "@/components/Button";
 import { Link } from "@/i18n/navigation";
 import { carta, type CartaCategory, type CartaItem } from "@/content/carta";
-import { cartaExtras, cartaGroup, itemSlug, priceLines } from "@/lib/carta";
-import { TastingCard } from "@/components/TastingCard";
+import { cartaExtras, cartaGroup, itemSlug, priceLines, tastingNotes } from "@/lib/carta";
+import { Ink } from "@/components/Ink";
+import { InkCharacter } from "@/components/InkCharacter";
+import { MatchaChooser } from "@/components/menu/MatchaChooser";
+import { ReachNav } from "@/components/ReachNav";
+import { teaInk } from "@/lib/teaInk";
+import salonBanco from "@/public/images/salon-banco.jpg";
 import { formatEuro } from "@/lib/money";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/i18n/routing";
 import { Numeral } from "@/components/Numeral";
 import { siteMapsUrl } from "@/content/site";
-import { extraPhotos } from "@/lib/drinkPhoto";
+import { extraPhotos, matchaPhotos } from "@/lib/drinkPhoto";
 import mangoWindow from "@/public/images/drinks/latte-mango-window.jpg";
 import { QuietFilm } from "@/components/QuietFilm";
 import barThree from "@/public/images/drinks/bar-three.jpg";
@@ -60,11 +65,6 @@ function Numbered({ index, children, id }: { index: number; children: React.Reac
   );
 }
 
-function Swatch({ color, size = "size-11" }: { color: string; size?: string }) {
-  // The drink, seen from above.
-  return <span aria-hidden="true" className={`${size} shrink-0 rounded-full ring-1 ring-sumi/15`} style={{ backgroundColor: color }} />;
-}
-
 function MenuContent() {
   const t = useTranslations("menu");
   const footer = useTranslations("footer");
@@ -72,7 +72,8 @@ function MenuContent() {
   const locale = useLocale() as Locale;
   const extras = cartaExtras(locale);
   const pictured = extras.filter((e) => extraPhotos[e.key]);
-  const latteDelta = cartaGroup("preparacion-matcha").options.find((o) => o.key === "prep.latte")?.priceDeltaCents ?? 0;
+  const prep = cartaGroup("preparacion-matcha");
+  const latteDelta = prep.options.find((o) => o.key === "prep.latte")?.priceDeltaCents ?? 0;
   const index = new Map(carta.map((c, i) => [c.slug, i]));
   const matcha = byslug("matcha");
   const teas = byslug("otros-tes");
@@ -80,42 +81,65 @@ function MenuContent() {
 
   return (
     <>
-      <PageOpening eyebrow={t("eyebrow")} title={t("title")} brush="和敬清寂" phrase={t("phrase")} photo={barThree} alt={t("photoAlt")}>
+      <PageOpening eyebrow={t("eyebrow")} title={t("title")} brush="和敬清寂" phrase={t("phrase")} shared="carta" photo={barThree} alt={t("photoAlt")}>
         <p className="mt-8 max-w-[34ch] text-xl leading-relaxed text-sumi/80">{t("intro")}</p>
       </PageOpening>
-    <div className="px-6 sm:px-8 lg:px-14">
-      <div className="mx-auto max-w-page pb-24 sm:pb-32">
-
-        {/* Jump to a section (a long page on a phone). */}
-        <nav aria-label={t("sectionsAria")} className={`grid grid-cols-2 gap-x-6 border-b ${hairline} py-3 sm:flex sm:flex-wrap sm:gap-x-8`}>
-          {carta.map((c) => (
-            <a
-              key={c.slug}
-              href={`#${c.slug}`}
-              className="inline-flex min-h-[44px] items-center text-sm text-sumi/80 underline decoration-wood/40 underline-offset-4 transition-colors hover:text-sumi hover:decoration-sumi/70"
-            >
-              {c.title[locale]}
-            </a>
-          ))}
-        </nav>
-
-        {matcha ? (
-          <section id={matcha.slug} aria-labelledby={`${matcha.slug}-title`} className="scroll-mt-24 pt-20 sm:pt-24">
-            <Reveal>
+      <ReachNav
+        label={t("sectionsAria")}
+        items={[
+          ...(matcha ? [{ id: matcha.slug, label: "Matcha" }] : []),
+          { id: "extras", label: t("yoursEyebrow") },
+          ...(teas ? [{ id: teas.slug, label: t("teasShort") }] : []),
+          ...small.map((c) => ({ id: c.slug, label: c.title[locale] })),
+        ]}
+      />
+      {matcha ? (
+        <section id={matcha.slug} aria-labelledby={`${matcha.slug}-title`}>
+          <MatchaChooser
+            heading={
               <Numbered index={index.get(matcha.slug)!} id={`${matcha.slug}-title`}>
                 {matcha.title[locale]}
               </Numbered>
-            </Reveal>
-            <ul className={`mt-10 grid grid-cols-1 gap-px border ${hairline} bg-wood/35 md:grid-cols-3`}>
+            }
+            words={{ tea: matcha.title[locale], way: t("way") }}
+            ways={[
+              { param: "base", label: prep.options[0].label[locale], note: t("usuchaNote"), pictured: false },
+              { param: "latte", label: prep.options[1].label[locale], note: t("latteNote"), pictured: true },
+            ]}
+            teas={matcha.items.map((item) => ({
+              slug: itemSlug(item),
+              name: item.name,
+              about: [item.grade?.[locale], item.origin?.[locale]].filter(Boolean).join(" · "),
+              notes: tastingNotes(item, locale),
+              hue: item.color,
+              photo: matchaPhotos[item.name],
+              photoAlt: t("cupAlt", { name: item.name }),
+              mark: teaInk(item.name),
+              markNote: t(`marks.${itemSlug(item) as "uji" | "nishio" | "kagoshima"}`),
+              prepare: cta("create"),
+              prices: priceLines(item, locale).map((l) => l.price),
+            }))}
+          />
+          {/* The chooser needs scripts; without them the whole selection is a list. */}
+          <noscript>
+            <ul className={`${hairline} mx-6 my-10 border-t sm:mx-8 lg:mx-14`}>
               {matcha.items.map((item) => (
-                <TastingCard key={itemSlug(item)} item={item} locale={locale} prepareLabel={t("prepare", { name: item.name })} />
+                <li key={itemSlug(item)} className="border-b border-wood/30 py-5">
+                  <h3 className="font-serif text-2xl font-light">{item.name}</h3>
+                  <p className="mt-1 mb-3 text-sumi/80">{item.description[locale]}</p>
+                  <Prices item={item} locale={locale} />
+                </li>
               ))}
             </ul>
-          </section>
-        ) : null}
+          </noscript>
+        </section>
+      ) : null}
+
+    <div className="px-6 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-page">
 
         {/* Your way: the words, then the extras as they look in the cup. */}
-        <section id="extras" aria-labelledby="extras-title" className={`mt-20 grid scroll-mt-24 grid-cols-1 gap-10 border-t ${hairline} pt-14 sm:mt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16`}>
+        <section id="extras" aria-labelledby="extras-title" className={`grid grid-cols-1 gap-10 pt-20 sm:pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16`}>
           <Reveal>
             <Eyebrow>{t("yoursEyebrow")}</Eyebrow>
             <h2 id="extras-title" className="mt-5 text-balance font-serif text-title font-light text-sumi">
@@ -164,7 +188,7 @@ function MenuContent() {
         </section>
 
         {teas ? (
-          <section id={teas.slug} aria-labelledby={`${teas.slug}-title`} className="scroll-mt-24 pt-20 sm:pt-28">
+          <section id={teas.slug} aria-labelledby={`${teas.slug}-title`} className="pt-20 sm:pt-28">
             <Reveal>
               <Numbered index={index.get(teas.slug)!} id={`${teas.slug}-title`}>
                 {teas.title[locale]}
@@ -175,8 +199,13 @@ function MenuContent() {
                     key={itemSlug(item)}
                     className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-4 border-b border-wood/30 py-7 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-8"
                   >
-                    <Swatch color={item.color} />
+                    <div className="dark-band grid size-24 place-items-center rounded-full sm:size-28" style={{ backgroundColor: item.color }}>
+                      <InkCharacter again={t("writeAgain", { note: t(`marks.${itemSlug(item) as "hojicha" | "black-tea"}`) })} className="w-14 text-washi sm:w-16">
+                        <Ink strokes={teaInk(item.name)} />
+                      </InkCharacter>
+                    </div>
                     <div>
+                      <p className="mb-1 text-[0.8125rem] text-sumi/75">{t(`marks.${itemSlug(item) as "hojicha" | "black-tea"}`)}</p>
                       <h3 className="font-serif text-[1.75rem] font-light leading-tight text-sumi sm:text-[2.1rem]">{item.name}</h3>
                       <p className="mt-1.5 max-w-[60ch] text-sumi/80">{item.description[locale]}</p>
                     </div>
@@ -190,7 +219,7 @@ function MenuContent() {
 
         <div className="grid grid-cols-1 gap-16 pt-20 sm:pt-28 md:grid-cols-2">
           {small.map((category: CartaCategory) => (
-            <section key={category.slug} id={category.slug} aria-labelledby={`${category.slug}-title`} className="scroll-mt-24">
+            <section key={category.slug} id={category.slug} aria-labelledby={`${category.slug}-title`} className="scroll-mt-10">
               <Reveal>
                 <Numbered index={index.get(category.slug)!} id={`${category.slug}-title`}>
                   {category.title[locale]}
@@ -222,17 +251,23 @@ function MenuContent() {
           </span>
         </footer>
 
-        {/* Closing: the carta leads to the bar. */}
-        <Reveal className="mt-16 max-w-3xl">
-          <p className="font-serif text-2xl font-light text-sumi">{t("closing")}</p>
-          <div className="mt-7">
+      </div>
+    </div>
+
+      {/* Closing: the carta leads to the bar, and to the bench beside it. */}
+      <div className="page-split mt-20 grid grid-cols-1 sm:mt-28 md:grid-cols-[var(--axis)_minmax(0,1fr)]">
+        <div className="px-6 py-14 sm:px-8 md:self-center md:px-0 md:pr-12">
+          <p className="max-w-[16ch] text-balance font-serif text-title font-light text-sumi">{t("closing")}</p>
+          <div className="mt-9">
             <a href={siteMapsUrl} target="_blank" rel="noreferrer" className={inkButtonClass}>
               {footer("directions")}
             </a>
           </div>
-        </Reveal>
+        </div>
+        <div className="relative aspect-[4/5] overflow-clip max-md:order-first md:aspect-auto md:min-h-[min(80svh,44rem)]">
+          <Image src={salonBanco} alt={t("closingAlt")} fill sizes="(min-width: 768px) 50vw, 100vw" placeholder="blur" className="cine object-cover object-[50%_70%]" />
+        </div>
       </div>
-    </div>
     </>
   );
 }
