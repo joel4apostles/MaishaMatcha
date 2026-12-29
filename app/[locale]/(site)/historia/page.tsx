@@ -179,7 +179,7 @@ function StoryContent() {
         </div>
         {/* The leaf itself, ground. */}
         <div className="relative mt-20 h-[60svh] overflow-clip sm:mt-28 md:h-[min(74svh,45rem)]">
-          <Image src={powder} alt={t("powderAlt")} fill sizes="100vw" placeholder="blur" className="cine object-cover" />
+          <Image src={powder} alt={t("powderAlt")} fill sizes="(max-width: 47.99rem) 195vw, 100vw" placeholder="blur" className="cine object-cover" />
         </div>
         <div className={`${grid} py-20 sm:py-28`}>
           <div className="mx-auto grid max-w-page grid-cols-1 items-center gap-10 md:grid-cols-2">

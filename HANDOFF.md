@@ -35,6 +35,8 @@ Last updated: 2026-12-29 (Opus 5.6 session).
   one matcha at a time, sticky links. Historia in three acts. Photos travel between pages.
   Brush characters written stroke by stroke. Hero and footer untouched. Rules: CLAUDE.md
   "Scenes and page transitions" and "Brush characters", brand skill.
+- Phone pass the same day: ten public pages at six sizes (320 to 768, and sideways). A photo
+  frame used by Scene must stay `relative overflow-clip`, or it is blank without scroll scenes.
 - Tested in Chrome only. Ask Joel: Safari and iPhone; which cup is Uji, Nishio,
   Kagoshima; a Japanese reader to check the characters and meanings; usucha photos.
 - Preview of a build: `npm run build`, then `npx next start -p 3001`.

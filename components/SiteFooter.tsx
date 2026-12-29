@@ -5,7 +5,7 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 import { FooterWordmark } from "./FooterWordmark";
 
 const quietLink =
-  "inline-flex min-h-[44px] items-center gap-2 text-sm text-sumi/80 underline decoration-wood/40 decoration-1 underline-offset-4 transition-colors hover:text-sumi hover:decoration-sumi/70";
+  "inline-flex min-h-[44px] min-w-[44px] items-center gap-2 text-sm text-sumi/80 underline decoration-wood/40 decoration-1 underline-offset-4 transition-colors hover:text-sumi hover:decoration-sumi/70";
 
 const label = "text-eyebrow uppercase text-sumi/70";
 

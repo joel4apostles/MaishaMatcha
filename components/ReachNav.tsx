@@ -38,7 +38,7 @@ export function ReachNav({ items, label }: { items: ReachItem[]; label: string }
   }, [now]);
 
   return (
-    <nav ref={ref} aria-label={label} className="sticky top-16 z-20 border-b border-wood/25 bg-washi">
+    <nav ref={ref} aria-label={label} className="sticky top-16 z-20 border-b [@media(max-height:30rem)]:static border-wood/25 bg-washi">
       <div ref={rowRef} className="reach-row relative flex gap-7 overflow-x-auto [scrollbar-width:none] sm:gap-10">
         {items.map((item) => (
           <a

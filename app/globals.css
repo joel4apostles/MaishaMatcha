@@ -821,6 +821,12 @@
 html:has(.reach-row) {
   scroll-padding-top: 7.25rem;
 }
+/* A phone on its side has no height to spare: there the links scroll away. */
+@media (max-height: 30rem) {
+  html:has(.reach-row) {
+    scroll-padding-top: 4rem;
+  }
+}
 /* Section links in reach, and the chooser's words: both sit on the page grid. */
 .reach-row {
   padding-inline: 1.5rem;

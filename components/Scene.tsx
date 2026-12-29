@@ -26,8 +26,8 @@ export function PhotoScene({ photo, alt, lines, position = "" }: { photo: Static
   return (
     <div className="scene scene-photo">
       <div className="scene-stage">
-        <div className="scene-picture aspect-[4/5] sm:aspect-[3/2]">
-          <Image src={photo} alt={alt} fill sizes="100vw" placeholder="blur" className={`scene-drift object-cover ${position}`.trim()} />
+        <div className="scene-picture relative aspect-[4/5] overflow-clip sm:aspect-[3/2]">
+          <Image src={photo} alt={alt} fill sizes="(max-width: 47.99rem) 135vw, 100vw" placeholder="blur" className={`scene-drift object-cover ${position}`.trim()} />
         </div>
         <div aria-hidden="true" className="scene-veil" />
         <Shutters />

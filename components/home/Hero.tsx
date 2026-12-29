@@ -33,6 +33,7 @@ export function Hero() {
             alt={t("salonAlt")}
             fill
             priority
+            fetchPriority="high"
             placeholder="blur"
             sizes="100vw"
             draggable={false}
@@ -48,7 +49,7 @@ export function Hero() {
             alt=""
             aria-hidden="true"
             fill
-            sizes="(min-width: 768px) 1600px, 900px"
+            sizes="(min-width: 768px) 800px, 200px"
             quality={50}
             placeholder="blur"
             className="hero-powder object-cover"

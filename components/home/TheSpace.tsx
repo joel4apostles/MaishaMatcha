@@ -40,7 +40,7 @@ export function TheSpace() {
                 <Image
                   src={image.src}
                   alt={image.alt}
-                  sizes={i === 0 ? "(min-width: 640px) 67vw, 82vw" : "(min-width: 640px) 33vw, 82vw"}
+                  sizes={i === 0 ? "(min-width: 640px) 100vw, 135vw" : "(min-width: 640px) 33vw, 82vw"}
                   placeholder="blur"
                   className={`${image.film ? "" : i === 0 ? "scene-drift " : "cine "}aspect-[3/4] h-auto w-full object-cover ${framing}`}
                 />

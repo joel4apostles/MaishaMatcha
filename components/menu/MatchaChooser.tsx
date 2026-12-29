@@ -102,13 +102,13 @@ export function MatchaChooser({ teas, ways, words, heading }: { teas: ChooserTea
 
       <div className="chooser-words flex flex-col justify-center px-6 pt-3 pb-10 sm:px-8 md:py-12 md:pl-12 lg:pl-20">
         <div className="max-md:sr-only">{heading}</div>
-        <fieldset className="md:mt-8">
+        <fieldset className="[container-type:inline-size] md:mt-8">
           <legend className="sr-only">{words.tea}</legend>
-          <div className="flex justify-between gap-4 border-b border-wood/40">
+          <div className="flex justify-between gap-3 border-b border-wood/40">
             {teas.map((t, i) => (
               <label key={t.slug} className={`option-tile -mb-px cursor-pointer border-b-2 pt-2 pb-4 transition-colors duration-300 ${i === now ? "border-sumi text-sumi" : "border-transparent text-sumi/70 hover:text-sumi"}`}>
                 <input type="radio" name="carta-matcha" className="sr-only" checked={i === now} onChange={() => show(i)} />
-                <span className="block font-serif text-[clamp(1.6rem,1.9vw+0.5rem,2.35rem)] font-light leading-tight">{t.name}</span>
+                <span className="block font-serif text-[clamp(1.2rem,7.4cqw,2.35rem)] font-light leading-tight">{t.name}</span>
                 <span className="mt-1 block text-[0.9375rem] tabular-nums">{t.prices[way]}</span>
               </label>
             ))}
